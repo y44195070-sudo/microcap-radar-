@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-07T09:03:25+09:00",
-  "latestCompletedUSSession": "2026-12-04",
+  "checkedAt": "2026-12-08T08:56:47+09:00",
+  "latestCompletedUSSession": "2026-12-07",
   "review": {
     "sourceAsOf": "2026-10-18",
     "lastRecordedCase": "2026-10-15",
@@ -42,6 +42,30 @@
               "phase": "subsequent",
               "note": "Prospectus supplement records $250M SEPA commitment and approximately $4.76M drawn, 508929 shares issued under prospectus; post-split basis, not October 16 supply.",
               "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226051138/form424b3.htm"
+            }
+          ],
+          "CTSO": [
+            {
+              "date": "2026-09-23",
+              "phase": "prior",
+              "type": "8-K",
+              "note": "Minimum bid compliance restored September 22; separate $35M MVLS deficiency remains with December 28 deadline.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1175151/000110465926109814/tm2625982d1_8k.htm"
+            },
+            {
+              "date": "2026-11-23",
+              "phase": "subsequent",
+              "note": "Company announced closing of $4M registered direct financing and $2.25M debt-to-equity transaction; not October 16 supply.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1175151/000110465926131159/tm2630509d1_ex99-1.htm"
+            }
+          ],
+          "XXII": [
+            {
+              "date": "2026-10-23",
+              "phase": "subsequent",
+              "type": "8-K",
+              "note": "October ATM sales through report date: 15,785,757 shares, approximately $4.7M gross; O/S 19,202,198 on October 23; prospectus supplement permits up to $18.8M ATM. Exact October 16 sales not established.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1347858/000149315226048281/form8-k.htm"
             }
           ]
         },
