@@ -1,1 +1,42 @@
-{"ticker":"BRNX","company":"BrenX","asOf":"2026-10-16","tier":"👀 감시","score":15,"signal":{"color":"red","text":"🔴 공급 개방","summary":"ATM + 재판매 + 리셋형 전환 구조."},"structure":{"O/S":"1,946,972 (9/24)","실제 Float":"제3자 약1.95M","최근 RS":"1:6 (8/13), 누적 1:210"},"short":{"Short Float":"3.14% 제3자","CTB":"확인 필요"},"events":["EIB 합의 마무리","Alpha 다음 차수 전환가 리셋"],"risks":["10/14 ATM 최대$2.886M","완전 리셋 희석방지","Going Concern"],"memo":"BRNX | 저유통이지만 ATM·재판매 F-3·Alpha 리셋 구조로 공급개방. 원본10/16 기준, 최신 재검증 전."}
+{
+  "ticker": "BRNX",
+  "company": "BrenX",
+  "asOf": "2026-10-16",
+  "tier": "👀 감시",
+  "score": 15,
+  "signal": {
+    "color": "red",
+    "text": "🔴 공급 개방",
+    "summary": "ATM + 재판매 + 리셋형 전환 구조."
+  },
+  "structure": {
+    "O/S": "949,040주 (2026-12-02 SEC F-3; 이전 9/24 1,946,972주)",
+    "실제 Float": "미확정 — 기존 제3자 약 1.95M은 최신 O/S와 불일치",
+    "최근 RS": "1:6 (8/13), 누적 1:210",
+    "12/3 F-3": "재판매 등록 신청 4,886,712주; 우선주 3,913주, 전환가 $1.6588, 신규 워런트 602,845주 @ $349.44"
+  },
+  "short": {
+    "Short Float": "3.14% 제3자",
+    "CTB": "확인 필요"
+  },
+  "events": [
+    "EIB 합의 마무리",
+    "Alpha 다음 차수 전환가 리셋",
+    "2026-12-03 F-3 제출: 11/20 Alpha $1M 추가 조달 및 기존 우선주 전환가 리셋"
+  ],
+  "risks": [
+    "10/14 ATM 최대$2.886M",
+    "완전 리셋 희석방지",
+    "Going Concern",
+    "F-3 등록 신청량은 12/2 O/S의 약 515%; EFFECT 및 실제 발행·매도 미확인. Alpha 보통주 58,154주, 9.99% 보유 제한은 누적 공급 한도 아님."
+  ],
+  "memo": "BRNX | 저유통이지만 ATM·재판매 F-3·Alpha 리셋 구조로 공급개방. 원본10/16 기준, 최신 재검증 전.\n12/7 부분 갱신: 12/3 F-3 기준 O/S 949,040주 및 신규 재판매 신청 확인. 전체 분석 기준일 유지.",
+  "sources": [
+    {
+      "date": "2026-12-03",
+      "type": "SEC F-3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1901215/000121390026126448/ea0313916-f3_brenx.htm",
+      "note": "O/S, preferred shares, resale registration and Alpha ownership"
+    }
+  ]
+}
