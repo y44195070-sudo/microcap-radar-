@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-07T09:03:25+09:00",
+  "latestCompletedUSSession": "2026-12-04",
+  "review": {
+    "sourceAsOf": "2026-10-18",
+    "lastRecordedCase": "2026-10-15",
+    "caseCount": 42,
+    "patternCount": 8,
+    "completedThrough": null,
+    "nextSession": "2026-10-16",
+    "sessions": {
+      "2026-10-16": {
+        "status": "partial",
+        "candidates": [
+          "LHSW",
+          "CTSO",
+          "MMA",
+          "XXII",
+          "SMX",
+          "RBNE"
+        ],
+        "evidence": {
+          "RBNE": [
+            {
+              "date": "2026-10-16",
+              "phase": "same-day",
+              "type": "F-1",
+              "note": "Proposed offering assumed $1.94 per unit, not final pricing or issuance.",
+              "url": "https://www.sec.gov/Archives/edgar/data/2039060/000114036126039848/ny20082830x2_f1.htm"
+            },
+            {
+              "date": "2026-11-20",
+              "phase": "subsequent",
+              "note": "Announced 1-for-75 reverse split for November 24; not evidence available on October 16.",
+              "url": "https://www.sec.gov/Archives/edgar/data/2039060/000114036126045015/ef20085927_ex99-1.htm"
+            }
+          ],
+          "SMX": [
+            {
+              "date": "2026-11-09",
+              "phase": "subsequent",
+              "note": "Prospectus supplement records $250M SEPA commitment and approximately $4.76M drawn, 508929 shares issued under prospectus; post-split basis, not October 16 supply.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226051138/form424b3.htm"
+            }
+          ]
+        },
+        "missing": "Independent session prices, volume, contemporaneous float, supply and short metrics; candidate inclusion not decided."
+      }
+    }
+  },
+  "tabs": {
+    "home": "2026-10-30",
+    "rankings": "2026-10-30",
+    "discovery": "2026-10-30",
+    "review": "2026-10-18"
+  },
+  "stocks": {
+    "AMSS": {
+      "status": "pending-full-verification"
+    },
+    "BDAI": {
+      "status": "pending-full-verification"
+    },
+    "BRNX": {
+      "status": "pending-full-verification"
+    },
+    "BTTC": {
+      "status": "pending-full-verification"
+    },
+    "CCTG": {
+      "status": "pending-full-verification"
+    },
+    "CDT": {
+      "status": "pending-full-verification"
+    },
+    "CLIK": {
+      "status": "pending-full-verification"
+    },
+    "CYAB": {
+      "status": "pending-full-verification"
+    },
+    "DKI": {
+      "status": "pending-full-verification"
+    },
+    "DRMA": {
+      "status": "pending-full-verification"
+    },
+    "GCDT": {
+      "status": "pending-full-verification"
+    },
+    "GIPR": {
+      "status": "pending-full-verification"
+    },
+    "GLE": {
+      "status": "pending-full-verification"
+    },
+    "GPUS": {
+      "status": "pending-full-verification"
+    },
+    "HCAI": {
+      "status": "pending-full-verification"
+    },
+    "HUBC": {
+      "status": "pending-full-verification"
+    },
+    "ISPC": {
+      "status": "pending-full-verification"
+    },
+    "JEM": {
+      "status": "pending-full-verification"
+    },
+    "JZ": {
+      "status": "pending-full-verification"
+    },
+    "MGN": {
+      "status": "pending-full-verification"
+    },
+    "MI": {
+      "status": "pending-full-verification"
+    },
+    "NIVF": {
+      "status": "pending-full-verification"
+    },
+    "NXAT": {
+      "status": "pending-full-verification"
+    },
+    "NXL": {
+      "status": "pending-full-verification"
+    },
+    "ONEN": {
+      "status": "pending-full-verification"
+    },
+    "QTI": {
+      "status": "pending-full-verification"
+    },
+    "SAIQ": {
+      "status": "pending-full-verification"
+    },
+    "SBFM": {
+      "status": "pending-full-verification"
+    },
+    "STEX": {
+      "status": "pending-full-verification"
+    },
+    "TDIC": {
+      "status": "pending-full-verification"
+    },
+    "TRUG": {
+      "status": "pending-full-verification"
+    },
+    "VCIG": {
+      "status": "pending-full-verification"
+    },
+    "VEEA": {
+      "status": "pending-full-verification"
+    },
+    "VSA": {
+      "status": "pending-full-verification"
+    },
+    "WSHP": {
+      "status": "pending-full-verification"
+    },
+    "YMAT": {
+      "status": "pending-full-verification"
+    },
+    "ZBAO": {
+      "status": "pending-full-verification"
+    }
+  }
+}
