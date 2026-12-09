@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-08T08:56:47+09:00",
-  "latestCompletedUSSession": "2026-12-07",
+  "checkedAt": "2026-12-09T09:02:49+09:00",
+  "latestCompletedUSSession": "2026-12-08",
   "review": {
     "sourceAsOf": "2026-10-18",
     "lastRecordedCase": "2026-10-15",
@@ -66,6 +66,31 @@
               "type": "8-K",
               "note": "October ATM sales through report date: 15,785,757 shares, approximately $4.7M gross; O/S 19,202,198 on October 23; prospectus supplement permits up to $18.8M ATM. Exact October 16 sales not established.",
               "url": "https://www.sec.gov/Archives/edgar/data/1347858/000149315226048281/form8-k.htm"
+            }
+          ],
+          "LHSW": [
+            {
+              "date": "2026-09-03",
+              "phase": "prior",
+              "type": "6-K",
+              "note": "Priced best-efforts public offering of units for approximately $11 million gross, excluding warrant exercise; actual October 16 tradable supply not established.",
+              "url": "https://www.sec.gov/Archives/edgar/data/2004024/000121390026097772/ea0304612-6k_lianhe.htm"
+            }
+          ],
+          "MMA": [
+            {
+              "date": "2026-09-29",
+              "phase": "prior",
+              "type": "6-K",
+              "note": "Company announced annualized cash operating cost reductions exceeding $2.51 million; not realized cash balance or October 16 catalyst.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1981519/000149315226044776/form6-k.htm"
+            },
+            {
+              "date": "2026-11-25",
+              "phase": "subsequent",
+              "type": "6-K",
+              "note": "NYSE American equity compliance notice received November 25; $2 million equity standard. Not known on October 16.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1981519/000149315226054520/form6-k.htm"
             }
           ]
         },
