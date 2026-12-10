@@ -25,12 +25,12 @@
       "debt": "$0.3M",
       "income": "$0.16M",
       "revenue": "$13.3M",
-      "dilution": "24개월 공모 0건 · 셸프·ATM·워런트 없음",
+      "dilution": "기존 24개월 공모 0건 주장은 최신 검증 필요. 2026-04-15 기준 임원·이사 그룹 60일 이내 행사 가능 옵션 113,750주 (20-F); 실제 발행·매도 가능 여부 미확인.",
       "delist": "안전 ($1 위, 통지 없음)",
       "spikes": [
         "2026-10-12 +72% ($1.36→$2.34) · CleanPACT PR · 종가 +58% → 다음 날 -27%"
       ],
-      "why": "흑자·배당 회사 + 유통 약 295만주 + 공급 통로 없음. 박스에서 쉬다가 PR에 크게 튀는 구조.",
+      "why": "과거 흑자·배당 및 저유통 관찰 사례. 2025년 배당 없음, 20-F상 향후 배당 계획 없음. 현재 Float 및 공급 통로 재검증 필요.",
       "risk": "PR 급등은 다음 날 대부분 반납. 대차 여유 적어 숏커버 연료는 약함.",
       "officialEventEvidence": [
         {
@@ -54,7 +54,18 @@
         "status": "PARTIAL_HISTORICAL_NOT_LATEST",
         "note": "2026-11-06 adjusted close and volume only; 2026-11-16 close and official exchange tape unverified. Do not treat the 2026-10-16 px, box, stop, grade, float, or dilution claims as current."
       },
-      "marketDataStatus": "HISTORICAL_PRICE_STALE_2026-10-16_NEWER_2026-11-06_SNAPSHOT_AVAILABLE"
+      "marketDataStatus": "HISTORICAL_PRICE_STALE_2026-10-16_NEWER_2026-11-06_SNAPSHOT_AVAILABLE",
+      "officialOwnershipSnapshot": {
+        "asOf": "2026-04-15",
+        "outstandingOrdinaryShares": 7411464,
+        "yearEndOutstanding": 7447012,
+        "yearEnd": "2025-12-31",
+        "groupOptionsExercisableWithin60Days": 113750,
+        "source": "https://www.sec.gov/Archives/edgar/data/1026662/000165495426004167/clwt_20f.htm",
+        "verifiedOn": "2026-12-11",
+        "status": "HISTORICAL_NOT_CURRENT",
+        "note": "Options are not issued shares or immediately tradable supply. Current float and subsequent changes unverified."
+      }
     },
     {
       "ticker": "WAFU",
