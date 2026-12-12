@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "checkedAt": "2026-12-09T09:02:49+09:00",
-  "latestCompletedUSSession": "2026-12-08",
+  "latestCompletedUSSession": "2026-12-11",
   "review": {
     "sourceAsOf": "2026-10-18",
     "lastRecordedCase": "2026-10-15",
@@ -94,7 +94,25 @@
             }
           ]
         },
-        "missing": "Independent session prices, volume, contemporaneous float, supply and short metrics; candidate inclusion not decided."
+        "missing": "Independent session prices, volume, contemporaneous float, supply and short metrics; candidate inclusion not decided.",
+        "marketEvidence": {
+          "RBNE": {
+            "date": "2026-10-16",
+            "priorClose": 1.94,
+            "close": 0.78,
+            "changePct": -59.793814,
+            "volume": 831435,
+            "priorVolume": 11807,
+            "basis": "unadjusted historical vendor series; FinancialContent confirms close and volume within one share; later 1:75 split adjusted series close 58.50",
+            "sources": [
+              "https://www.quiverquant.com/stock/RBNE/historical-prices/",
+              "https://www.financialcontent.com/quote/NQ%3ARBNE/historical",
+              "https://stockanalysis.com/stocks/rbne/history/"
+            ],
+            "checkedDate": "2026-12-13",
+            "missing": "Contemporaneous float, actual issuance and short/borrow data not verified; offering filing is not proof of issuance."
+          }
+        }
       }
     }
   },
@@ -102,7 +120,9 @@
     "home": "2026-10-30",
     "rankings": "2026-10-30",
     "discovery": "2026-10-30",
-    "review": "2026-10-18"
+    "review": "2026-10-18",
+    "piggy": "2026-10-18",
+    "short": "2026-10-22"
   },
   "stocks": {
     "AMSS": {
