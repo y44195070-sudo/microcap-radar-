@@ -54,6 +54,7 @@ export function batches(feed,state){
  }
  return out
 }
+let phase='configuration'
 async function main(){
  const token=process.env.TELEGRAM_BOT_TOKEN,code=process.env.TELEGRAM_PAIR_CODE
  delete process.env.TELEGRAM_BOT_TOKEN
@@ -61,7 +62,9 @@ async function main(){
  if(!token){console.log('Telegram not configured');return}
  check(/^\d+:[A-Za-z0-9_-]+$/.test(token))
  const method=async(name,body)=>{
+  phase=name
   const res=await fetch('https://api.telegram.org/bot'+token+'/'+name,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(18000)})
+  phase=name+' HTTP '+res.status
   const msg=await res.json()
   check(res.ok&&msg.ok)
   return msg.result
@@ -69,9 +72,11 @@ async function main(){
  const file='monitor/telegram.json'
  const git=(...args)=>execFileSync('git',args,{stdio:'pipe'})
  function save(state){
+  phase='checkpoint write'
   writeFileSync(file,JSON.stringify(state)+'\n')
   git('add','--',file)
   git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Radar delivery checkpoint [skip ci]','--',file)
+  phase='checkpoint push'
   git('push','origin','HEAD:refs/heads/radar-v3-monitor-state')
  }
  let state=existsSync(file)?JSON.parse(readFileSync(file)):null
@@ -83,6 +88,7 @@ async function main(){
   state={box:lock(token,id),start:Date.now(),sent:[],welcome:false}
   save(state)
  }
+ phase='paired account'
  const id=unlock(token,state.box)
  async function send(text){
   const result=await method('sendMessage',{chat_id:id,text,link_preview_options:{is_disabled:true}})
@@ -94,6 +100,7 @@ async function main(){
   save(state)
   await sleep(1200)
  }
+ phase='render'
  const all=batches(JSON.parse(readFileSync('monitor/feed.json')),state)
  for(const b of all.slice(0,30)){
   await send(b.text)
@@ -104,5 +111,5 @@ async function main(){
  console.log('Telegram batches delivered:',Math.min(30,all.length))
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- main().catch(()=>{console.error('Telegram step failed. Verify secrets, pairing and checkpoint.');process.exitCode=1})
+ main().catch(()=>{console.error('Telegram step failed at '+phase);process.exitCode=1})
 }
