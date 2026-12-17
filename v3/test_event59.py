@@ -23,7 +23,7 @@ class Events(unittest.TestCase):
   data=enrich({'rows':{a:r.copy()}})
   self.assertTrue(data['rows'][a]['analysis']['verified'])
   reviews=json.loads(Path(__file__).with_name('reports59.json').read_bytes())
-  self.assertEqual(len(reviews),93)
+  self.assertEqual(len(reviews),99)
   self.assertEqual(sum(x['category']=='효력' for x in reviews.values()),9)
  def test_queue(self):
   row=r.copy()
