@@ -24,6 +24,11 @@ assert.deepEqual(b.map(x=>x.ids.length),[10,10,1])
 assert(b.every(x=>x.text.length<4096))
 s.sent=b.flatMap(x=>x.ids)
 assert.equal(batches(feed,s).length,0)
+const row=Object.values(rows)[1]
+row.analysis={form:'8-K',cik:12,kind:'issued57',facts:[['발행 언급량','12,345주']]}
+assert.match(batches(feed,{...s,sent:[]})[0].text,/시점 확인 필요 · 12,345주/)
+row.analysis.cik=99
+assert.doesNotMatch(batches(feed,{...s,sent:[]})[0].text,/12,345주/)
 Object.values(rows)[1].url='https://example.org/'
 assert.throws(()=>batches(feed,{...s,sent:[]}))
-console.log('12 checks passed')
+console.log('14 checks passed')
