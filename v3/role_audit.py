@@ -35,7 +35,7 @@ def parse_pages(pages, events):
                 wanted = 'Issuer'
             elif base in {'144','SCHEDULE 13G','SCHEDULE 13D','SC 13G','SC 13D','425','F-6 POS','DFAN14A','SC TO-I'}:
                 wanted = 'Subject'
-            elif base in {'8-K','6-K','S-1','F-1','S-3','F-3','424B3','424B5','S-8','S-4','EFFECT','DEF 14A','DEFA14A','PRE 14A','D','40-17G','497AD','10-Q','10-K','20-F'}:
+            elif base in {'8-K','6-K','S-1','F-1','S-3','F-3','424B3','424B5','S-8','S-4','EFFECT','DEF 14A','DEFA14A','PRE 14A','D','40-17G','497AD','10-Q','10-K','20-F','NPORT-P','RW','ARS','PREM14A','NT 10-Q','424B4'}:
                 wanted = 'Filer'
             else:
                 wanted = None
