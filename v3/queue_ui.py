@@ -9,7 +9,9 @@ from filing_queue import version, timestamp
 from transport import check
 
 HERE=Path(__file__).parent
-LABELS={"price":"인수가","issued":"발행 주식","shares":"대상 주식","file":"등록번호","strike":"최초 행사가",
+LABELS={"start_et":"정지 시작 ET","end_et":"정지 종료 ET","registered":"등록 대상 상한",
+ "ratio":"전환 비율","withdrawn":"철회 안건","remaining_items":"유지 안건","days":"연속 영업일",
+ "letter":"통지일","attachment":"추가 첨부","parent":"원접수번호","price":"인수가","issued":"발행 주식","shares":"대상 주식","file":"등록번호","strike":"최초 행사가",
  "cash":"하한 도달 후 현금 행사","maximum":"하한 도달 후 대체 무현금 행사","floor":"가격 하한","factor":"대체 무현금 행사 배수",
  "owner":"보고자","rsu":"RSU 수량","vote":"투표 변경 마감","meeting":"주총 재개","base":"기초 양식","day":"효력일","pct":"보고 지분율"}
 
@@ -18,13 +20,13 @@ def value(k,v):
     v=h(v)
     if k in {"floor","price","strike"}:
         return "$"+v
-    return v+("주" if k in {"cash","maximum","issued","shares"} else {"pct":"%","factor":"배"}.get(k,""))
+    return v+("주" if k in {"cash","maximum","issued","shares","registered"} else {"pct":"%","factor":"배"}.get(k,""))
 
 
 def classes(r):
     kind=r["kind"]
-    return [k for k,yes in [("prio",r["level"]=="우선"),("rs",kind in {"split","proposal"}),
-            ("hold",r["level"]=="검토"),("supply",kind in {"note","closed","placement","ceiling","resale","repricing","withdraw","deregister","effect"}),
+    return [k for k,yes in [("delta",r.get("delta")),("prio",r["level"]=="우선"),("rs",kind in {"split","proposal"}),
+            ("hold",r["level"]=="검토"),("supply",kind in {"note","closed","placement","ceiling","resale","repricing","withdraw","deregister","effect","trust","withdraw_vote","cancel_effect"}),
             ("edit",r["category"]=="amendment")] if yes]
 
 
@@ -48,8 +50,16 @@ def card(i,r,rows,copy):
     for y in rows:
         if y["cik"]==r["cik"] and timestamp(y["known"])<=timestamp(r["known"]):
             refs+=f'<a class="ref" href="{h(y["url"])}" target="_blank" rel="noopener noreferrer"><small>{stamp(y)} KST · {h(y["form"])} ↗</small><strong>{h(y["title"])}</strong><small>{y["source"]}</small></a>'
+    if r.get("attachment_url"):
+        refs+=f'<a class="ref" href="{h(r["attachment_url"])}">첨부 원문 ↗</a>'
     title=h(r["title"])
-    form=h(r["form"])
+    if r.get("delta"):
+        title="〔추가〕 "+title
+    if r.get("provisional"):
+        form_hint=" · 잠정"
+    else:
+        form_hint=""
+    form=h(r["form"])+form_hint
     sym=h(r["symbol"])
     level=r["level"]
     url=h(r["url"])
@@ -64,7 +74,7 @@ def card(i,r,rows,copy):
 <footer><a href="{url}" target="_blank" rel="noopener noreferrer">SEC 원문 보기　↗</a></footer></div></div></details></article>'''
 
 
-def render(batch):
+def render(batch,extra=None):
     rows=sorted(batch["reports"],key=lambda r:(timestamp(r["known"]),r["source"]),reverse=True)
     check(batch["engine"]==version() and not batch["blocked"] and not batch["failed"] and
           batch["queued"]==len(rows),"incomplete or old batch")
@@ -73,11 +83,13 @@ def render(batch):
         k,*copy=line.split("\t")
         check(len(copy)==4 and k not in notes and all(copy),"notes")
         notes[k]=copy
+    if extra:
+        notes.update(extra)
     counts=Counter(k for r in rows for k in classes(r))
     counts["all"]=len(rows)
     filters=""
     css=(HERE/"report_ui.css").read_text()
-    for k,label in [("all","전체"),("prio","우선"),("supply","공급"),("rs","병합"),("edit","변경 양식"),("hold","검토")]:
+    for k,label in [("all","전체")]+([("delta","이번 추가")] if counts["delta"] else [])+[("prio","우선"),("supply","공급"),("rs","병합"),("edit","변경 양식"),("hold","검토")]:
         filters+=f'<input type="radio" name="filter" id="{k}" {"checked" if k=="all" else ""}><label for="{k}">{label} {counts[k]}</label>'
         if k!="all":
             css+=f"#{k}:checked~main article:not(.{k}){{display:none}}"
