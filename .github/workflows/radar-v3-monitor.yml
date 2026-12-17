@@ -6,7 +6,7 @@ on:
     - cron: '*/5 1-23 * * 1-5'
     - cron: '*/5 0 * * 2-6'
   push:
-    branches: ['v3/phase5-7-run-20261217']
+    branches: ['main', 'v3/monitor-checkpoint-58']
     paths: ['.github/workflows/radar-v3-monitor.yml']
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stage:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/phase5-7-run-20261217'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/monitor-checkpoint-58'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           # Skip delayed scheduled jobs outside the window. Manual diagnostics remain available.
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
             read -r day hour <<< "$(TZ=Asia/Seoul date '+%u %H')"
             slot=$(( (day - 1) * 24 + 10#$hour ))
             if (( slot < 10 || slot >= 130 )); then
@@ -56,6 +56,15 @@ jobs:
           python3 -B ../engine/v3/monitor.py monitor/feed.json | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -B ../engine/v3/filing_reader.py monitor/feed.json | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -B ../engine/v3/supply_screen57.py monitor/feed.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import datetime as dt, json
+          feed = json.load(open('monitor/feed.json'))
+          checked = dt.datetime.fromisoformat(feed['checked'])
+          age = (dt.datetime.now(dt.timezone.utc)-checked).total_seconds()
+          if not 0 <= age <= 720:
+              raise ValueError('stale collection timestamp')
+          print('Checked UTC:', checked, 'Latest SEC timestamp:', feed['latest'])
+          PY
           git add -- monitor/feed.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Monitor checkpoint ${GITHUB_RUN_ID} [skip ci]"
           git push origin HEAD:refs/heads/radar-v3-monitor-state
