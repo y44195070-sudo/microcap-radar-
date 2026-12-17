@@ -1,0 +1,48 @@
+name: Radar V3 broad SEC staging
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8,23,38,53 10-23 * * 1-5'
+    - cron: '8,23,38,53 0-3 * * 2-6'
+  push:
+    branches: ['v3/phase5-4-run-20261217']
+    paths: ['.github/workflows/radar-v3-monitor.yml']
+permissions:
+  contents: read
+concurrency:
+  group: radar-v3-broad-monitor
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/phase5-4-run-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 'bf3d6815455912a36529daf80d3152aacb4ce33d'
+          sparse-checkout: v3
+          path: engine
+          persist-credentials: false
+      - name: Test pinned monitor
+        working-directory: engine/v3
+        run: python3 -B -m unittest test_monitor test_universe test_role_audit test_cap_audit
+      - uses: actions/checkout@v6
+        with:
+          ref: radar-v3-monitor-state
+          sparse-checkout: monitor
+          path: data
+      - name: Stage filings without delivery
+        working-directory: data
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          mkdir -p monitor
+          python3 -B ../engine/v3/monitor.py monitor/feed.json | tee -a "$GITHUB_STEP_SUMMARY"
+          git add -- monitor/feed.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Monitor checkpoint ${GITHUB_RUN_ID} [skip ci]"
+          git push origin HEAD:refs/heads/radar-v3-monitor-state
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/radar-v3-monitor-state | cut -f1)"
