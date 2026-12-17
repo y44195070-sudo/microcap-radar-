@@ -116,18 +116,36 @@ def effect_fields(body, cik, number):
         check(len(nodes) == 1 and nodes[0].text, "ambiguous EFFECT " + name)
         return nodes[0].text.strip()
 
-    check(get("submissionType") == "EFFECT" and get("testOrLive") == "LIVE", "not live")
+    # Some notices identify the underlying filing with a second submissionType
+    # and a parent accession instead of a form and a time of day.
+    nested = root.findall("./{*}effectiveData/{*}submissionType")
+    parent = None
+    if nested:
+        outer = root.findall("./{*}submissionType")
+        check(len(outer)==len(nested)==len(root.findall("./{*}effectiveData"))==1
+              and len(root.findall(".//{*}submissionType"))==2
+              and outer[0].text=="EFFECT" and get("testOrLive")=="LIVE"
+              and not root.findall(".//{*}form"), "ambiguous nested EFFECT")
+        form = (nested[0].text or "").strip()
+        parent = get("accessionNumber")
+        check(form=="POS AM" and re.fullmatch(r"\d{10}-\d{2}-\d{6}",parent)
+              and len(root.findall("./{*}effectiveData/{*}accessionNumber"))==1,
+              "unsupported parent notice")
+    else:
+        check(get("submissionType")=="EFFECT" and get("testOrLive")=="LIVE", "not live")
+        form = get("form")
     check(
         get("cik").zfill(10) == cik and get("fileNumber") == number, "effect identity"
     )
     from datetime import date, time
 
     return {
-        "form": get("form"),
+        "form": form,
+        **({"parent": parent} if parent else {}),
         "effective_date": date.fromisoformat(
             get("finalEffectivenessDispDate")
         ).isoformat(),
-        "stated_time": time.fromisoformat(
+        "stated_time": None if parent and not root.findall(".//{*}finalEffectivenessDispTime") else time.fromisoformat(
             get("finalEffectivenessDispTime")
         ).isoformat(),
     }
