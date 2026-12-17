@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {pathToFileURL} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
 const site='https://microcap-radar-v3-jw37.intentpearl12.chatgpt.site/'
-const types={award:'⚪ 주식·권리 부여',tax:'⚪ 세금 관련 매도',purchase:'🟢 주식 매수 보고',planbuy:'⚪ 사전 계획 매수',plansec:'⚪ 사전 계획 매도',sale:'🔴 주식 매도 보고',deal:'🟠 주식 인수 계약',notice:'⚪ 매각 예정 신고 · 체결 미확인',initial:'⚪ 최초 보유 보고',gift:'⚪ 증여',withheld:'⚪ 정산',exit:'🔴 지분 축소 · 5% 초과 지위 종료',stake:'대량 보유 변경 · 미판정',mixed:'복합 거래 · 미판정',other:'기타 거래 · 미판정'}
+const types={issued57:'보통주 발행 내역 · 시점 확인 필요',facility57:'ATM·ELOC 문구 · 집행 미확인',resale57:'재매각 문구 · 발행 미확인',register57:'증권 등록 · 발행 미확인',prospect57:'투자설명서 · 결제 미확인',terms57:'희석 조건 확인 필요',award:'⚪ 주식·권리 부여',tax:'⚪ 세금 관련 매도',purchase:'🟢 주식 매수 보고',planbuy:'⚪ 사전 계획 매수',plansec:'⚪ 사전 계획 매도',sale:'🔴 주식 매도 보고',deal:'🟠 주식 인수 계약',notice:'⚪ 매각 예정 신고 · 체결 미확인',initial:'⚪ 최초 보유 보고',gift:'⚪ 증여',withheld:'⚪ 정산',exit:'🔴 지분 축소 · 5% 초과 지위 종료',stake:'대량 보유 변경 · 미판정',mixed:'복합 거래 · 미판정',other:'기타 거래 · 미판정'}
 const fallback={'8-K':'주요 사항','6-K':'외국 발행사 보고','424B5':'추가 투자설명서','S-1':'증권 등록서','S-3':'증권 등록서','F-1':'증권 등록서','F-3':'증권 등록서','424B3':'투자설명서','EFFECT':'등록 효력 통지'}
 function check(ok){if(!ok)throw Error('invalid input')}
 export function pairing(updates,code,now){
@@ -40,7 +40,9 @@ export function batches(feed,state){
   const kst=new Date(Date.parse(r.updated)+32400000).toISOString().slice(5,16).replace('T',' ')
   const info=r.analysis
   const tag=info&&info.form===r.form&&info.cik===r.cik&&Object.hasOwn(types,info.kind)?types[info.kind]:((fallback[r.form.split('/')[0]]||'신규 공시')+' · 분석 대기')
-  const line=r.symbols[0]+' · '+r.form+' · '+kst+' KST\n'+tag+'\n'+url
+  const detail=info?.form===r.form&&info.cik===r.cik&&Object.hasOwn(types,info.kind)&&info.kind.endsWith('57')&&Array.isArray(info.facts)?info.facts.find(x=>Array.isArray(x)&&['발행 언급량','본문 키워드'].includes(x[0]))?.[1]:null
+  const suffix=typeof detail==='string'&&/^[가-힣A-Z0-9, ·]{1,100}$/.test(detail)?' · '+detail:''
+  const line=r.symbols[0]+' · '+r.form+' · '+kst+' KST\n' +tag+suffix+'\n'+url
   let b=out.at(-1)
   if(!b||b.ids.length>=10||b.text.length+line.length>3600){
    b={ids:[],text:'📡 Microcap Radar V3 · 신규 공시\n'+site}
