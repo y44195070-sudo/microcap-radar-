@@ -1,0 +1,658 @@
+{
+ "anchors": [
+  "0001193125-26-500203",
+  "0001628280-26-079901",
+  "0001193125-26-500196",
+  "0001193125-26-500189",
+  "0000950157-26-001367",
+  "0001585521-26-000179",
+  "0000950157-26-001366",
+  "0001104659-26-137990",
+  "0000950157-26-001365",
+  "0001493152-26-057101"
+ ],
+ "checked": "2026-12-17T07:51:30.578896+00:00",
+ "held": {},
+ "latest": "2026-12-17T02:57:30+00:00",
+ "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
+ "rows": {
+  "0000905148-26-005369": {
+   "cik": 2071288,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "LMRI"
+   ],
+   "updated": "2026-12-17T02:35:22+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2071288/000090514826005369/0000905148-26-005369-index.htm"
+  },
+  "0000905148-26-005370": {
+   "cik": 2071288,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "LMRI"
+   ],
+   "updated": "2026-12-17T02:35:21+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2071288/000090514826005370/0000905148-26-005370-index.htm"
+  },
+  "0000905148-26-005371": {
+   "cik": 2071288,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "LMRI"
+   ],
+   "updated": "2026-12-17T02:35:18+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2071288/000090514826005371/0000905148-26-005371-index.htm"
+  },
+  "0000905148-26-005372": {
+   "cik": 2071288,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "LMRI"
+   ],
+   "updated": "2026-12-17T02:35:19+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2071288/000090514826005372/0000905148-26-005372-index.htm"
+  },
+  "0001104659-26-137990": {
+   "cik": 1509745,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "baseline",
+   "symbols": [
+    "CYPH"
+   ],
+   "updated": "2026-12-17T02:41:08+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509745/000110465926137990/0001104659-26-137990-index.htm"
+  },
+  "0001193125-26-499992": {
+   "cik": 1515673,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "RARE"
+   ],
+   "updated": "2026-12-17T01:09:20+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526499992/0001193125-26-499992-index.htm"
+  },
+  "0001193125-26-499997": {
+   "cik": 1515673,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "RARE"
+   ],
+   "updated": "2026-12-17T01:11:17+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526499997/0001193125-26-499997-index.htm"
+  },
+  "0001193125-26-500003": {
+   "cik": 1515673,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "RARE"
+   ],
+   "updated": "2026-12-17T01:13:28+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526500003/0001193125-26-500003-index.htm"
+  },
+  "0001193125-26-500010": {
+   "cik": 1515673,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "RARE"
+   ],
+   "updated": "2026-12-17T01:15:02+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526500010/0001193125-26-500010-index.htm"
+  },
+  "0001193125-26-500015": {
+   "cik": 1515673,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "RARE"
+   ],
+   "updated": "2026-12-17T01:16:55+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526500015/0001193125-26-500015-index.htm"
+  },
+  "0001193125-26-500027": {
+   "cik": 1515673,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "RARE"
+   ],
+   "updated": "2026-12-17T01:18:24+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526500027/0001193125-26-500027-index.htm"
+  },
+  "0001193125-26-500067": {
+   "cik": 1661059,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "AVRX",
+    "NXTC"
+   ],
+   "updated": "2026-12-17T01:31:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1661059/000119312526500067/0001193125-26-500067-index.htm"
+  },
+  "0001193125-26-500096": {
+   "cik": 1802883,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "API"
+   ],
+   "updated": "2026-12-17T01:50:25+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802883/000119312526500096/0001193125-26-500096-index.htm"
+  },
+  "0001193125-26-500196": {
+   "cik": 1058811,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "SCHEDULE 13D/A",
+   "role": "Subject",
+   "stage": "baseline",
+   "symbols": [
+    "IMMR"
+   ],
+   "updated": "2026-12-17T02:49:29+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526500196/0001193125-26-500196-index.htm"
+  },
+  "0001213900-26-130234": {
+   "cik": 1865506,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "ZEO",
+    "ZEOWW"
+   ],
+   "updated": "2026-12-17T02:16:03+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1865506/000121390026130234/0001213900-26-130234-index.htm"
+  },
+  "0001284309-26-000033": {
+   "cik": 1828791,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "DSP"
+   ],
+   "updated": "2026-12-17T01:37:34+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1828791/000128430926000033/0001284309-26-000033-index.htm"
+  },
+  "0001493152-26-057088": {
+   "cik": 1714562,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "GAME"
+   ],
+   "updated": "2026-12-17T01:02:53+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1714562/000149315226057088/0001493152-26-057088-index.htm"
+  },
+  "0001493152-26-057089": {
+   "cik": 1714562,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "GAME"
+   ],
+   "updated": "2026-12-17T01:02:59+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1714562/000149315226057089/0001493152-26-057089-index.htm"
+  },
+  "0001493152-26-057090": {
+   "cik": 1714562,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "GAME"
+   ],
+   "updated": "2026-12-17T01:03:05+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1714562/000149315226057090/0001493152-26-057090-index.htm"
+  },
+  "0001493152-26-057099": {
+   "cik": 1932072,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "3/A",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "LOBO"
+   ],
+   "updated": "2026-12-17T02:34:49+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1932072/000149315226057099/0001493152-26-057099-index.htm"
+  },
+  "0001493152-26-057100": {
+   "cik": 1932072,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "LOBO"
+   ],
+   "updated": "2026-12-17T02:36:23+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1932072/000149315226057100/0001493152-26-057100-index.htm"
+  },
+  "0001493152-26-057101": {
+   "cik": 1932072,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "SCHEDULE 13D/A",
+   "role": "Subject",
+   "stage": "baseline",
+   "symbols": [
+    "LOBO"
+   ],
+   "updated": "2026-12-17T02:38:27+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1932072/000149315226057101/0001493152-26-057101-index.htm"
+  },
+  "0001586894-26-000005": {
+   "cik": 1796280,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "baseline",
+   "symbols": [
+    "ORIC"
+   ],
+   "updated": "2026-12-17T01:42:17+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1796280/000158689426000005/0001586894-26-000005-index.htm"
+  },
+  "0001608936-26-000005": {
+   "cik": 1796280,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "baseline",
+   "symbols": [
+    "ORIC"
+   ],
+   "updated": "2026-12-17T01:38:25+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1796280/000160893626000005/0001608936-26-000005-index.htm"
+  },
+  "0001628280-26-079893": {
+   "cik": 709283,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "QMCO"
+   ],
+   "updated": "2026-12-17T01:55:19+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000162828026079893/0001628280-26-079893-index.htm"
+  },
+  "0001628280-26-079897": {
+   "cik": 1384195,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "REI"
+   ],
+   "updated": "2026-12-17T02:35:24+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1384195/000162828026079897/0001628280-26-079897-index.htm"
+  },
+  "0001654954-26-010599": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:56:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010599/0001654954-26-010599-index.htm"
+  },
+  "0001654954-26-010600": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:56:23+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010600/0001654954-26-010600-index.htm"
+  },
+  "0001654954-26-010601": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:56:29+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010601/0001654954-26-010601-index.htm"
+  },
+  "0001654954-26-010602": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:56:40+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010602/0001654954-26-010602-index.htm"
+  },
+  "0001654954-26-010603": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:56:47+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010603/0001654954-26-010603-index.htm"
+  },
+  "0001654954-26-010604": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:56:53+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010604/0001654954-26-010604-index.htm"
+  },
+  "0001654954-26-010605": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:00+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010605/0001654954-26-010605-index.htm"
+  },
+  "0001654954-26-010606": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:06+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010606/0001654954-26-010606-index.htm"
+  },
+  "0001654954-26-010607": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:15+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010607/0001654954-26-010607-index.htm"
+  },
+  "0001654954-26-010608": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:28+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010608/0001654954-26-010608-index.htm"
+  },
+  "0001654954-26-010609": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:34+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010609/0001654954-26-010609-index.htm"
+  },
+  "0001654954-26-010610": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:43+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010610/0001654954-26-010610-index.htm"
+  },
+  "0001654954-26-010611": {
+   "cik": 1375205,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "URG"
+   ],
+   "updated": "2026-12-17T01:57:50+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495426010611/0001654954-26-010611-index.htm"
+  },
+  "0001695028-26-000015": {
+   "cik": 1796280,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "baseline",
+   "symbols": [
+    "ORIC"
+   ],
+   "updated": "2026-12-17T01:40:26+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1796280/000169502826000015/0001695028-26-000015-index.htm"
+  },
+  "0001794004-26-000013": {
+   "cik": 1698991,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "ACEL"
+   ],
+   "updated": "2026-12-17T02:05:37+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1698991/000179400426000013/0001794004-26-000013-index.htm"
+  },
+  "0001794156-26-000042": {
+   "cik": 1698991,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "ACEL"
+   ],
+   "updated": "2026-12-17T02:05:26+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1698991/000179415626000042/0001794156-26-000042-index.htm"
+  },
+  "0001843103-26-000020": {
+   "cik": 1828791,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "DSP"
+   ],
+   "updated": "2026-12-17T01:36:34+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1828791/000184310326000020/0001843103-26-000020-index.htm"
+  },
+  "0001843104-26-000019": {
+   "cik": 1828791,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "DSP"
+   ],
+   "updated": "2026-12-17T01:37:05+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1828791/000184310426000019/0001843104-26-000019-index.htm"
+  },
+  "0001864306-26-000010": {
+   "cik": 1522540,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "MQ"
+   ],
+   "updated": "2026-12-17T02:35:28+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1522540/000186430626000010/0001864306-26-000010-index.htm"
+  },
+  "0001870987-26-000035": {
+   "cik": 1522540,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "MQ"
+   ],
+   "updated": "2026-12-17T02:34:39+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1522540/000187098726000035/0001870987-26-000035-index.htm"
+  },
+  "0002029249-26-000001": {
+   "cik": 1534133,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "3",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "CALC"
+   ],
+   "updated": "2026-12-17T01:58:25+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1534133/000202924926000001/0002029249-26-000001-index.htm"
+  },
+  "0002029249-26-000002": {
+   "cik": 1534133,
+   "filed": "20261216",
+   "first_seen": "2026-12-17T07:51:30.578896+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "baseline",
+   "symbols": [
+    "CALC"
+   ],
+   "updated": "2026-12-17T01:59:12+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1534133/000202924926000002/0002029249-26-000002-index.htm"
+  }
+ },
+ "started": "2026-12-17T07:51:30.578896+00:00",
+ "summary": {
+  "added": 0,
+  "held": 0,
+  "initial": true,
+  "pages": 2,
+  "pending": 0,
+  "scanned": 100,
+  "stored": 48
+ },
+ "universe": 3544,
+ "version": 1
+}
