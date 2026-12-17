@@ -1,0 +1,48 @@
+name: Radar V3 Telegram
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Radar V3 broad SEC staging"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: ['v3/telegram-20261217']
+    paths: ['.github/workflows/radar-v3-telegram.yml']
+permissions:
+  contents: read
+concurrency:
+  group: radar-v3-broad-monitor
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: radar-telegram
+          persist-credentials: false
+      - run: node radar-telegram/test.mjs
+  deliver:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: radar-telegram
+          persist-credentials: false
+          path: engine
+      - uses: actions/checkout@v6
+        with:
+          ref: radar-v3-monitor-state
+          sparse-checkout: monitor
+          path: data
+      - name: Send to the paired private chat
+        working-directory: data
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_PAIR_CODE: ${{ secrets.TELEGRAM_PAIR_CODE }}
+        run: node ../engine/radar-telegram/telegram.mjs
