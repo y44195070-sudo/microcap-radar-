@@ -2,8 +2,9 @@ name: Radar V3 broad SEC staging
 on:
   workflow_dispatch:
   schedule:
-    - cron: '8,23,38,53 10-23 * * 1-5'
-    - cron: '8,23,38,53 0-3 * * 2-6'
+    # UTC. KST [Monday 10:00, Saturday 10:00), including weekday nights.
+    - cron: '*/5 1-23 * * 1-5'
+    - cron: '*/5 0 * * 2-6'
   push:
     branches: ['v3/phase5-6-run-20261217']
     paths: ['.github/workflows/radar-v3-monitor.yml']
@@ -40,6 +41,15 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
         run: |
           set -euo pipefail
+          # Skip delayed scheduled jobs outside the window. Manual diagnostics remain available.
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            read -r day hour <<< "$(TZ=Asia/Seoul date '+%u %H')"
+            slot=$(( (day - 1) * 24 + 10#$hour ))
+            if (( slot < 10 || slot >= 130 )); then
+              echo "Skipping late run outside the KST monitor window."
+              exit 0
+            fi
+          fi
           mkdir -p monitor
           python3 -B ../engine/v3/monitor.py monitor/feed.json | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -B ../engine/v3/filing_reader.py monitor/feed.json | tee -a "$GITHUB_STEP_SUMMARY"
