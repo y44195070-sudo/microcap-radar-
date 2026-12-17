@@ -6,7 +6,7 @@ on:
     - cron: '*/5 1-23 * * 1-5'
     - cron: '*/5 0 * * 2-6'
   push:
-    branches: ['main', 'v3/phase5-9-run-20261217']
+    branches: ['main', 'v3/phase5-9b-followup']
     paths: ['.github/workflows/radar-v3-monitor.yml']
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stage:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/phase5-9-run-20261217'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/phase5-9b-followup'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '69c0aeb00e39d0c15d2f6cff0a53e6621478ec52'
+          ref: '33118ef59303e08fde1f229cdde73620469da412'
           sparse-checkout: v3
           path: engine
           persist-credentials: false
