@@ -39,7 +39,9 @@ export function batches(feed,state){
   check(url===r.url)
   const kst=new Date(Date.parse(r.updated)+32400000).toISOString().slice(5,16).replace('T',' ')
   const info=r.analysis
-  const tag=info&&info.form===r.form&&info.cik===r.cik&&Object.hasOwn(types,info.kind)?types[info.kind]:((fallback[r.form.split('/')[0]]||'신규 공시')+' · 분석 대기')
+  const colors={호재:'🟢 호재',악재:'🔴 악재',중립:'⚪ 중립',혼재:'🟠 혼재',유보:'⚪ 판단 보류'}
+  const news=info?.kind==='news59'&&info.form===r.form&&info.cik===r.cik&&r.filed&&info.filed===r.filed&&Object.hasOwn(colors,info.signal)&&typeof info.title==='string'&&/^[^@:\x00-\x1f]{1,90}$/u.test(info.title)&&!/[a-z0-9]\.[a-z]/i.test(info.title)
+  const tag=news?colors[info.signal]+' · '+info.title:info&&info.form===r.form&&info.cik===r.cik&&Object.hasOwn(types,info.kind)?types[info.kind]:((fallback[r.form.split('/')[0]]||'신규 공시')+' · 분석 대기')
   const detail=info?.form===r.form&&info.cik===r.cik&&Object.hasOwn(types,info.kind)&&info.kind.endsWith('57')&&Array.isArray(info.facts)?info.facts.find(x=>Array.isArray(x)&&['발행 언급량','본문 키워드'].includes(x[0]))?.[1]:null
   const suffix=typeof detail==='string'&&/^[가-힣A-Z0-9, ·]{1,100}$/.test(detail)?' · '+detail:''
   const line=r.symbols[0]+' · '+r.form+' · '+kst+' KST\n' +tag+suffix+'\n'+url
