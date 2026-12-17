@@ -1,0 +1,53 @@
+name: Radar V3 SEC refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 10,22 * * 1-5'
+    - cron: '23 3 * * 2-6'
+  push:
+    branches: ['v3/phase4-3-scheduled-20261217']
+    paths: ['.github/workflows/radar-v3-refresh.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: radar-v3-sec-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/phase4-3-scheduled-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '5376848aae95ab253d07006803bcd7cbda7d8c59'
+          sparse-checkout: v3
+          persist-credentials: false
+          path: engine
+      - name: Check analysis code
+        run: python3 -B -m unittest discover -s engine/v3
+      - uses: actions/checkout@v6
+        with:
+          ref: radar-v3-state
+          path: data
+          sparse-checkout: v3-state
+      - name: Collect and verify all issuers
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'Microcap Radar research https://github.com/y44195070-sudo/microcap-radar-/issues' }}
+        run: |
+          set -euo pipefail
+          python3 -B engine/v3/scheduled_refresh.py data/v3-state incoming staged --live
+      - name: Save one complete snapshot
+        working-directory: data
+        run: |
+          set -euo pipefail
+          cp ../staged/{feed.json,inventory.json,Radar-Update.html,manifest.json} v3-state/
+          git add -- v3-state
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "V3 verified refresh ${GITHUB_RUN_ID} [skip ci]"
+          git push origin HEAD:refs/heads/radar-v3-state
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/radar-v3-state | cut -f1)"
+          cat v3-state/manifest.json >> "$GITHUB_STEP_SUMMARY"
