@@ -29,6 +29,11 @@ row.analysis={form:'8-K',cik:12,kind:'issued57',facts:[['발행 언급량','12,3
 assert.match(batches(feed,{...s,sent:[]})[0].text,/시점 확인 필요 · 12,345주/)
 row.analysis.cik=99
 assert.doesNotMatch(batches(feed,{...s,sent:[]})[0].text,/12,345주/)
+row.filed='20261217'
+row.analysis={form:'8-K',cik:12,filed:row.filed,kind:'news59',signal:'악재',title:'상장 요건 미달'}
+assert.match(batches(feed,{...s,sent:[]})[0].text,/🔴 악재 · 상장 요건 미달/)
+row.analysis.title+=' @example'
+assert.doesNotMatch(batches(feed,{...s,sent:[]})[0].text,/상장 요건 미달/)
 Object.values(rows)[1].url='https://example.org/'
 assert.throws(()=>batches(feed,{...s,sent:[]}))
-console.log('14 checks passed')
+console.log('16 checks passed')
