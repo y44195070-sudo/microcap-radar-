@@ -6,7 +6,7 @@ on:
     types: [completed]
     branches: [main]
   push:
-    branches: ['v3/telegram-20261217']
+    branches: ['v3/delivery-catchup-1218']
     paths: ['.github/workflows/radar-v3-telegram.yml']
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
