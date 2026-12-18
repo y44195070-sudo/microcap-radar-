@@ -54,6 +54,19 @@ export function batches(feed,state){
  }
  return out
 }
+export async function drain(feed,state,send,save,pause=sleep){
+ const all=batches(feed,state)
+ const count=all.reduce((n,b)=>n+b.ids.length,0)
+ console.log('Pending filings:',count,'batches:',all.length)
+ for(const b of all){
+  await send(b.text)
+  state.sent.push(...b.ids)
+  await save(state)
+  await pause(1200)
+ }
+ check(batches(feed,state).length===0)
+ console.log('Telegram batches delivered:',all.length,'filings:',count,'remaining: 0')
+}
 let phase='configuration'
 async function main(){
  const token=process.env.TELEGRAM_BOT_TOKEN,code=process.env.TELEGRAM_PAIR_CODE
@@ -101,14 +114,8 @@ async function main(){
   await sleep(1200)
  }
  phase='render'
- const all=batches(JSON.parse(readFileSync('monitor/feed.json')),state)
- for(const b of all.slice(0,30)){
-  await send(b.text)
-  state.sent.push(...b.ids)
-  save(state)
-  await sleep(1200)
- }
- console.log('Telegram batches delivered:',Math.min(30,all.length))
+ await drain(JSON.parse(readFileSync('monitor/feed.json')),state,send,save)
+
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  main().catch(()=>{console.error('Telegram step failed at '+phase);process.exitCode=1})
