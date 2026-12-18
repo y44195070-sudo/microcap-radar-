@@ -6,7 +6,7 @@ on:
     - cron: '*/5 1-23 * * 1-5'
     - cron: '*/5 0 * * 2-6'
   push:
-    branches: ['main', 'v3/phase5-9b-followup']
+    branches: ['main', 'v3/delivery-catchup-1218']
     paths: ['.github/workflows/radar-v3-monitor.yml']
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stage:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/phase5-9b-followup'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3/delivery-catchup-1218'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
