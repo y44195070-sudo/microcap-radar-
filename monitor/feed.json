@@ -1,17 +1,17 @@
 {
  "anchors": [
-  "0001829864-26-000160",
-  "0001950047-26-012495",
-  "0001104659-26-139151",
-  "0002169419-26-000001",
-  "0001950047-26-012494",
-  "0000894189-26-032835",
-  "0001950047-26-012493",
-  "0001792549-26-000042",
-  "0001166003-26-000106",
-  "0001099910-26-000334"
+  "0001104659-26-139155",
+  "0001171843-26-008171",
+  "0001628280-26-080436",
+  "0001950047-26-012513",
+  "0001628280-26-080435",
+  "0002048593-26-000017",
+  "0001628280-26-080434",
+  "0001193125-26-503309",
+  "0001950047-26-012512",
+  "0001712184-26-000179"
  ],
- "checked": "2026-12-18T21:25:30.029944+00:00",
+ "checked": "2026-12-18T21:30:28.251007+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -373,6 +373,22 @@
    ],
    "updated": "2026-12-17T22:25:37+00:00"
   },
+  "0001683168-26-009667": {
+   "filed": "20261218",
+   "form": "POSASR",
+   "reason": [
+    "role"
+   ],
+   "updated": "2026-12-18T21:26:11+00:00"
+  },
+  "0001753539-26-000179": {
+   "filed": "20261218",
+   "form": "424B7",
+   "reason": [
+    "role"
+   ],
+   "updated": "2026-12-18T21:28:54+00:00"
+  },
   "0001805526-26-000218": {
    "filed": "20261218",
    "form": "FWP",
@@ -390,7 +406,7 @@
    "updated": "2026-12-17T05:15:05+00:00"
   }
  },
- "latest": "2026-12-18T21:25:13+00:00",
+ "latest": "2026-12-18T21:30:04+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -2171,7 +2187,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000073/0000879635-26-000073-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -4777,7 +4793,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -6795,6 +6811,20 @@
    "updated": "2026-12-18T21:21:56+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926139146/0001104659-26-139146-index.htm"
   },
+  "0001104659-26-139152": {
+   "cik": 94344,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "8-K",
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "STC"
+   ],
+   "updated": "2026-12-18T21:25:26+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/94344/000110465926139152/0001104659-26-139152-index.htm"
+  },
   "0001123292-26-001707": {
    "analysis": {
     "cik": 1134115,
@@ -8493,6 +8523,20 @@
    "updated": "2026-12-18T21:05:17+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1840416/000117184326008167/0001171843-26-008167-index.htm"
   },
+  "0001171843-26-008171": {
+   "cik": 1296484,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "6-K",
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "TOPS"
+   ],
+   "updated": "2026-12-18T21:30:03+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1296484/000117184326008171/0001171843-26-008171-index.htm"
+  },
   "0001172661-26-005507": {
    "cik": 1984060,
    "filed": "20261218",
@@ -9166,6 +9210,88 @@
    ],
    "updated": "2026-12-17T14:56:22+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/721994/000118942226000041/0001189422-26-000041-index.htm"
+  },
+  "0001192482-26-000588": {
+   "analysis": {
+    "cik": 2033383,
+    "facts": [
+     [
+      "보고자",
+      "Consilium Investment Management, LLC · Consilium Frontier Equity Fund, L.P. · Consilium Extended Opportunities Fund, L.P. · Consilium GP, LLC · Consilium Investment Capital, INC. · Binder Jonathan · Cassel Charles T. III"
+     ],
+     [
+      "보고 기준일",
+      "2025-10-22"
+     ],
+     [
+      "Common Stock",
+      "4,504,241주"
+     ],
+     [
+      "Common Stock",
+      "4,072,414주"
+     ],
+     [
+      "Common Stock",
+      "564,412주"
+     ],
+     [
+      "Common Stock",
+      "564,413주"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "3",
+    "kind": "initial",
+    "sha256": "d563d485bf0cf332d759d667270f4b50c2e5c69f17ff910b60851313d1e1875e"
+   },
+   "cik": 2033383,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "3",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "FUSE",
+    "FUSEW"
+   ],
+   "updated": "2026-12-18T21:26:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2033383/000119248226000588/0001192482-26-000588-index.htm"
+  },
+  "0001192482-26-000589": {
+   "analysis": {
+    "cik": 2033383,
+    "facts": [
+     [
+      "보고자",
+      "Consilium Frontier Equity Fund, L.P. · Consilium Investment Management, LLC · Consilium GP, LLC · Consilium Investment Capital, INC. · Binder Jonathan · Cassel Charles T. III"
+     ],
+     [
+      "보고 기준일",
+      "2025-12-23"
+     ],
+     [
+      "2025-12-23 · P 취득",
+      "Common Stock × 588,235 · $1.7"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "4",
+    "kind": "purchase",
+    "sha256": "9e789bca876a01fac9befd4ae28e1b4794a2fb88dc86c155e4f4d355fc72577a"
+   },
+   "cik": 2033383,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "FUSE",
+    "FUSEW"
+   ],
+   "updated": "2026-12-18T21:27:19+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2033383/000119248226000589/0001192482-26-000589-index.htm"
   },
   "0001193125-26-499992": {
    "analysis": {
@@ -15691,7 +15817,7 @@
     "AVRX",
     "NXTC"
    ],
-   "tries59": 2,
+   "tries59": 3,
    "updated": "2026-12-18T21:15:03+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1661059/000119312526503277/0001193125-26-503277-index.htm"
   },
@@ -15794,6 +15920,58 @@
    ],
    "updated": "2026-12-18T21:23:28+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526503294/0001193125-26-503294-index.htm"
+  },
+  "0001193125-26-503301": {
+   "cik": 1826889,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "S-8",
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BODI"
+   ],
+   "updated": "2026-12-18T21:26:11+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1826889/000119312526503301/0001193125-26-503301-index.htm"
+  },
+  "0001193125-26-503302": {
+   "analysis": {
+    "cik": 2140859,
+    "facts": [
+     [
+      "보고자",
+      "AI Talawar Investor LLC · ACCESS INDUSTRIES MANAGEMENT, LLC · Khanda Therapeutics L.P. · LBIT 2002 LLC · Blavatnik Len"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-08"
+     ],
+     [
+      "Common Stock",
+      "6,272,500주"
+     ],
+     [
+      "Common Stock",
+      "9,500,000주"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "3",
+    "kind": "initial",
+    "sha256": "796e722b0d0eb400c2361bfd7224828311f23dcd9fc11287cc9b76d16b43d3d7"
+   },
+   "cik": 2140859,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "3",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "TLWR"
+   ],
+   "updated": "2026-12-18T21:25:43+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2140859/000119312526503302/0001193125-26-503302-index.htm"
   },
   "0001193805-26-001643": {
    "analysis": {
@@ -17084,7 +17262,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -17132,7 +17310,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -17146,7 +17324,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -19607,6 +19785,20 @@
    ],
    "updated": "2026-12-18T21:19:30+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1345099/000121390026130929/0001213900-26-130929-index.htm"
+  },
+  "0001213900-26-130932": {
+   "cik": 1743340,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "6-K",
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "TC"
+   ],
+   "updated": "2026-12-18T21:26:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1743340/000121390026130932/0001213900-26-130932-index.htm"
   },
   "0001214659-26-015573": {
    "analysis": {
@@ -22627,7 +22819,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -22641,7 +22833,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -22655,7 +22847,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -22669,7 +22861,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -22683,7 +22875,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -22697,7 +22889,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -22711,7 +22903,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 251,
+   "attempts": 252,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -22725,7 +22917,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 250,
+   "attempts": 251,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -22739,7 +22931,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 250,
+   "attempts": 251,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -22753,7 +22945,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 250,
+   "attempts": 251,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -22767,7 +22959,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 250,
+   "attempts": 251,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -32175,6 +32367,22 @@
    "updated": "2026-12-18T14:02:45+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000178/0001712184-26-000178-index.htm"
   },
+  "0001712184-26-000179": {
+   "cik": 1712184,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "S-8",
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "LILA",
+    "LILAK",
+    "LILAP"
+   ],
+   "updated": "2026-12-18T21:29:15+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000179/0001712184-26-000179-index.htm"
+  },
   "0001714174-26-000123": {
    "analysis": {
     "cik": 1714174,
@@ -33609,6 +33817,40 @@
    ],
    "updated": "2026-12-18T21:25:13+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1829864/000182986426000160/0001829864-26-000160-index.htm"
+  },
+  "0001829864-26-000162": {
+   "analysis": {
+    "cik": 1829864,
+    "facts": [
+     [
+      "보고자",
+      "Gold Garrett William"
+     ],
+     [
+      "보고 기준일",
+      "2026-03-31"
+     ],
+     [
+      "Class A Common Stock",
+      "5,242주"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "3/A",
+    "kind": "initial",
+    "sha256": "ad626ca63ae560e445e958e2306463ca9b899df0feedb0229bb08e639593615c"
+   },
+   "cik": 1829864,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "3/A",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "TASK"
+   ],
+   "updated": "2026-12-18T21:28:08+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829864/000182986426000162/0001829864-26-000162-index.htm"
   },
   "0001832041-26-000005": {
    "analysis": {
@@ -36339,6 +36581,387 @@
    "updated": "2026-12-18T21:24:05+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1768267/000195004726012491/0001950047-26-012491-index.htm"
   },
+  "0001950047-26-012502": {
+   "analysis": {
+    "cik": 1023024,
+    "facts": [
+     [
+      "매각 예정자",
+      "MATTHEW LEONARD"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 2,000"
+     ],
+     [
+      "신고 시장가액",
+      "$144,820"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "0c6a6aff4ccb5764b942be89e3094215ff56f20dbfd2aa1e53758022c3519a1e"
+   },
+   "cik": 1023024,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ANIP"
+   ],
+   "updated": "2026-12-18T21:26:52+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1023024/000195004726012502/0001950047-26-012502-index.htm"
+  },
+  "0001950047-26-012504": {
+   "analysis": {
+    "cik": 1674632,
+    "facts": [
+     [
+      "매각 예정자",
+      "MICHAEL MENSINGER"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 2,350"
+     ],
+     [
+      "신고 시장가액",
+      "$57,998"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "06183772bf27699f8bb0814f0098dc00eff5db6a107f9b3f023c63c8417ca8cc"
+   },
+   "cik": 1674632,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BBNX"
+   ],
+   "updated": "2026-12-18T21:27:17+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1674632/000195004726012504/0001950047-26-012504-index.htm"
+  },
+  "0001950047-26-012505": {
+   "analysis": {
+    "cik": 1422930,
+    "facts": [
+     [
+      "매각 예정자",
+      "THE BIRCHWOOD TRUST U/T/A DTD 09/10/2012"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 15,000"
+     ],
+     [
+      "신고 시장가액",
+      "$350,100"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "a1478a16d144b60be2a472af4cdd5a585f9d9be6cdd5c16da65df70205617be4"
+   },
+   "cik": 1422930,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PUBM"
+   ],
+   "updated": "2026-12-18T21:27:32+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1422930/000195004726012505/0001950047-26-012505-index.htm"
+  },
+  "0001950047-26-012506": {
+   "analysis": {
+    "cik": 1422930,
+    "facts": [
+     [
+      "매각 예정자",
+      "THE MARAIS IRR TRUST U/T/A DTD 08/28/2020"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 15,000"
+     ],
+     [
+      "신고 시장가액",
+      "$350,100"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "ffc17fc4ee963aa0727be5318c713fa0944277914f8f62dea6f1eed5852daf52"
+   },
+   "cik": 1422930,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PUBM"
+   ],
+   "updated": "2026-12-18T21:27:46+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1422930/000195004726012506/0001950047-26-012506-index.htm"
+  },
+  "0001950047-26-012507": {
+   "analysis": {
+    "cik": 1422930,
+    "facts": [
+     [
+      "매각 예정자",
+      "THE TUSCAN IRR TRUST U/T/A DTD 08/28/2020"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 15,000"
+     ],
+     [
+      "신고 시장가액",
+      "$350,100"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "a0c044127245a5f3b093de3edc98a30565baf24948c31f16b2a8cf15e8c9d0da"
+   },
+   "cik": 1422930,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PUBM"
+   ],
+   "updated": "2026-12-18T21:28:04+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1422930/000195004726012507/0001950047-26-012507-index.htm"
+  },
+  "0001950047-26-012508": {
+   "analysis": {
+    "cik": 1422930,
+    "facts": [
+     [
+      "매각 예정자",
+      "THE RAJN TRUST -  A U/T/A DTD 06/08/2013"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 15,000"
+     ],
+     [
+      "신고 시장가액",
+      "$350,100"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "87cb6d1dd65a17340e375dc880f99082942a39e9e70025ee6049230dccc643c6"
+   },
+   "cik": 1422930,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PUBM"
+   ],
+   "updated": "2026-12-18T21:28:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1422930/000195004726012508/0001950047-26-012508-index.htm"
+  },
+  "0001950047-26-012509": {
+   "analysis": {
+    "cik": 1422930,
+    "facts": [
+     [
+      "매각 예정자",
+      "THE RAJN TRUST -  N U/T/A DTD 06/08/2013"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 15,000"
+     ],
+     [
+      "신고 시장가액",
+      "$350,100"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "0b08d3ee33ac6ced3f20010d87b3bc72773a21cd1d8b5d1fdafab8b81bbafbf7"
+   },
+   "cik": 1422930,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PUBM"
+   ],
+   "updated": "2026-12-18T21:28:36+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1422930/000195004726012509/0001950047-26-012509-index.htm"
+  },
+  "0001950047-26-012510": {
+   "analysis": {
+    "cik": 1883085,
+    "facts": [
+     [
+      "매각 예정자",
+      "TAMI ROSEN"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 8,504"
+     ],
+     [
+      "신고 시장가액",
+      "$129,430.88"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "31991c54492555234c82b54ec7805a38e2377b24920a3fbe701f8a43ae53eda0"
+   },
+   "cik": 1883085,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PGY",
+    "PGYWW"
+   ],
+   "updated": "2026-12-18T21:28:48+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1883085/000195004726012510/0001950047-26-012510-index.htm"
+  },
+  "0001950047-26-012511": {
+   "analysis": {
+    "cik": 1524566,
+    "facts": [
+     [
+      "매각 예정자",
+      "APEKSHA GARGA"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 50,000"
+     ],
+     [
+      "신고 시장가액",
+      "$491,000"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "42bb4759749ed460c7761fd9f2dad3b970a8f885875066636a0f1495d456ef33"
+   },
+   "cik": 1524566,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "WLTH"
+   ],
+   "updated": "2026-12-18T21:29:05+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1524566/000195004726012511/0001950047-26-012511-index.htm"
+  },
+  "0001950047-26-012512": {
+   "analysis": {
+    "cik": 1524566,
+    "facts": [
+     [
+      "매각 예정자",
+      "DAVID FORTUNATO"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 50,000"
+     ],
+     [
+      "신고 시장가액",
+      "$491,000"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "87312b56dee62b74e6598a51f64f8519babfd9855f6b6b7c4b13c07313db00c7"
+   },
+   "cik": 1524566,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "WLTH"
+   ],
+   "updated": "2026-12-18T21:29:24+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1524566/000195004726012512/0001950047-26-012512-index.htm"
+  },
   "0001950129-26-000010": {
    "analysis": {
     "cik": 1325618,
@@ -36562,6 +37185,44 @@
    ],
    "updated": "2026-12-18T21:19:15+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1828791/000195824426000818/0001958244-26-000818-index.htm"
+  },
+  "0001958244-26-000819": {
+   "analysis": {
+    "cik": 1617553,
+    "facts": [
+     [
+      "매각 예정자",
+      "David Travers"
+     ],
+     [
+      "예정일",
+      "12/18/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 24,705"
+     ],
+     [
+      "신고 시장가액",
+      "$173,429.1"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "a41dd12395b025f087cca0ce8df8f5945e527cc0b5d0e44b11b127988c0265ae"
+   },
+   "cik": 1617553,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ZIP"
+   ],
+   "updated": "2026-12-18T21:26:29+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1617553/000195824426000819/0001958244-26-000819-index.htm"
   },
   "0001959173-26-008887": {
    "analysis": {
@@ -38518,6 +39179,56 @@
    ],
    "updated": "2026-12-18T00:08:17+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1674632/000204849726000041/0002048497-26-000041-index.htm"
+  },
+  "0002048593-26-000017": {
+   "analysis": {
+    "cik": 1674632,
+    "facts": [
+     [
+      "보고자",
+      "Saint Sean"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-16"
+     ],
+     [
+      "2026-12-16 · M 취득",
+      "Common Stock × 4,942 · $5.1"
+     ],
+     [
+      "2026-12-16 · S 처분",
+      "Common Stock × 4,942 · $24.5674"
+     ],
+     [
+      "2026-12-16 · M 처분",
+      "Employee Stock Option (right to buy) × 4,942"
+     ],
+     [
+      "행사가",
+      "$5.1"
+     ],
+     [
+      "사전 거래계획",
+      "10b5-1 표시"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "4",
+    "kind": "mixed",
+    "sha256": "ead8eb4c5d4ec233cabf371532c11d8fa8e29b91ca6eb103d94e1f50290bb817"
+   },
+   "cik": 1674632,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T21:30:28.251007+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BBNX"
+   ],
+   "updated": "2026-12-18T21:29:41+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1674632/000204859326000017/0002048593-26-000017-index.htm"
   },
   "0002049662-26-000025": {
    "analysis": {
@@ -41486,13 +42197,13 @@
  },
  "started": "2026-12-17T07:51:30.578896+00:00",
  "summary": {
-  "added": 8,
-  "held": 47,
+  "added": 21,
+  "held": 49,
   "initial": false,
-  "pages": 2,
-  "pending": 1179,
-  "scanned": 124,
-  "stored": 1239
+  "pages": 3,
+  "pending": 1200,
+  "scanned": 174,
+  "stored": 1260
  },
  "universe": 3544,
  "version": 1
