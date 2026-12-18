@@ -1,17 +1,17 @@
 {
  "anchors": [
-  "0001829126-26-013594",
-  "0001225208-26-009775",
-  "0001020242-26-000114",
-  "0001918704-26-039575",
-  "0001213900-26-130715",
-  "0001445546-26-009531",
-  "0001642981-26-000001",
-  "0001193125-26-502222",
-  "0001020242-26-000113",
-  "0001445546-26-009510"
+  "0001839882-26-060719",
+  "0001213900-26-130722",
+  "0001839882-26-060718",
+  "0001020242-26-000115",
+  "0001012975-26-001196",
+  "0001140361-26-048731",
+  "0001104659-26-138937",
+  "0001140361-26-048730",
+  "0001709819-26-000002",
+  "0001829126-26-013594"
  ],
- "checked": "2026-12-18T15:00:31.450082+00:00",
+ "checked": "2026-12-18T15:05:30.603816+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -326,7 +326,7 @@
    "updated": "2026-12-17T05:15:05+00:00"
   }
  },
- "latest": "2026-12-18T14:59:34+00:00",
+ "latest": "2026-12-18T15:05:09+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -1762,7 +1762,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/876167/000087616726000145/0000876167-26-000145-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -4175,7 +4175,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -13508,7 +13508,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -13556,7 +13556,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -13570,7 +13570,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -15309,6 +15309,48 @@
    ],
    "updated": "2026-12-18T14:25:39+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1854572/000121390026130699/0001213900-26-130699-index.htm"
+  },
+  "0001213900-26-130722": {
+   "analysis": {
+    "cik": 1738699,
+    "facts": [
+     [
+      "본문 키워드",
+      "워런트"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "… value US$0.01 per share (the “SEALSQ Ordinary Shares”), (ii) Pre-Funded Warrants to purchase up to 24,000,000 SEALSQ Ordinary Shares (the “Pre-Funded Warrants”), and…"
+     ],
+     [
+      "행사가·전환가 원문",
+      "…ercise price of the Pre-Funded Warrants, except for a nominal exercise price of $0.0001 per Pre-Funded Warrant Share, will be pre-funded to SEALSQ on or prior to the Initia…"
+     ],
+     [
+      "한도 문구 원문",
+      "…ring. SEALSQ also agreed to reimburse the Placement Agent for up to $100,000 for the reasonable and accounted fees and expenses of legal counsel. Pre-Funded Warr…"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "6-K",
+    "kind": "terms57",
+    "sha256": "53700a0cb066dc01e847e5c3b282fbc4d8f59676e58bfeb6f4eccbe560357f6e"
+   },
+   "cik": 1738699,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T15:05:30.603816+00:00",
+   "form": "6-K",
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "WQEY"
+   ],
+   "updated": "2026-12-18T15:04:05+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738699/000121390026130722/0001213900-26-130722-index.htm"
   },
   "0001214659-26-015573": {
    "analysis": {
@@ -17734,7 +17776,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -17748,7 +17790,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -17762,7 +17804,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -17776,7 +17818,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -17790,7 +17832,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -17804,7 +17846,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -17818,7 +17860,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 175,
+   "attempts": 176,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -17832,7 +17874,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 174,
+   "attempts": 175,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -17846,7 +17888,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 174,
+   "attempts": 175,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -17860,7 +17902,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 174,
+   "attempts": 175,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -17874,7 +17916,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 174,
+   "attempts": 175,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -25095,6 +25137,40 @@
    ],
    "updated": "2026-12-17T13:07:29+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1708055/000170805526000101/0001708055-26-000101-index.htm"
+  },
+  "0001709819-26-000002": {
+   "analysis": {
+    "category": "실적",
+    "cik": 1709819,
+    "facts": [
+     [
+      "확인 문서",
+      "EX-99.1"
+     ],
+     [
+      "근거 원문",
+      "xhibit 99.1 Four Seasons Education Reports First Half of Fiscal Year 2027 Unaudited Financial Results SHANGHAI, December 18, 2026 (PRNewswire) – Four Seasons Education (Cayman) Inc. (“Four Seasons Education” or the “Compa"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "5064b1ab1576882cdc0587c763950746f8cf557accd384e429aecabd8f138e35",
+    "signal": "유보",
+    "summary": "첨부 발표자료에서 ‘실적 발표’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.",
+    "title": "실적 발표"
+   },
+   "cik": 1709819,
+   "filed": "20261218",
+   "first_seen": "2026-12-18T15:05:30.603816+00:00",
+   "form": "6-K",
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "FEDU"
+   ],
+   "updated": "2026-12-18T15:00:20+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1709819/000170981926000002/0001709819-26-000002-index.htm"
   },
   "0001712184-26-000178": {
    "analysis": {
@@ -32544,13 +32620,13 @@
  },
  "started": "2026-12-17T07:51:30.578896+00:00",
  "summary": {
-  "added": 0,
+  "added": 2,
   "held": 39,
   "initial": false,
   "pages": 2,
-  "pending": 894,
-  "scanned": 164,
-  "stored": 954
+  "pending": 896,
+  "scanned": 166,
+  "stored": 956
  },
  "universe": 3544,
  "version": 1
