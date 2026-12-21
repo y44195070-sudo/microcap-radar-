@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from xml.etree import ElementTree as ET
+import material64
 import supply_screen57 as supply
 from filing_reader import need
 FORMS=supply.FORMS|{'425','EFFECT','DEF 14A','DEFA14A','PRE 14A','S-8','10-K','10-Q','20-F','40-F','6-K','SC 13G','SCHEDULE 13G','SCHEDULE 13D','NT 10-K','NT 10-Q'}
@@ -69,12 +70,24 @@ def analyze(a,r,raw):
             d=m[1];date=d[:4]+'-'+d[4:6]+'-'+d[6:]
             title=('분기' if f=='10-Q' else '연간')+' 보고서 제출'
             return report(r,digest,'보고',title,date+' 결산 기준으로 사업과 재무 상태를 보고했습니다. 매출과 손익의 증감은 아직 계산하지 않았습니다.',m[0])
+    details=None
+    if f in ('8-K','6-K'):
+        details=material64.extract(f,parts)
+        if details:
+            dcat,dtitle,summary,facts=details
     for cat,title,pat in RULES:
+        if f in ('8-K','6-K') and cat=='상장':continue
         for name,t in sorted(parts,key=lambda x:not x[0].startswith('EX-99')):
             for match in re.finditer(pat,t,re.I):
                 if re.search('not |unless |if |previously |failed to ',t[max(0,match.start()-65):match.start()],re.I):continue
                 excerpt=t[max(0,match.start()-35):match.end()+120]
+                if details:
+                    facts=[['확인 문서',name],['근거 원문',excerpt]]+facts
+                    if cat in ('재무','실적','병합','공급') or (dcat in ('인사','주총') and cat!=dcat):
+                        return report(r,digest,cat,title,title+' 관련 문구가 있습니다. 함께 확인할 내용입니다. '+summary,'',facts=facts)
+                    return report(r,digest,dcat,dtitle,summary,'',facts=facts)
                 return report(r,digest,cat,title,('첨부 발표자료' if name.startswith('EX-99') else '공시 본문')+'에서 ‘'+title+'’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.',excerpt,facts=[['확인 문서',name],['근거 원문',excerpt]])
+    if details:return report(r,digest,dcat,dtitle,summary,'',facts=facts)
     return None
 def fetch(a,r):
     need(re.fullmatch(r'\d{10}-\d{2}-\d{6}',a))
@@ -86,14 +99,20 @@ def enrich(data,get=fetch,verified=None):
     if verified is None:verified=json.loads(Path(__file__).with_name('reports59.json').read_bytes())
     start=time.monotonic()
     todo=[]
+    backlog=[]
     for a,r in data['rows'].items():
         v=verified.get(a)
         if v and all(v[k]==r[k] for k in ('form','filed','cik')):
             r['analysis']=v
         if r['form'].removesuffix('/A') in FORMS and not r.get('analysis') and not r.get('screen59') and r.get('tries59',0)<3:todo.append((a,r))
+        elif (r['form'].removesuffix('/A') in ('8-K','6-K') and r.get('screen59')=='manual'
+              and not r.get('analysis') and r.get('review64',0)<3):
+            backlog.append((a,r))
     todo.sort(key=lambda z:(z[1].get('tries59',0),z[1]['first_seen']))
     added=failed=0
-    for a,r in todo[:90]:
+    backlog.sort(key=lambda z:(z[1].get('review64',0),-int(z[1]['filed'])))
+    queue=todo[:90]+backlog[:min(15,max(0,90-len(todo)))]
+    for a,r in queue:
         if time.monotonic()-start>125:break
         try:
             raw=get(a,r)
@@ -103,12 +122,17 @@ def enrich(data,get=fetch,verified=None):
                 except (ValueError,IndexError):screen=None
                 if screen and result:result['facts'].extend(screen['facts'])
                 elif screen:result=screen
-            if result:r['analysis']=result;added+=1
+            if r['form'].removesuffix('/A') in ('8-K','6-K'):r['review64']=3
+            if result:
+                r.pop('screen59',None)
+                r['analysis']=result
+                added+=1
             else:r['screen59']='manual'
         except Exception as exc:
             failed+=1
             if isinstance(exc,HTTPError) and exc.code in (403,429):break
-            r['tries59']=r.get('tries59',0)+1
+            key='review64' if r.get('screen59') else 'tries59'
+            r[key]=r.get(key,0)+1
     print('Events added',added,'backlog',len(todo),'deferred',failed)
     return data
 if __name__=='__main__':

@@ -32,3 +32,38 @@ class Events(unittest.TestCase):
  def test_effect(self):
   xml='<XML><x><submissionType>EFFECT</submissionType><testOrLive>LIVE</testOrLive><effectiveData><submissionType>POS AM</submissionType><cik>65270</cik><fileNumber>333-12</fileNumber><finalEffectivenessDispDate>2026-12-17</finalEffectivenessDispDate></effectiveData></x></XML>'
   self.assertEqual(analyze(a,dict(r,form='EFFECT'),sample(xml).replace(b'8-K',b'EFFECT'))['signal'],'중립')
+
+class Material(unittest.TestCase):
+ def read(self,text,form='6-K'):
+  return analyze(a,dict(r,form=form),sample(text).replace(b'8-K',form.encode()))
+ def test_business(self):
+  self.assertEqual(self.read('We signed a supply agreement')['category'],'계약')
+  self.assertEqual(self.read('We entered into a credit agreement')['category'],'조달')
+  self.assertEqual(self.read('Company issued and sold 1,000 shares of common stock')['category'],'공급')
+  self.assertIsNone(self.read('Company has not signed a supply agreement'))
+  self.assertIsNone(self.read('Previously entered into a loan agreement'))
+ def test_listing(self):
+  self.assertIsNone(self.read('We have not regained compliance with Nasdaq'))
+  for t in ['Company regained compliance with Nasdaq','We received a notice of deficiency under the minimum bid price requirement','Issuer received a delisting determination']:
+   x=self.read(t)
+   self.assertEqual((x['category'],x['signal']),('상장','유보'))
+   self.assertIn(t,x['facts'][1][1])
+ def test_heading(self):
+  t='Item 3.01 Notice of Delisting or Failure to Satisfy a Continued Listing Rule'
+  self.assertIsNone(self.read(t,'8-K'))
+  self.assertIsNone(self.read('See '+t,'8-K'))
+  x=analyze(a,r,sample('').replace(b'See attached',t.encode()))
+  self.assertEqual(x['title'],'상장 요건·상장폐지 관련 보고')
+ def test_earnings(self):
+  x=self.read('Issuer reports financial results. It signed a supply agreement.')
+  self.assertEqual(x['category'],'실적')
+  self.assertIn('사업 계약',x['summary'])
+ def test_revisit(self):
+  rows={a:dict(r,screen59='manual')}
+  enrich({'rows':rows},lambda *_:sample('We signed a supply agreement'),{})
+  self.assertNotIn('screen59',rows[a])
+  self.assertEqual(rows[a]['analysis']['category'],'계약')
+  del rows[a]['analysis']
+  rows[a]['screen59']='manual'
+  enrich({'rows':rows},lambda *_:self.fail(),{})
+  self.assertNotIn('analysis',rows[a])
