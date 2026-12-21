@@ -1,17 +1,17 @@
 {
  "anchors": [
-  "0001959173-26-008930",
-  "0001918704-26-039667",
-  "0001580642-26-008483",
-  "0001013594-26-001283",
-  "0001655589-26-001596",
-  "0001918704-26-039666",
-  "0001193125-26-504536",
-  "0001193125-26-504534",
-  "0001193125-26-504533",
-  "0001867587-26-000006"
+  "0002000385-26-000003",
+  "0001959173-26-008933",
+  "0001551017-26-000007",
+  "0001918704-26-039668",
+  "0001193125-26-504543",
+  "0001959173-26-008932",
+  "0001178913-26-005792",
+  "0001580642-26-008484",
+  "0001959173-26-008931",
+  "0001959173-26-008930"
  ],
- "checked": "2026-12-21T14:45:31.684236+00:00",
+ "checked": "2026-12-21T14:50:30.049843+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -586,7 +586,7 @@
    "updated": "2026-12-17T05:15:05+00:00"
   }
  },
- "latest": "2026-12-21T14:45:04+00:00",
+ "latest": "2026-12-21T14:49:14+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -2500,7 +2500,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/891166/000089116626000097/0000891166-26-000097-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -6007,7 +6007,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -7372,12 +7372,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926139035/0001104659-26-139035-index.htm"
   },
   "0001104659-26-139045": {
+   "analysis": {
+    "category": "인사",
+    "cik": 916907,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02. Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "ca454a046b9b4f5a3cdfa5b7261d2bfd38eed1b56bcb6e866e8b4eb1fcfcdb8e",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
    "cik": 916907,
    "filed": "20261218",
    "first_seen": "2026-12-18T18:55:29.388406+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "SMBC"
@@ -7620,12 +7641,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1612720/000110465926139104/0001104659-26-139104-index.htm"
   },
   "0001104659-26-139106": {
+   "analysis": {
+    "category": "인사",
+    "cik": 1746109,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02 Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "c6e621a2c346cad94269234bcdb07629dafd8b062f148f7b0e53f40170ba2443",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
    "cik": 1746109,
    "filed": "20261218",
    "first_seen": "2026-12-18T21:05:29.421001+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "BFC"
@@ -7865,6 +7907,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:10:29.030243+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -8073,12 +8116,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926139146/0001104659-26-139146-index.htm"
   },
   "0001104659-26-139152": {
+   "analysis": {
+    "category": "인사",
+    "cik": 94344,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "ITEM 5.02. DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICER"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "bd92dcda48147f15032b05bf2e38ac231477ab90aadb5d568ae89dcdce2d6065",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
    "cik": 94344,
    "filed": "20261218",
    "first_seen": "2026-12-18T21:30:28.251007+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "STC"
@@ -8126,6 +8190,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:35:35.404938+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -8683,6 +8748,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T22:05:29.659332+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -8919,12 +8985,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/912728/000110465926139206/0001104659-26-139206-index.htm"
   },
   "0001104659-26-139207": {
+   "analysis": {
+    "category": "상장",
+    "cik": 1867834,
+    "facts": [
+     [
+      "확인 문서",
+      "EX-99.1 · 최저 주가 기준 미달 통지 언급"
+     ],
+     [
+      "최저 주가 기준 미달 통지 언급 원문",
+      "nology solutions provider, today announced that the Company received written notification (the \"Notification Letter\") from The Nasdaq Stock Market LLC (\"Nasdaq\") on December 14, 2026, indicating that the Company is not in compliance with the minimum bid price requirement set forth in the Nasdaq rules for continued listing on Nasdaq, which requires listed se"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "1c5e448e2275d127ac51779e528fa24970a9d8a9cceba73acba3dd4e24710bf5",
+    "signal": "유보",
+    "summary": "최저 주가 요건에 관한 미달 통지 문구가 있습니다. 개선 기한과 연장 여부를 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "최저 주가 기준 미달 통지 언급"
+   },
    "cik": 1867834,
    "filed": "20261218",
    "first_seen": "2026-12-18T22:25:28.809066+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "BRAG"
@@ -8933,12 +9020,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867834/000110465926139207/0001104659-26-139207-index.htm"
   },
   "0001104659-26-139208": {
+   "analysis": {
+    "category": "주총",
+    "cik": 1662684,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 주주 표결 결과 보고"
+     ],
+     [
+      "주주 표결 결과 보고 원문",
+      "Item 5.07 Submission of Matters to a Vote of Security Holders. On December 17, 2026, the Company held its 2026 Annual Meeting of Stockholders by live webca"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "25de9c0030fe449a2bafcf29a2632a1ac961aed5ceea8e48204d4645fc6b0284",
+    "signal": "유보",
+    "summary": "주주가 투표한 안건에 관한 보고입니다. 가결된 안건과 실제 시행일을 구분하세요.",
+    "title": "주주 표결 결과 보고"
+   },
    "cik": 1662684,
    "filed": "20261218",
    "first_seen": "2026-12-18T22:30:34.391153+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "KULR"
@@ -11135,12 +11243,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2011514/000114036126048690/0001140361-26-048690-index.htm"
   },
   "0001140361-26-048726": {
+   "analysis": {
+    "category": "인사",
+    "cik": 800457,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02. Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "4873eca6f114fed1b9d66f195776bae839d67a21eae3d09332725cebf67b48d5",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
    "cik": 800457,
    "filed": "20261218",
    "first_seen": "2026-12-18T14:50:28.978092+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "DGICA",
@@ -11196,6 +11325,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:10:29.030243+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -11426,12 +11556,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1739016/000114036126048852/0001140361-26-048852-index.htm"
   },
   "0001140361-26-048855": {
+   "analysis": {
+    "category": "조달",
+    "cik": 1731348,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 증권 매매계약 체결 언급"
+     ],
+     [
+      "증권 매매계약 체결 언급 원문",
+      "ly owned subsidiary of Tilray Brands, Inc. (the “Company”), entered into a Share Purchase Agreement (the “Purchase Agreement”) with Carlsberg Breweries A/S and Kronenbourg SAS (the “Sellers”) to acqu"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "3c0d3b214c72d1f0d3d43ff609dc63d2e57c92d471a51142f9260687096999b4",
+    "signal": "유보",
+    "summary": "증권을 사고파는 계약을 맺었습니다. 회사가 주식을 새로 발행하는지, 기존 주주끼리 거래하는지 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "증권 매매계약 체결 언급"
+   },
    "cik": 1731348,
    "filed": "20261218",
    "first_seen": "2026-12-18T21:20:29.144420+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "TLRY"
@@ -11938,6 +12089,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T16:20:29.495948+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -11986,6 +12138,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:30:28.251007+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -12056,12 +12209,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1296484/000117184326008173/0001171843-26-008173-index.htm"
   },
   "0001171843-26-008174": {
+   "analysis": {
+    "category": "인사",
+    "cik": 1478454,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02. Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "00fb993905821b7f8278987d4810413cebc06a232d328e298053c19706d303e7",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
    "cik": 1478454,
    "filed": "20261218",
    "first_seen": "2026-12-18T22:05:29.659332+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "OBMT"
@@ -12717,8 +12891,23 @@
    "updated": "2026-12-21T11:02:03+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1024672/000117891326005790/0001178913-26-005790-index.htm"
   },
+  "0001178913-26-005792": {
+   "cik": 1801834,
+   "filed": "20261221",
+   "first_seen": "2026-12-21T14:50:30.049843+00:00",
+   "form": "6-K",
+   "review64": 3,
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PRFX"
+   ],
+   "updated": "2026-12-21T14:46:15+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005792/0001178913-26-005792-index.htm"
+  },
   "0001183010-26-000086": {
-   "attempts": 158,
+   "attempts": 159,
    "cik": 58361,
    "filed": "20261218",
    "first_seen": "2026-12-18T23:10:29.766319+00:00",
@@ -13034,6 +13223,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T13:15:34.057750+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -23370,7 +23560,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -23418,7 +23608,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -23432,7 +23622,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -31100,7 +31290,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31114,7 +31304,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31128,7 +31318,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31142,7 +31332,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31156,7 +31346,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -31170,7 +31360,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -31184,7 +31374,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 428,
+   "attempts": 429,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -31198,7 +31388,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 427,
+   "attempts": 428,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -31212,7 +31402,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 427,
+   "attempts": 428,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -31226,7 +31416,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 427,
+   "attempts": 428,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -31240,7 +31430,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 427,
+   "attempts": 428,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -51279,6 +51469,44 @@
    "updated": "2026-12-18T21:38:20+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1261654/000195917326008929/0001959173-26-008929-index.htm"
   },
+  "0001959173-26-008931": {
+   "analysis": {
+    "cik": 882796,
+    "facts": [
+     [
+      "매각 예정자",
+      "Barnes Alane P"
+     ],
+     [
+      "예정일",
+      "12/21/2026"
+     ],
+     [
+      "매각 예정 수량",
+      "Common × 21,874"
+     ],
+     [
+      "신고 시장가액",
+      "$156,836.58"
+     ]
+    ],
+    "filed": "20261221",
+    "form": "144",
+    "kind": "notice",
+    "sha256": "e6f822bf6ba9d908037f41bbac1e8d9525d0a15d9ca86d17c0296420a6c3464d"
+   },
+   "cik": 882796,
+   "filed": "20261221",
+   "first_seen": "2026-12-21T14:50:30.049843+00:00",
+   "form": "144",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BCRX"
+   ],
+   "updated": "2026-12-21T14:45:14+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/882796/000195917326008931/0001959173-26-008931-index.htm"
+  },
   "0001959199-26-000002": {
    "analysis": {
     "cik": 1878897,
@@ -57894,13 +58122,13 @@
  },
  "started": "2026-12-17T07:51:30.578896+00:00",
  "summary": {
-  "added": 0,
+  "added": 2,
   "held": 70,
   "initial": false,
   "pages": 2,
-  "pending": 1665,
-  "scanned": 149,
-  "stored": 1725
+  "pending": 1667,
+  "scanned": 148,
+  "stored": 1727
  },
  "universe": 3544,
  "version": 1
