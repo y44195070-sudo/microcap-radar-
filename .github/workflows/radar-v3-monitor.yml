@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '33118ef59303e08fde1f229cdde73620469da412'
+          ref: 'de3f7e54f0223ef655f7283fbe53fac9d59d7f94'
           sparse-checkout: v3
           path: engine
           persist-credentials: false
