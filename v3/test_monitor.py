@@ -37,3 +37,19 @@ class TestMonitor(unittest.TestCase):
     def test_failure(self):
         with self.assertRaises(ValueError):
             self.step(b'<html/>')
+    def test_split_conflict(self):
+        p=page(2).replace(b'08:00:00Z',b'09:00:00Z',1)
+        pages=[p,page(3),page(),page()]
+        result=scan(lambda n:pages[n//100],self.old,self.c,T)
+        self.assertEqual(result['summary']['added'],1)
+        key='0000000123-26-000002'
+        self.assertNotIn(key,result['rows'])
+        self.assertNotIn(key,result['anchors'])
+        self.assertEqual(len(result['held'][key]['variants']),2)
+        self.old=result
+        fixed=self.step(page(2))
+        self.assertNotIn(key,fixed['held'])
+        self.assertEqual(fixed['summary']['added'],1)
+    def test_only_conflict(self):
+        with self.assertRaises(ValueError):
+            self.step(page().replace(b'08:00:00Z',b'09:00:00Z',1))
