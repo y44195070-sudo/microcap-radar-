@@ -1,17 +1,17 @@
 {
  "anchors": [
+  "0001918704-26-039672",
+  "0001178913-26-005794",
+  "0001918704-26-039671",
+  "0001041061-26-000229",
+  "0001193125-26-504555",
+  "0001999371-26-028063",
+  "0001918704-26-039670",
+  "0001839882-26-060855",
   "0001839882-26-060853",
-  "0001839882-26-060852",
-  "0001104659-26-139446",
-  "0001839882-26-060851",
-  "0001193125-26-504553",
-  "0001959173-26-008935",
-  "0002170636-26-000001",
-  "0002102490-26-000001",
-  "0001839882-26-060850",
-  "0001839882-26-060849"
+  "0001839882-26-060852"
  ],
- "checked": "2026-12-21T14:55:29.220699+00:00",
+ "checked": "2026-12-21T15:00:34.958952+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -586,7 +586,7 @@
    "updated": "2026-12-17T05:15:05+00:00"
   }
  },
- "latest": "2026-12-21T14:54:47+00:00",
+ "latest": "2026-12-21T14:59:27+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -2500,7 +2500,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/891166/000089116626000097/0000891166-26-000097-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -6007,7 +6007,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -12907,7 +12907,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005792/0001178913-26-005792-index.htm"
   },
   "0001183010-26-000086": {
-   "attempts": 160,
+   "attempts": 161,
    "cik": 58361,
    "filed": "20261218",
    "first_seen": "2026-12-18T23:10:29.766319+00:00",
@@ -20457,6 +20457,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:35:35.404938+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -20585,6 +20586,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:35:35.404938+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -21267,6 +21269,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T22:20:29.478647+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -23795,7 +23798,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -23843,7 +23846,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -23857,7 +23860,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -25124,6 +25127,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T11:05:34.174378+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25210,12 +25214,41 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1359931/000121390026130655/0001213900-26-130655-index.htm"
   },
   "0001213900-26-130656": {
+   "analysis": {
+    "category": "재무",
+    "cik": 2018145,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 채무 부담 관련 보고"
+     ],
+     [
+      "채무 부담 관련 보고 원문",
+      "Item 2.03 Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant. On November 15, 2026, Rising"
+     ],
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01 Entry into a Material Definitive Agreement. The disclosure contained in Item 2.03 of this Current Report on Form 8-K is incorporated by refe"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "3d890b0cd4c81b510252ff2a28691a59cf4fe917a2c631b05ecf55534e870dee",
+    "signal": "유보",
+    "summary": "회사에 직접 생긴 채무나 다른 거래에 따라 떠안게 된 의무에 관한 항목입니다. 금액과 상환 조건을 확인하세요. 중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "채무 부담 관련 보고 · 주요 계약 체결·변경 보고"
+   },
    "cik": 2018145,
    "filed": "20261218",
    "first_seen": "2026-12-18T11:10:28.802928+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "RDAC",
@@ -25226,12 +25259,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2018145/000121390026130656/0001213900-26-130656-index.htm"
   },
   "0001213900-26-130661": {
+   "analysis": {
+    "category": "조달",
+    "cik": 1978527,
+    "facts": [
+     [
+      "확인 문서",
+      "6-K · 대출·신용 계약 체결 언급"
+     ],
+     [
+      "대출·신용 계약 체결 언급 원문",
+      "Purchase Agreement, on November 10, 2026, Risemind Holdings entered into a Loan Agreement (the “Loan Agreement”) with RedPlus and the Redplus Vendor, pursuant to which Risemind Holdings agr"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "eca7f8ed1543885b7a17dbeebd7e800ebe0cecbe810c110068913648945f22d8",
+    "signal": "유보",
+    "summary": "돈을 빌릴 수 있는 계약을 맺었습니다. 한도와 실제 차입액을 구분하고 이자와 만기를 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "대출·신용 계약 체결 언급"
+   },
    "cik": 1978527,
    "filed": "20261218",
    "first_seen": "2026-12-18T11:15:32.645708+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "GVH"
@@ -25293,6 +25347,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T11:35:30.087768+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25307,6 +25362,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T12:00:31.588219+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25431,6 +25487,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T13:00:36.859218+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25446,6 +25503,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T13:05:36.300959+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25524,12 +25582,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1836242/000121390026130690/0001213900-26-130690-index.htm"
   },
   "0001213900-26-130693": {
+   "analysis": {
+    "category": "계약",
+    "cik": 1606242,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01. Entry into a Material Definitive Agreement. On December 16, 2026, Virtuix Holdings Inc. (the “Company”) entered into an Amendment to Pre-Pai"
+     ]
+    ],
+    "filed": "20261218",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "439158056c126e731095a23733000bebe1ae888aaa9ac9d4df0221b716b9aeaf",
+    "signal": "유보",
+    "summary": "중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "주요 계약 체결·변경 보고"
+   },
    "cik": 1606242,
    "filed": "20261218",
    "first_seen": "2026-12-18T13:35:28.762954+00:00",
    "form": "8-K",
+   "review64": 3,
    "role": "Filer",
-   "screen59": "manual",
    "stage": "pending_analysis",
    "symbols": [
     "VTIX"
@@ -25558,6 +25637,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T14:25:33.664517+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25732,6 +25812,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T17:25:29.266349+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -25897,6 +25978,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:00:34.902518+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -26006,6 +26088,7 @@
    "filed": "20261218",
    "first_seen": "2026-12-18T21:05:29.421001+00:00",
    "form": "6-K",
+   "review64": 3,
    "role": "Filer",
    "screen59": "manual",
    "stage": "pending_analysis",
@@ -31525,7 +31608,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31539,7 +31622,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31553,7 +31636,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31567,7 +31650,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -31581,7 +31664,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -31595,7 +31678,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -31609,7 +31692,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 430,
+   "attempts": 431,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -31623,7 +31706,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 429,
+   "attempts": 430,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -31637,7 +31720,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 429,
+   "attempts": 430,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -31651,7 +31734,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 429,
+   "attempts": 430,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -31665,7 +31748,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 429,
+   "attempts": 430,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -58362,7 +58445,7 @@
   "initial": false,
   "pages": 2,
   "pending": 1667,
-  "scanned": 144,
+  "scanned": 142,
   "stored": 1727
  },
  "universe": 3544,
