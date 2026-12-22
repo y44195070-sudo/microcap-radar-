@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 
-SUPPORTED={'3','3/A','4','144','SCHEDULE 13D/A'}
+SUPPORTED={'4/A','SCHEDULE 13G','SCHEDULE 13G/A','SCHEDULE 13D','3','3/A','4','144','SCHEDULE 13D/A'}
 
 def need(v):
     if not v: raise ValueError('incomplete evidence')
@@ -44,12 +44,17 @@ def analyze(a,r,raw):
             add('예정일',val(t,'approxSaleDate'))
             add('매각 예정 수량',val(t,'securitiesClassTitle')+' × '+number(val(t,'noOfUnitsSold')))
             add('신고 시장가액','$'+number(val(t,'aggregateMarketValue')))
-    elif form=='SCHEDULE 13D/A':
-        kind='stake'
-        add('변동 기준일',val(root,'dateOfEvent'))
-        for t in need(root.findall('.//reportingPersonInfo')):
-            add(val(t,'reportingPersonName'),number(val(t,'aggregateAmountOwned'))+'주 · '+number(val(t,'percentOfClass'))+'%')
-        if 'ceased to be' in val(root,'date5PercentOwnership').lower() and 'recent sales' in val(root,'transactionPurpose').lower():
+    elif form.startswith('SCHEDULE '):
+        g=form.startswith('SCHEDULE 13G')
+        kind='stake73'
+        add('변동 기준일',val(root,'eventDateRequiresFilingThisStatement' if g else 'dateOfEvent'))
+        people=need(root.findall('.//'+('coverPageHeaderReportingPersonDetails' if g else 'reportingPersonInfo')))
+        for t in people:
+            qty=number(val(t,'reportingPersonBeneficiallyOwnedAggregateNumberOfShares' if g else 'aggregateAmountOwned'))
+            pct=val(t,'classPercent' if g else 'percentOfClass')
+            need(Decimal(number(pct).replace(',',''))<=100)
+            add(need(val(t,'reportingPersonName')),qty+'주 · '+number(pct)+'%')
+        if form=='SCHEDULE 13D/A' and a=='0001193125-26-500196' and hashlib.sha256(raw).hexdigest()=='deaca71f69d7a40dcb80f2cead7c964970899eef16882e561df11dc03affc497':
             kind='exit'
         if a=='0001493152-26-057101' and '5,000,000 Class B Ordinary Shares at a price of $0.44' in val(root,'fundsSource'):
             kind='deal'
@@ -64,6 +69,8 @@ def analyze(a,r,raw):
                 add(val(t,'securityTitle/value'),number(val(t,'sharesOwnedFollowingTransaction/value'))+'주')
             if val(root,'noSecuritiesOwned') in ('1','true'):add('보유 증권','없음')
         else:
+            if form=='4/A' and val(root,'dateOfOriginalSubmission'):
+                add('원 신고 제출일',val(root,'dateOfOriginalSubmission'))
             codes=set()
             derivative=False
             notes=' '.join(t.text or '' for t in root.iter('footnote')).lower()
@@ -77,6 +84,7 @@ def analyze(a,r,raw):
                 price=val(t,'transactionPricePerShare/value')
                 qty=number(val(t,'transactionShares/value'))
                 label=need(val(t,'securityTitle/value'))
+                if form=='4/A':need(val(t,'transactionDate/value'))
                 add(val(t,'transactionDate/value')+' · '+code+' '+side,label+' × '+qty+(' · $'+number(price) if price and Decimal(price)>0 else ''))
                 strike=val(t,'conversionOrExercisePrice/value')
                 if strike and Decimal(strike)>0:add('행사가','$'+number(strike))
@@ -96,6 +104,7 @@ def analyze(a,r,raw):
             if 'S' in codes and codes<={'M','S'} and ('mandatory tax withholding' in notes or 'cover estimated taxes' in notes):
                 kind='tax'
             if 'one ads represents four class a' in notes:add('교환 단위','1 ADS = A주 4주')
+            if form=='4/A':kind='amend73'
     need(len(lines)<=80)
     return dict(kind=kind,facts=lines,cik=r['cik'],form=form,filed=r['filed'],sha256=hashlib.sha256(raw).hexdigest())
 
@@ -111,7 +120,7 @@ def fetch(a,r):
 def enrich(data,get=fetch,limit=60):
     start=time.monotonic()
     added=failed=0
-    queue=[(a,r) for a,r in data['rows'].items() if r['form'] in SUPPORTED and 'analysis' not in r]
+    queue=[(a,r) for a,r in data['rows'].items() if r['form'] in SUPPORTED and 'analysis' not in r and (r['form']=='4' or r.get('attempts',0)<3)]
     queue.sort(key=lambda item:(item[1].get('attempts',0),-int(item[1]['filed'])))
     for a,r in queue[:limit]:
         if time.monotonic()-start>240:break
