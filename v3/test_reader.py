@@ -34,3 +34,17 @@ class Reader(unittest.TestCase):
         self.assertEqual(d['rows'][A]['analysis']['kind'],'sale')
         enrich(d,lambda a,r:b'')
         self.assertEqual(d['rows'][A]['attempts'],1)
+    def test_amendment(self):
+        raw=sample('','P','A').replace(b'TYPE: 4',b'TYPE: 4/A').replace(b'>4<',b'>4/A<').replace(b'<transactionCode>',b'<transactionDate><value>2026-12-10</value></transactionDate><transactionCode>')
+        self.assertEqual(analyze(A,dict(R,form='4/A'),raw)['kind'],'amend73')
+    def test_schedules(self):
+        for form in ['SCHEDULE 13D','SCHEDULE 13D/A','SCHEDULE 13G','SCHEDULE 13G/A']:
+            tag,date,qty,pct=('coverPageHeaderReportingPersonDetails','eventDateRequiresFilingThisStatement','reportingPersonBeneficiallyOwnedAggregateNumberOfShares','classPercent') if '13G' in form else ('reportingPersonInfo','dateOfEvent','aggregateAmountOwned','percentOfClass')
+            person=f'<{tag}><reportingPersonName>Test</reportingPersonName><{qty}>1200.00</{qty}><{pct}>2.5</{pct}></{tag}>'
+            raw=sample().split(b'<XML>')[0].replace(b'TYPE: 4',b'TYPE: '+form.encode())+f'<XML><edgarSubmission xmlns="test"><submissionType>{form}</submissionType><issuerCik>123</issuerCik><{date}>12/15/2026</{date}>{person}{person}<date5PercentOwnership>ceased to be</date5PercentOwnership><transactionPurpose>no recent sales</transactionPurpose></edgarSubmission></XML></DOCUMENT>'.encode()
+            r=dict(R,form=form)
+            result=analyze(A,r,raw)
+            self.assertEqual(result['kind'],'stake73')
+            self.assertEqual(result['facts'][1:],[['Test','1,200주 · 2.5%']]*2)
+            for bad in [raw.replace(b'2.5',b'110'),raw.replace(b'>123<',b'>987<'),raw.replace(b'>1200.00<',b'><')]:
+                with self.assertRaises(ValueError):analyze(A,r,bad)
