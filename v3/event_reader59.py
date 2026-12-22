@@ -36,6 +36,48 @@ def check_header(a,r,raw):
     return h
 def report(r,digest,category,title,summary,evidence,signal='유보',facts=None):
     return dict(cik=r['cik'],form=r['form'],filed=r['filed'],sha256=digest,kind='news59',category=category,title=title,summary=summary,signal=signal,facts=facts or [['근거 원문',evidence]])
+# Only apply these evidence rules after the existing readers decline.
+REVIEW72={'6-K','8-K','S-8','DEFA14A','425'}
+HEADINGS72=[
+ ('1.03','Bankruptcy or Receivership','재무','파산·법정관리 관련 보고','법원 절차와 관련된 공시입니다. 신청 주체와 기존 주식의 처리 방식을 확인하세요.'),
+ ('2.01','Completion of Acquisition or Disposition of Assets','합병','자산 취득·처분 완료 보고','자산을 사거나 파는 거래가 완료됐습니다. 회사가 지급하거나 받은 금액을 확인하세요.'),
+ ('2.04','Triggering Events That Accelerate or Increase','재무','채무 조기 상환·부담 증가 관련 보고','빚을 더 일찍 갚거나 부담이 커질 수 있는 사건을 보고했습니다. 상환 기한과 금액을 확인하세요.'),
+ ('2.06','Material Impairments','재무','자산 가치 손상 관련 보고','회계상 자산 가치를 낮추는 내용입니다. 손실 규모와 실제 현금 지출을 구분하세요.'),
+ ('3.03','Material Modification to Rights','보고','증권 보유자 권리 변경 보고','증권 보유자의 권리가 바뀌었습니다. 어떤 종류의 증권에 적용되는지 확인하세요.'),
+ ('4.01','Changes in Registrant.s Certifying Accountant','보고','외부 감사인 변경 보고','회계 감사를 담당하는 곳이 바뀌었습니다. 교체 사유와 회계 처리에 관한 이견이 있었는지 확인하세요.'),
+ ('4.02','Non-Reliance on Previously Issued','재무','기존 재무제표·감사 결과 신뢰성 관련 보고','이전 재무제표나 감사 결과를 그대로 사용하기 어려울 수 있습니다. 대상 기간과 수정 범위를 확인하세요.'),
+ ('5.03','Amendments to Articles of Incorporation or Bylaws','보고','정관 또는 결산기 관련 변경 보고','정관이나 결산기 변경 관련 항목입니다. 바뀐 조항과 적용일을 확인하세요.')]
+EXTRA72=[
+ ('인사','경영진 선임 발표',r'\b(?:appoints|has appointed|announces (?:the )?appointment of)\b[^;!?]{0,95}?\b(?:CEO|CFO|chief (?:executive|financial) officer)\b','새 경영진을 선임한다는 발표입니다. 취임일과 기존 경영진의 역할을 확인하세요.'),
+ ('주총','주주총회 결과 발표',r'\b(?:announces?|reports?) (?:the )?(?:voting )?results of (?:its |the )?(?:\d{4} )?(?:annual |special |extraordinary )?(?:general meeting|meeting of (?:stock|share)holders)','주주총회 결과를 발표했습니다. 각 안건이 통과됐는지와 실제 시행일을 구분하세요.'),
+ ('실적','중간·연결 재무제표 공개',r'\b(?:unaudited (?:condensed )?(?:interim )?consolidated|condensed interim consolidated) (?:financial statements|balance sheets|statements of (?:operations|financial position|income|loss))','그룹 전체의 재무제표가 포함돼 있습니다. 대상 기간과 현금 잔액, 손익을 확인하세요.'),
+ ('매입','자사주 매입 내역 보고',r'\b(?:company|issuer|we) (?:has |have )?repurchased (?:a total of |an aggregate of )?[\d,]+ (?:of its )?(?:class [ab] )?(?:ordinary |common )?shares\b','회사가 자사주를 매입한 내역을 공개했습니다. 매입 시점과 소각 여부는 별도 확인이 필요합니다.'),
+ ('합병','기업 결합 완료 발표',r'\b(?:announces?|announced) (?:the )?(?:successful )?(?:completion|closing) of (?:the |its )?(?:business combination|merger)\b','기업 결합을 마쳤다는 발표입니다. 결합 뒤 주식 수와 거래 종목 코드를 확인하세요.'),
+ ('배당','배당 기준일·지급 정보',r'\b(?:dividend of (?:US)?\$[\d.]+ per (?:ordinary |common )?share|dividend will be paid on)\b','배당 금액이나 지급일이 언급됐습니다. 주식 종류와 배당받을 수 있는 기준일을 확인하세요.'),
+ ('조달','조달 계획 철회 발표',r'\b(?:announces?|announced) (?:the )?(?:withdrawal|cancellation) of (?:its |the )?(?:proposed )?(?:public offering|private placement)\b','이번 자금 조달 계획을 철회했다는 발표입니다. 다른 방식으로 자금을 조달할 계획이 있는지 확인하세요.')]
+def fallback72(r,digest,parts):
+    form=r['form'].removesuffix('/A')
+    if form not in REVIEW72 or parts[0][0]!=r['form']:return None
+    def result(cat,title,body,name,t,m):
+        excerpt=t[max(0,m.start()-40):m.end()+100]
+        return report(r,digest,cat,title,body,'',facts=[['확인 문서',name],['근거 원문',excerpt]])
+    name,t=parts[0]
+    if form=='S-8':
+        m=re.search(r'\b(?:equity (?:incentive|compensation)|employee stock purchase|stock option|share incentive|omnibus incentive|stock incentive|long.term incentive) plan\b',t[:5500],re.I)
+        if m:return result('공급','직원·임원 보상 등 주식 제도 등록','보상이나 주식 매입 제도와 관련해 증권을 등록했습니다. 등록만으로 주식이 모두 발행되거나 매도된 것은 아닙니다.',name,t,m)
+        return None
+    if form=='8-K':
+        for num,heading,cat,title,body in HEADINGS72:
+            for m in re.finditer(r'\bItem\s+'+re.escape(num)+r'[.\s:–—-]+'+heading+r'\b',t,re.I):
+                if not re.search(r'\b(?:see|under|in|of|to|this|with|pursuant to)\s*$',t[:m.start()],re.I):
+                    return result(cat,title,body,name,t,m)
+    for name,t in sorted(parts,key=lambda x:not x[0].startswith('EX-99')):
+        for cat,title,pattern,body in EXTRA72:
+            for m in re.finditer(pattern,t,re.I):
+                if re.search(r'\b(?:not|no|never|if|unless|might|could|would|may be|previously|proposed|expected|intends?|failed|whether|will announce|plans? to|subject to)\b',t[max(0,m.start()-75):m.end()+30],re.I):continue
+                return result(cat,title,body+' 발생일과 공시일은 다를 수 있습니다.',name,t,m)
+    return None
+
 def analyze(a,r,raw):
     h=check_header(a,r,raw)
     f=r['form'].removesuffix('/A')
@@ -88,7 +130,7 @@ def analyze(a,r,raw):
                     return report(r,digest,dcat,dtitle,summary,'',facts=facts)
                 return report(r,digest,cat,title,('첨부 발표자료' if name.startswith('EX-99') else '공시 본문')+'에서 ‘'+title+'’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.',excerpt,facts=[['확인 문서',name],['근거 원문',excerpt]])
     if details:return report(r,digest,dcat,dtitle,summary,'',facts=facts)
-    return None
+    return fallback72(r,digest,parts)
 def fetch(a,r):
     need(re.fullmatch(r'\d{10}-\d{2}-\d{6}',a))
     u=f"https://www.sec.gov/Archives/edgar/data/{int(r['cik'])}/{a.replace('-','')}/{a}.txt"
@@ -105,12 +147,12 @@ def enrich(data,get=fetch,verified=None):
         if v and all(v[k]==r[k] for k in ('form','filed','cik')):
             r['analysis']=v
         if r['form'].removesuffix('/A') in FORMS and not r.get('analysis') and not r.get('screen59') and r.get('tries59',0)<3:todo.append((a,r))
-        elif (r['form'].removesuffix('/A') in ('8-K','6-K') and r.get('screen59')=='manual'
-              and not r.get('analysis') and r.get('review64',0)<3):
+        elif (r['form'].removesuffix('/A') in REVIEW72 and r.get('screen59')=='manual'
+              and not r.get('analysis') and r.get('review72',0)<3):
             backlog.append((a,r))
     todo.sort(key=lambda z:(z[1].get('tries59',0),z[1]['first_seen']))
     added=failed=0
-    backlog.sort(key=lambda z:(z[1].get('review64',0),-int(z[1]['filed'])))
+    backlog.sort(key=lambda z:(z[1].get('review72',0),-int(z[1]['filed'])))
     queue=todo[:90]+backlog[:min(15,max(0,90-len(todo)))]
     for a,r in queue:
         if time.monotonic()-start>125:break
@@ -123,6 +165,7 @@ def enrich(data,get=fetch,verified=None):
                 if screen and result:result['facts'].extend(screen['facts'])
                 elif screen:result=screen
             if r['form'].removesuffix('/A') in ('8-K','6-K'):r['review64']=3
+            if r['form'].removesuffix('/A') in REVIEW72:r['review72']=3
             if result:
                 r.pop('screen59',None)
                 r['analysis']=result
@@ -131,7 +174,7 @@ def enrich(data,get=fetch,verified=None):
         except Exception as exc:
             failed+=1
             if isinstance(exc,HTTPError) and exc.code in (403,429):break
-            key='review64' if r.get('screen59') else 'tries59'
+            key='review72' if r.get('screen59') else 'tries59'
             r[key]=r.get(key,0)+1
     print('Events added',added,'backlog',len(todo),'deferred',failed)
     return data
