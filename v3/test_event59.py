@@ -67,3 +67,28 @@ class Material(unittest.TestCase):
   rows[a]['screen59']='manual'
   enrich({'rows':rows},lambda *_:self.fail(),{})
   self.assertNotIn('analysis',rows[a])
+
+class Revisit72(unittest.TestCase):
+ def test_backlog(self):
+  row=dict(r,screen59='manual',review64=3)
+  enrich({'rows':{a:row}},lambda *_:sample('We have news').replace(b'See attached',b'Item 2.06 Material Impairments'),{})
+  self.assertEqual(row['analysis']['title'],'자산 가치 손상 관련 보고')
+  self.assertNotIn('screen59',row)
+ def test_limits(self):
+  row=dict(r,screen59='manual',review64=3)
+  calls=[]
+  def getter(*_):
+   calls.append(1)
+   return sample('See Item 2.06 Material Impairments')
+  for i in range(3):enrich({'rows':{a:row}},getter,{})
+  self.assertEqual(len(calls),1)
+  self.assertNotIn('analysis',row)
+ def test_evidence(self):
+  for form,msg,cat in [('6-K','Issuer appoints new Chief Financial Officer','인사'),('S-8','2026 Equity Incentive Plan','공급'),('8-K','Item 4.02 Non-Reliance on Previously Issued Financial Statements','재무')]:
+   raw=sample('').replace(b'8-K',form.encode()).replace(b'See attached',msg.encode())
+   data=analyze(a,dict(r,form=form),raw)
+   self.assertEqual(data['category'],cat)
+   self.assertIn(msg,data['facts'][1][1])
+   self.assertEqual(data['signal'],'유보')
+  for msg in ['The company has not appointed a CFO','Previously announced the completion of the merger','If the Company repurchased 50 shares','Item 8.01 Other Events']:
+   self.assertIsNone(analyze(a,r,sample(msg)))
