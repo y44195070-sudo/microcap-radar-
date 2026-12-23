@@ -1,0 +1,39 @@
+name: V3 warrant comparison prices
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/radar-v3-prices.yml]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 9-23 * * 1-5'
+    - cron: '7,22,37,52 0 * * 2-6'
+permissions:
+  contents: write
+concurrency: radar-price-91
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 'f912902d016ffef478401cb53f72745ae48e8c30'
+          sparse-checkout: v3
+      - run: |
+          mkdir out
+          node v3/price91.cjs
+        env:
+          MASSIVE_KEY: ${{ secrets.MASSIVE_API_KEY || secrets.MASSIVE_KEY }}
+      - run: |
+          if git ls-remote --exit-code origin refs/heads/radar-price-91 >/dev/null; then
+            git fetch --depth=1 origin refs/heads/radar-price-91
+            git worktree add --detach ../prices FETCH_HEAD
+          else
+            git worktree add --detach ../prices HEAD
+            git -C ../prices switch --orphan radar-price-91
+          fi
+          cp out/prices.json ../prices/
+          cd ../prices
+          git add --sparse -- prices.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update encrypted warrant comparison prices [skip ci]'
+          git push origin HEAD:refs/heads/radar-price-91
