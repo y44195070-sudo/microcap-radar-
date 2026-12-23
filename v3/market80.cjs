@@ -223,17 +223,18 @@ function openBox(key,data){
 function batches(rows,prev,current){
  if(!rows.length)return []
  const header='🔔 대차 변동 · IBKR 미국 동부시간\n'+prev.date+' → '+current.date+'\n'
- const footer='\nhttps://microcap-radar-v3-jw37.intentpearl12.chatgpt.site/'
+ const base='https://microcap-radar-v3-jw37.intentpearl12.chatgpt.site/?borrow='
  const result=[]
  let body=''
- for(const {symbol,fee,qty,change:c} of rows){
+ for(const {symbol,cik,fee,qty,change:c} of rows){
   let line='\n'+symbol+(c.count===2?' · 두 조건 모두 충족':'')+'\n'
   if(c.surge)line+='대차 수수료 '+c.oldFee+'% → '+fee+'% (+'+c.delta+'%p)\n'
   if(c.drain)line+='빌릴 수 있는 주식 '+c.oldQty.toLocaleString('en-US')+'주 → '+qty.toLocaleString('en-US')+'주\n'
-  if(body.length+line.length>3300){result.push(header+body+footer);body=''}
+  line+='공시·희석 위험 보기 '+base+symbol+'-'+cik+'\n'
+  if(body.length+line.length>3300){result.push(header+body);body=''}
   body+=line
  }
- if(body)result.push(header+body+footer)
+ if(body)result.push(header+body)
  return result
 }
 async function deliver(state,current,float,feed,send,save,ms){
