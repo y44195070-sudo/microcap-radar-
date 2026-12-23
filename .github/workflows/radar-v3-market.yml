@@ -26,7 +26,7 @@ jobs:
           path: roster
       - uses: actions/checkout@v6
         with:
-          ref: 'e7ded3476d1692e316389912c3826ce8efd300e2'
+          ref: '28e01627d91aa09fc9cc180eb7bc627a36ebfefd'
           sparse-checkout: v3
           path: engine
       - name: Prepare isolated market history
@@ -50,8 +50,9 @@ jobs:
         working-directory: engine
         env:
           MASSIVE_KEY: ${{ secrets.MASSIVE_API_KEY || secrets.MASSIVE_API_TOKEN || secrets.MASSIVE_API }}
-        run: node v3/market78.cjs
+        run: node v3/market80.cjs
       - name: Save good sources independently
+        id: publish
         if: always() && (steps.data.outcome == 'success' || steps.data.outcome == 'failure')
         working-directory: history
         run: |
@@ -73,3 +74,14 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Encrypted radar update $GITHUB_RUN_ID [skip ci]"
           git push origin HEAD:refs/heads/radar-market-78
+      - name: Deliver private borrow changes
+        if: always() && steps.publish.outcome == 'success'
+        working-directory: engine
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -eu
+          trap 'rm -f out/borrow.local out/float.local' EXIT
+          if [[ ! -s out/borrow.local ]]; then exit 0; fi
+          git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
+          node v3/market80.cjs notify
