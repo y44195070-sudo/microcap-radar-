@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '0e59260665ae6ed11a3ffd9b8d499e13386f5f69'
+          ref: 'fa631a8cd093d8fb78e77d32f153a37f343260fc'
           sparse-checkout: v3
       - run: |
           git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
@@ -28,7 +28,7 @@ jobs:
             git worktree add --detach ../wdata HEAD
             git -C ../wdata switch --orphan radar-warrant-86
           fi
-      - run: python3 v3/warrant86.py /tmp/feed.json ../wdata/warrants.json
+      - run: python3 v3/warrant87.py /tmp/feed.json ../wdata/warrants.json
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
       - run: |
