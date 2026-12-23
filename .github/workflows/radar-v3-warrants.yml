@@ -1,0 +1,39 @@
+name: V3 warrant evidence
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/radar-v3-warrants.yml]
+  schedule:
+    - cron: '23 2,14 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: radar-warrant-86
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '0e59260665ae6ed11a3ffd9b8d499e13386f5f69'
+          sparse-checkout: v3
+      - run: |
+          git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
+          git show FETCH_HEAD:monitor/feed.json > /tmp/feed.json
+          if git ls-remote --exit-code origin refs/heads/radar-warrant-86 >/dev/null; then
+            git fetch --depth=1 origin refs/heads/radar-warrant-86
+            git worktree add --detach ../wdata FETCH_HEAD
+          else
+            git worktree add --detach ../wdata HEAD
+            git -C ../wdata switch --orphan radar-warrant-86
+          fi
+      - run: python3 v3/warrant86.py /tmp/feed.json ../wdata/warrants.json
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+      - run: |
+          cd ../wdata
+          git add --sparse -- warrants.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update SEC warrant evidence [skip ci]'
+          git push origin HEAD:refs/heads/radar-warrant-86
