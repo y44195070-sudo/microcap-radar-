@@ -15,6 +15,12 @@ async function test(){
  for(let i=0;i<2;i++)await deliver(restored,cur,null,feed,send,save,ms)
  assert.equal(msgs.length,1)
  assert.match(msgs[0],/두 조건/)
+ assert.ok(msgs[0].includes('?borrow=ACU-2098'))
+ const rows=[...prev.rows,['BKTI',2186,2,40000]]
+ const next=[...cur.rows,['BKTI',2186,3,0]]
+ await deliver({borrow:{...prev,rows}},{...cur,rows:next},null,feed,text=>{
+  assert.ok(text.includes('?borrow=ACU-2098')&&text.includes('?borrow=BKTI-2186'))
+ },save,ms)
  await deliver({borrow:prev},cur,null,{rows:{a:{analysis:{category:'병합'},filed:'20261223',cik:2098}}},send,save,ms)
  await deliver({borrow:{...prev,date:'2026-12-23 05:14:59'}},cur,null,feed,send,save,ms)
  await deliver({borrow:prev},{...cur,rows:[['ACU',2098,49.99,10001]]},null,feed,send,save,ms)
