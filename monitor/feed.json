@@ -1,17 +1,17 @@
 {
  "anchors": [
-  "0001213900-26-132520",
-  "0001193125-26-508648",
-  "0001213900-26-132515",
-  "0001628280-26-081151",
-  "0001918704-26-040175",
-  "0001493152-26-058162",
-  "0001193125-26-508646",
-  "0001947475-26-000002",
-  "0002169531-26-000002",
-  "0001193125-26-508645"
+  "0001193125-26-508672",
+  "0001193125-26-508671",
+  "0000921895-26-003389",
+  "0001061983-26-000130",
+  "0001609284-26-000006",
+  "0001628280-26-081155",
+  "0001580642-26-008648",
+  "0001628280-26-081156",
+  "0001193125-26-508669",
+  "0001299130-26-000152"
  ],
- "checked": "2026-12-23T21:30:29.571377+00:00",
+ "checked": "2026-12-23T21:35:29.301126+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -914,7 +914,7 @@
    "updated": "2026-12-17T05:15:05+00:00"
   }
  },
- "latest": "2026-12-23T21:30:01+00:00",
+ "latest": "2026-12-23T21:34:04+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -3015,7 +3015,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/739421/000073942126000111/0000739421-26-000111-index.htm"
   },
   "0000752642-26-000144": {
-   "attempts": 614,
+   "attempts": 615,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:20:30.761210+00:00",
@@ -3030,7 +3030,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000144/0000752642-26-000144-index.htm"
   },
   "0000752642-26-000145": {
-   "attempts": 614,
+   "attempts": 615,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:20:30.761210+00:00",
@@ -3045,7 +3045,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000145/0000752642-26-000145-index.htm"
   },
   "0000752642-26-000146": {
-   "attempts": 613,
+   "attempts": 614,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:25:29.109727+00:00",
@@ -3060,7 +3060,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000146/0000752642-26-000146-index.htm"
   },
   "0000752642-26-000147": {
-   "attempts": 612,
+   "attempts": 613,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:30:29.914141+00:00",
@@ -3075,7 +3075,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000147/0000752642-26-000147-index.htm"
   },
   "0000752642-26-000148": {
-   "attempts": 611,
+   "attempts": 612,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:35:29.173150+00:00",
@@ -3090,7 +3090,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000148/0000752642-26-000148-index.htm"
   },
   "0000752642-26-000149": {
-   "attempts": 610,
+   "attempts": 611,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:40:28.543381+00:00",
@@ -3817,7 +3817,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/891166/000089116626000097/0000891166-26-000097-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -6369,6 +6369,168 @@
    "updated": "2026-12-23T21:18:19+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1071438/000092189526003386/0000921895-26-003386-index.htm"
   },
+  "0000921895-26-003387": {
+   "analysis": {
+    "cik": 1819253,
+    "facts": [
+     [
+      "변동 기준일",
+      "08/11/2023"
+     ],
+     [
+      "325 Capital Master Fund LP",
+      "695,953주 · 2.4%"
+     ],
+     [
+      "325 Capital GP, LLC",
+      "695,953주 · 2.4%"
+     ],
+     [
+      "325 CAPITAL LLC",
+      "4,548,127주 · 15.9%"
+     ],
+     [
+      "Braner Michael David",
+      "4,548,127주 · 15.9%"
+     ],
+     [
+      "FRIEDBERG DANIEL M.",
+      "4,548,127주 · 15.9%"
+     ],
+     [
+      "Shrivastava Anil K",
+      "4,548,127주 · 15.9%"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "SCHEDULE 13D/A",
+    "kind": "stake73",
+    "sha256": "e21aea69c874a70c0cd75a27bdc8874bb5bac4bfbf81874ef450d8ba91d9d090"
+   },
+   "cik": 1819253,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "SCHEDULE 13D/A",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BTMD"
+   ],
+   "updated": "2026-12-23T21:30:12+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819253/000092189526003387/0000921895-26-003387-index.htm"
+  },
+  "0000921895-26-003388": {
+   "analysis": {
+    "cik": 918251,
+    "facts": [
+     [
+      "변동 기준일",
+      "06/08/2026"
+     ],
+     [
+      "325 Capital Master Fund LP",
+      "315,786주 · 1.7%"
+     ],
+     [
+      "325 Capital GP, LLC",
+      "315,786주 · 1.7%"
+     ],
+     [
+      "325 CAPITAL LLC",
+      "2,018,795주 · 10.6%"
+     ],
+     [
+      "Braner Michael David",
+      "2,018,795주 · 10.6%"
+     ],
+     [
+      "FRIEDBERG DANIEL M.",
+      "2,018,795주 · 10.6%"
+     ],
+     [
+      "Shrivastava Anil K",
+      "2,018,795주 · 10.6%"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "SCHEDULE 13D/A",
+    "kind": "stake73",
+    "sha256": "696ecf52dd835a558568f188bcad0de3455c58ba085cef383d6180b30e9149bc"
+   },
+   "cik": 918251,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "SCHEDULE 13D/A",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "MPAA"
+   ],
+   "updated": "2026-12-23T21:31:39+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/918251/000092189526003388/0000921895-26-003388-index.htm"
+  },
+  "0000921895-26-003389": {
+   "analysis": {
+    "cik": 1201792,
+    "facts": [
+     [
+      "보고자",
+      "325 CAPITAL LLC · 325 Capital Master Fund LP · 325 Capital GP, LLC · FRIEDBERG DANIEL M. · Shrivastava Anil K · Braner Michael David"
+     ],
+     [
+      "보고 기준일",
+      "2026-11-17"
+     ],
+     [
+      "2026-11-17 · P 취득",
+      "Common stock, $.01 par value × 47,763 · $40.88"
+     ],
+     [
+      "2026-11-17 · P 취득",
+      "Common stock, $.01 par value × 9,046 · $40.88"
+     ],
+     [
+      "2026-11-18 · P 취득",
+      "Common stock, $.01 par value × 7,252 · $42.41"
+     ],
+     [
+      "2026-11-18 · P 취득",
+      "Common stock, $.01 par value × 1,374 · $42.41"
+     ],
+     [
+      "2026-11-19 · P 취득",
+      "Common stock, $.01 par value × 11,493 · $41.2"
+     ],
+     [
+      "2026-11-19 · P 취득",
+      "Common stock, $.01 par value × 2,177 · $41.2"
+     ],
+     [
+      "2026-11-20 · P 취득",
+      "Common stock, $.01 par value × 66,937 · $40.52"
+     ],
+     [
+      "2026-11-20 · P 취득",
+      "Common stock, $.01 par value × 12,678 · $40.52"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "purchase",
+    "sha256": "836c3d3de693d187b8d0ed3bc23fbfc06aa22a718e35a6739ac2c11e42c17dfb"
+   },
+   "cik": 1201792,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "APEI"
+   ],
+   "updated": "2026-12-23T21:33:41+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1201792/000092189526003389/0000921895-26-003389-index.htm"
+  },
   "0000922147-26-000040": {
    "analysis": {
     "cik": 879585,
@@ -6944,6 +7106,36 @@
    "tries59": 3,
    "updated": "2026-12-21T21:00:16+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1788257/000094562126001623/0000945621-26-001623-index.htm"
+  },
+  "0000947871-26-001128": {
+   "analysis": {
+    "cik": 1847409,
+    "facts": [
+     [
+      "변동 기준일",
+      "12/22/2026"
+     ],
+     [
+      "SNDL Inc.",
+      "4,458,345주 · 5%"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "SCHEDULE 13G",
+    "kind": "stake73",
+    "sha256": "5bf32cb718c69a13238b971cc98b0f7a18b339c1ae78093898ed1460f1b298f0"
+   },
+   "cik": 1847409,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "SCHEDULE 13G",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "HITI"
+   ],
+   "updated": "2026-12-23T21:30:35+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1847409/000094787126001128/0000947871-26-001128-index.htm"
   },
   "0000950103-26-019485": {
    "cik": 2131813,
@@ -7766,6 +7958,40 @@
    "tries59": 3,
    "updated": "2026-12-18T22:02:59+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1661059/000095014226003340/0000950142-26-003340-index.htm"
+  },
+  "0000950142-26-003355": {
+   "analysis": {
+    "cik": 72573,
+    "facts": [
+     [
+      "보고자",
+      "Kennedy Michelle"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-22"
+     ],
+     [
+      "2026-12-22 · S 처분",
+      "Common Stock × 3,200 · $26.9"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "sale",
+    "sha256": "4a8070f7a5888b388b0898b41d7276ce83e1b8068a89bfd1eadfd67acd1898b6"
+   },
+   "cik": 72573,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "MOV"
+   ],
+   "updated": "2026-12-23T21:30:32+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095014226003355/0000950142-26-003355-index.htm"
   },
   "0001000275-26-000145": {
    "analysis": {
@@ -10992,7 +11218,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -19184,6 +19410,136 @@
    "updated": "2026-12-23T21:15:44+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/319655/000110465926140616/0001104659-26-140616-index.htm"
   },
+  "0001104659-26-140628": {
+   "analysis": {
+    "cik": 1318484,
+    "facts": [
+     [
+      "보고자",
+      "Seipel Kenneth Duane"
+     ],
+     [
+      "보고 기준일",
+      "2026-06-02"
+     ],
+     [
+      "2026-06-02 · F 처분",
+      "Common Stock × 2,386 · $46.11"
+     ],
+     [
+      "2026-11-18 · F 처분",
+      "Common Stock × 10,494 · $45.01"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "withheld",
+    "sha256": "05bb63c451a0a1bceb36f4c14d988bef7419d779c79453de9db7f84802ac196d"
+   },
+   "cik": 1318484,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "CTRN"
+   ],
+   "updated": "2026-12-23T21:30:10+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318484/000110465926140628/0001104659-26-140628-index.htm"
+  },
+  "0001104659-26-140629": {
+   "analysis": {
+    "category": "병합",
+    "cik": 1811216,
+    "facts": [
+     [
+      "확인 문서",
+      "EX-99.1"
+     ],
+     [
+      "근거 원문",
+      "date of the Share Consolidation as approved by the Nasdaq Stock Market LLC, and upon the Share Consolidation becoming effective, the authorized share capital of the Company shall be changed: FROM: US$9,600,000 divided into 1,000"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "fcec8d38fb6a90d816fa6df200072b27dd97d69f63ac63b7e3b8fc4557ed396d",
+    "signal": "유보",
+    "summary": "첨부 발표자료에서 ‘주식병합 발표’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.",
+    "title": "주식병합 발표"
+   },
+   "cik": 1811216,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "6-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BAOS"
+   ],
+   "updated": "2026-12-23T21:30:11+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811216/000110465926140629/0001104659-26-140629-index.htm"
+  },
+  "0001104659-26-140630": {
+   "cik": 930236,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "RWT",
+    "RWT-PA",
+    "RWTN",
+    "RWTO",
+    "RWTP",
+    "RWTQ",
+    "RWTS"
+   ],
+   "updated": "2026-12-23T21:30:26+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/930236/000110465926140630/0001104659-26-140630-index.htm"
+  },
+  "0001104659-26-140632": {
+   "analysis": {
+    "cik": 1318484,
+    "facts": [
+     [
+      "보고자",
+      "JENKINS MARGARET L"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-22"
+     ],
+     [
+      "2026-12-22 · P 취득",
+      "Common Stock × 1,000 · $36.3"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "purchase",
+    "sha256": "bc4244dbb309138c9cec6c1b826d7a9bc5bb676309bae279f379599e40cf67e6"
+   },
+   "cik": 1318484,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "CTRN"
+   ],
+   "updated": "2026-12-23T21:30:42+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318484/000110465926140632/0001104659-26-140632-index.htm"
+  },
   "0001123292-26-001707": {
    "analysis": {
     "cik": 1134115,
@@ -22926,6 +23282,22 @@
    "updated": "2026-12-23T21:05:18+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1674632/000117184326008260/0001171843-26-008260-index.htm"
   },
+  "0001171843-26-008261": {
+   "cik": 1677940,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BYSI"
+   ],
+   "updated": "2026-12-23T21:30:17+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1677940/000117184326008261/0001171843-26-008261-index.htm"
+  },
   "0001172661-26-005507": {
    "analysis": {
     "cik": 1984060,
@@ -23145,6 +23517,48 @@
    ],
    "updated": "2026-12-23T21:01:58+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/95029/000117494726001063/0001174947-26-001063-index.htm"
+  },
+  "0001174947-26-001065": {
+   "analysis": {
+    "cik": 33533,
+    "facts": [
+     [
+      "보고자",
+      "CORR PAUL J"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-23"
+     ],
+     [
+      "2026-12-23 · M 취득",
+      "Common Stock - $.33 1/3 par value × 2,300 · $13.61"
+     ],
+     [
+      "2026-12-23 · M 처분",
+      "Stock Option × 2,300 · $13.61"
+     ],
+     [
+      "행사가",
+      "$13.61"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "mixed",
+    "sha256": "4071daad7aea7e4dfaf30637f88253bf0c1f1eb6d176603384dabeb5293cf6e9"
+   },
+   "cik": 33533,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ESP"
+   ],
+   "updated": "2026-12-23T21:31:10+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/33533/000117494726001065/0001174947-26-001065-index.htm"
   },
   "0001178579-26-000031": {
    "analysis": {
@@ -24677,7 +25091,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005872/0001178913-26-005872-index.htm"
   },
   "0001183010-26-000086": {
-   "attempts": 827,
+   "attempts": 828,
    "cik": 58361,
    "filed": "20261218",
    "first_seen": "2026-12-18T23:10:29.766319+00:00",
@@ -42249,7 +42663,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -42297,7 +42711,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -42311,7 +42725,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -53061,6 +53475,96 @@
    "updated": "2026-12-23T21:26:45+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132512/0001213900-26-132512-index.htm"
   },
+  "0001213900-26-132517": {
+   "attempts": 1,
+   "cik": 65596,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4/A",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SIEB"
+   ],
+   "updated": "2026-12-23T21:30:05+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026132517/0001213900-26-132517-index.htm"
+  },
+  "0001213900-26-132518": {
+   "analysis": {
+    "cik": 1723069,
+    "facts": [
+     [
+      "보고자",
+      "Shah Keeren Rameshchandra"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-22"
+     ],
+     [
+      "2026-12-22 · A 취득",
+      "OPTION TO BUY × 250,000"
+     ],
+     [
+      "행사가",
+      "$0.82"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "award",
+    "sha256": "b92488308817c0bcb38c59cd127914ac727071fd53c6cfb3cb2e870d08997155"
+   },
+   "cik": 1723069,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "TLSA"
+   ],
+   "updated": "2026-12-23T21:30:04+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1723069/000121390026132518/0001213900-26-132518-index.htm"
+  },
+  "0001213900-26-132519": {
+   "analysis": {
+    "cik": 65596,
+    "facts": [
+     [
+      "보고자",
+      "Gebbia Gloria E"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-16"
+     ],
+     [
+      "원 신고 제출일",
+      "2026-12-17"
+     ],
+     [
+      "2026-12-16 · G 처분",
+      "Common Stock, $0.01 par value per share × 30,000"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4/A",
+    "kind": "amend73",
+    "sha256": "449ad8e35e12bd64f6bd4337c2e6d87d7f27c1cce5be061efb174d1b05bd0b05"
+   },
+   "cik": 65596,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4/A",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SIEB"
+   ],
+   "updated": "2026-12-23T21:30:04+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026132519/0001213900-26-132519-index.htm"
+  },
   "0001213900-26-132520": {
    "analysis": {
     "cik": 1987189,
@@ -53094,6 +53598,290 @@
    ],
    "updated": "2026-12-23T21:30:01+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1987189/000121390026132520/0001213900-26-132520-index.htm"
+  },
+  "0001213900-26-132521": {
+   "analysis": {
+    "cik": 65596,
+    "facts": [
+     [
+      "보고자",
+      "Gebbia John J"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-16"
+     ],
+     [
+      "원 신고 제출일",
+      "2026-12-17"
+     ],
+     [
+      "2026-12-16 · G 처분",
+      "Common Stock, $0.01 par value per share × 30,000"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4/A",
+    "kind": "amend73",
+    "sha256": "5bef6811ea86c03fdfceb2797b6dd5ee3a0b36997e9c26ca5c917b5d4ae8907d"
+   },
+   "cik": 65596,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4/A",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SIEB"
+   ],
+   "updated": "2026-12-23T21:30:02+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026132521/0001213900-26-132521-index.htm"
+  },
+  "0001213900-26-132522": {
+   "attempts": 1,
+   "cik": 65596,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4/A",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SIEB"
+   ],
+   "updated": "2026-12-23T21:30:02+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026132522/0001213900-26-132522-index.htm"
+  },
+  "0001213900-26-132523": {
+   "analysis": {
+    "category": "주총",
+    "cik": 1913749,
+    "facts": [
+     [
+      "확인 문서",
+      "EX-99.1"
+     ],
+     [
+      "근거 원문",
+      " China, 100000 PROXY STATEMENT AND NOTICE OF EXTRAORDINARY GENERAL MEETING OF SHAREHOLDERS TO BE HELD ON JANUARY 18, 2027 AT 10:00 A.M. BEIJING TIME (JANUARY 17, 2027 AT 9:00 P.M. EASTERN TIME) "
+     ]
+    ],
+    "filed": "20261223",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "4e65bc78286e775388a7bd6c3528de57694c54a12fc3f8280a63f6fc4f9f6d11",
+    "signal": "유보",
+    "summary": "첨부 발표자료에서 ‘주주총회 개최 안내’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.",
+    "title": "주주총회 개최 안내"
+   },
+   "cik": 1913749,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "6-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "GMM"
+   ],
+   "updated": "2026-12-23T21:30:01+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026132523/0001213900-26-132523-index.htm"
+  },
+  "0001213900-26-132524": {
+   "attempts": 1,
+   "cik": 65596,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4/A",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SIEB"
+   ],
+   "updated": "2026-12-23T21:30:07+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026132524/0001213900-26-132524-index.htm"
+  },
+  "0001213900-26-132526": {
+   "analysis": {
+    "category": "실적",
+    "cik": 2097702,
+    "facts": [
+     [
+      "확인 문서",
+      "EX-99.1"
+     ],
+     [
+      "근거 원문",
+      "ibit 99.1 GOWell Energy Technology Reports Third Quarter 2026 Financial Results and Provides Corporate Update ● Revenue for the third quarter of 2026 was $14.6 million, representing a 42% increase co"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "399a4030040baa8541173dc6b61788cd9758044c50dbe4671964ec563ad38e45",
+    "signal": "유보",
+    "summary": "첨부 발표자료에서 ‘실적 발표’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.",
+    "title": "실적 발표"
+   },
+   "cik": 2097702,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "6-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "GOW"
+   ],
+   "updated": "2026-12-23T21:30:22+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2097702/000121390026132526/0001213900-26-132526-index.htm"
+  },
+  "0001213900-26-132529": {
+   "analysis": {
+    "category": "공급",
+    "cik": 1218683,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 미등록 지분증권 판매 보고"
+     ],
+     [
+      "미등록 지분증권 판매 보고 원문",
+      "Item 3.02 Unregistered Sales of Equity Securities In connection with the Agreement, as amended, the Company expects to issue to the Customer from time-to-tim"
+     ],
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01 Entry into a Material Definitive Agreement On December 22, 2026, Big Digital Energy, Inc. (the “Company”) entered into a First Amendment to "
+     ],
+     [
+      "본문 키워드",
+      "워런트"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "…r from time-to-time shares of common stock (the “Shares”) and warrants pursuant to the Agreement’s profit-sharing mechanics. The Customer’s fifty percent (…"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "3ef19904bf6cabc9fe404111f54167b75834112bde6e9a9829b03bb8b0b1960a",
+    "signal": "유보",
+    "summary": "등록 절차를 거치지 않은 지분증권 판매에 관한 항목입니다. 증권 종류와 주식 전환 조건, 재판매 제한을 확인하세요. 중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "미등록 지분증권 판매 보고 · 주요 계약 체결·변경 보고"
+   },
+   "cik": 1218683,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BGDE"
+   ],
+   "updated": "2026-12-23T21:30:43+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1218683/000121390026132529/0001213900-26-132529-index.htm"
+  },
+  "0001213900-26-132531": {
+   "analysis": {
+    "cik": 1987189,
+    "facts": [
+     [
+      "보고자",
+      "Chiu Hue Kwok"
+     ],
+     [
+      "보고 기준일",
+      "2026-07-10"
+     ],
+     [
+      "2026-07-10 · J 처분",
+      "Class A ordinary shares × 20,000,000"
+     ],
+     [
+      "2026-07-10 · J 취득",
+      "Class B ordinary shares × 20,000,000"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "other",
+    "sha256": "49ff46635d272553b288104c981b57eea203b4c44de75d54e5f9447fea40c6d0"
+   },
+   "cik": 1987189,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SLGB"
+   ],
+   "updated": "2026-12-23T21:31:02+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1987189/000121390026132531/0001213900-26-132531-index.htm"
+  },
+  "0001213900-26-132533": {
+   "analysis": {
+    "category": "공급",
+    "cik": 1894693,
+    "facts": [
+     [
+      "확인 문서",
+      "S-8"
+     ],
+     [
+      "근거 원문",
+      "ffices) Amended SaverOne 2014 Ltd. 2015 Share Incentive Plan (Full title of the plan) Puglisi& Associates 850 Library Avenue, Suite 204 Newark, Delaware 19711 ("
+     ]
+    ],
+    "filed": "20261223",
+    "form": "S-8",
+    "kind": "news59",
+    "sha256": "20726fd6d34141e8696ca20b80d7d6835454127dac546662f70511b43fb6626e",
+    "signal": "유보",
+    "summary": "보상이나 주식 매입 제도와 관련해 증권을 등록했습니다. 등록만으로 주식이 모두 발행되거나 매도된 것은 아닙니다.",
+    "title": "직원·임원 보상 등 주식 제도 등록"
+   },
+   "cik": 1894693,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "S-8",
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SVRE",
+    "SVREW"
+   ],
+   "updated": "2026-12-23T21:32:21+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1894693/000121390026132533/0001213900-26-132533-index.htm"
+  },
+  "0001213900-26-132535": {
+   "cik": 1710350,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BTBT"
+   ],
+   "updated": "2026-12-23T21:32:26+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026132535/0001213900-26-132535-index.htm"
   },
   "0001214659-26-015573": {
    "analysis": {
@@ -55449,6 +56237,82 @@
    "updated": "2026-12-21T12:06:24+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000149/0001299130-26-000149-index.htm"
   },
+  "0001299130-26-000151": {
+   "analysis": {
+    "cik": 1299130,
+    "facts": [
+     [
+      "보고자",
+      "Schrank Ana J."
+     ],
+     [
+      "보고 기준일",
+      "2026-12-21"
+     ],
+     [
+      "보유 증권",
+      "없음"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "3",
+    "kind": "initial",
+    "sha256": "6191e0202c71bb862f731810af175e68d36f9a61dc2a1e27b648f9a4cab14b1d"
+   },
+   "cik": 1299130,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "3",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PACB"
+   ],
+   "updated": "2026-12-23T21:30:58+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000151/0001299130-26-000151-index.htm"
+  },
+  "0001299130-26-000152": {
+   "analysis": {
+    "cik": 1299130,
+    "facts": [
+     [
+      "보고자",
+      "Schrank Ana J."
+     ],
+     [
+      "보고 기준일",
+      "2026-12-21"
+     ],
+     [
+      "2026-12-21 · A 취득",
+      "Common Stock × 1,298,701"
+     ],
+     [
+      "2026-12-21 · A 취득",
+      "Stock Option (right to buy) × 1,710,150"
+     ],
+     [
+      "행사가",
+      "$1.54"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "award",
+    "sha256": "9fa5195ead2c26025bdd928dab7ca09c336cfc136d73ec887d78dc38f42e39cf"
+   },
+   "cik": 1299130,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PACB"
+   ],
+   "updated": "2026-12-23T21:32:35+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1299130/000129913026000152/0001299130-26-000152-index.htm"
+  },
   "0001304079-26-000016": {
    "analysis": {
     "cik": 1708527,
@@ -56308,7 +57172,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/43196/000137149126000005/0001371491-26-000005-index.htm"
   },
   "0001373604-26-000095": {
-   "attempts": 1,
+   "attempts": 2,
    "cik": 1815776,
    "filed": "20261223",
    "first_seen": "2026-12-23T21:30:29.571377+00:00",
@@ -58703,7 +59567,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -58717,7 +59581,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -58731,7 +59595,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -58745,7 +59609,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -58759,7 +59623,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -58773,7 +59637,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -58787,7 +59651,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 1097,
+   "attempts": 1098,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -58801,7 +59665,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 1096,
+   "attempts": 1097,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -58815,7 +59679,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 1096,
+   "attempts": 1097,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -58829,7 +59693,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 1096,
+   "attempts": 1097,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -58843,7 +59707,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 1096,
+   "attempts": 1097,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -62337,6 +63201,42 @@
    "updated": "2026-12-23T21:15:25+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1620393/000143774926040674/0001437749-26-040674-index.htm"
   },
+  "0001437749-26-040677": {
+   "analysis": {
+    "category": "인사",
+    "cik": 896156,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02 Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "cee58149cc1f44013ff446f0f1f6bc563839e37957e153dcc2ef389fd863cc4e",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
+   "cik": 896156,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ETD"
+   ],
+   "updated": "2026-12-23T21:30:34+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/896156/000143774926040677/0001437749-26-040677-index.htm"
+  },
   "0001439853-26-000004": {
    "analysis": {
     "cik": 1649739,
@@ -63490,6 +64390,66 @@
    ],
    "updated": "2026-12-23T02:26:02+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1590715/000147793226007697/0001477932-26-007697-index.htm"
+  },
+  "0001477932-26-007708": {
+   "analysis": {
+    "category": "조달",
+    "cik": 1775194,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 증권 매매계약 체결 언급"
+     ],
+     [
+      "증권 매매계약 체결 언급 원문",
+      "greement. On December 17, 2026, Upexi, Inc. (the “Company”) entered into a Securities Purchase Agreement (the “Purchase Agreement”) with Hivemind Validation Master Fund, LP (the “Purchaser”), pursuant to "
+     ],
+     [
+      "본문 키워드",
+      "워런트 · 전환증권"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "…o which the Company agreed to issue and sell to the Purchaser pre-funded warrants (the “Pre-Funded Warrants”) to purchase up to 33,049,854 shares of the Company’s com…"
+     ],
+     [
+      "전환증권 원문",
+      "…ning outstanding principal amount under the Company’s Secured Convertible Note issued to the Purchaser on January 9, 2026, in the original principal amount of $35,…"
+     ],
+     [
+      "행사가·전환가 원문",
+      "…e of the Pre-Funded Warrants. The Pre-Funded Warrants have an exercise price of $0.00001 per share, are exercisable immediately upon issuance and remain exercisable until ex…"
+     ],
+     [
+      "한도 문구 원문",
+      "…r pre-funded warrants (the “Pre-Funded Warrants”) to purchase up to 33,049,854 shares of the Company’s common stock, par value $0.00001 per share (the “Common Stock”), at…"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "a01255ea58d212ddc150c8f0920abf351e1f4d297e38629282735e9bafb772fd",
+    "signal": "유보",
+    "summary": "증권을 사고파는 계약을 맺었습니다. 회사가 주식을 새로 발행하는지, 기존 주주끼리 거래하는지 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "증권 매매계약 체결 언급"
+   },
+   "cik": 1775194,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "UPXI"
+   ],
+   "updated": "2026-12-23T21:30:42+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007708/0001477932-26-007708-index.htm"
   },
   "0001481792-26-000156": {
    "cik": 1481792,
@@ -73961,6 +74921,256 @@
    "updated": "2026-12-23T21:29:13+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1807046/000149315226058162/0001493152-26-058162-index.htm"
   },
+  "0001493152-26-058163": {
+   "analysis": {
+    "cik": 880984,
+    "facts": [
+     [
+      "보고자",
+      "ZENTMAN SAMUEL M"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-21"
+     ],
+     [
+      "2026-12-21 · S 처분",
+      "common stock × 1,093 · $15.95"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "sale",
+    "sha256": "658e3e64886293f4dbda2479634085911d3f0b72caa1bd4426f4a3e802d1db72"
+   },
+   "cik": 880984,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ACFN"
+   ],
+   "updated": "2026-12-23T21:30:22+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/880984/000149315226058163/0001493152-26-058163-index.htm"
+  },
+  "0001493152-26-058164": {
+   "analysis": {
+    "cik": 1928581,
+    "facts": [
+     [
+      "본문 키워드",
+      "워런트 · 전환증권"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "…ng of convertible notes payable and the derivative related to warrants issued during the fiscal years ended June 30, 2026 and 2025. During the fiscal years…"
+     ],
+     [
+      "전환증권 원문",
+      "…closure requirements surrounding the fair value accounting of convertible notes payable and the derivative related to warrants issued during the fiscal years ended …"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "6-K",
+    "kind": "terms57",
+    "sha256": "c5b99e6f43e350db04692776505088d9f19c64b6472b09c1211e69d554803b21"
+   },
+   "cik": 1928581,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "6-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "GMEX"
+   ],
+   "updated": "2026-12-23T21:30:21+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1928581/000149315226058164/0001493152-26-058164-index.htm"
+  },
+  "0001493152-26-058165": {
+   "analysis": {
+    "category": "병합",
+    "cik": 1436229,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K"
+     ],
+     [
+      "근거 원문",
+      "e by Nasdaq; the Company’s ability to effect a reverse stock split, if pursued, and the effect of any reverse stock split on the market price and liquidity of its common stock; and other"
+     ],
+     [
+      "확인 문서",
+      "8-K · 최저 주가 기준 미달 통지 언급"
+     ],
+     [
+      "최저 주가 기준 미달 통지 언급 원문",
+      "of Listing. On December 22, 2026, BTCS Inc. (the “Company”) received a written notice (the “Notice”) from the Listing Qualifications Department of The Nasdaq Stock Market LLC (“Nasdaq”) stating that the Company is not in compliance with Nasdaq Listing Rule 5550(a)(2), which requires companies listed on The Nasdaq Capital Market to maintain a minimum bid price of $1.00 per share (the “Bid Price Requirement”). The determination was based on the closing bid pr"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "26142231dc97c185b25c4ec98f23c6cdf17d87574c69ab76902668909443ceb4",
+    "signal": "유보",
+    "summary": "주식병합 발표 관련 문구가 있습니다. 함께 확인할 내용입니다. 최저 주가 요건에 관한 미달 통지 문구가 있습니다. 개선 기한과 연장 여부를 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "주식병합 발표"
+   },
+   "cik": 1436229,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BTCS"
+   ],
+   "updated": "2026-12-23T21:30:35+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1436229/000149315226058165/0001493152-26-058165-index.htm"
+  },
+  "0001493152-26-058166": {
+   "analysis": {
+    "category": "병합",
+    "cik": 1904286,
+    "facts": [
+     [
+      "확인 문서",
+      "EX-99.1"
+     ],
+     [
+      "근거 원문",
+      "Exhibit 99.1 MIRA Pharmaceuticals Announces Reverse Stock Split Reverse Stock Split Intended to Regain Compliance With Nasdaq’s Minimum Bid Price Requirement, With a Proportional Reduction in Authorized "
+     ],
+     [
+      "본문 키워드",
+      "워런트"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "…ersion or vesting of the Company’s outstanding stock options, warrants, and other equity-based awards, and to the applicable exercise or conversion prices …"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "1f50123afca4529cb1f220e60d5e8c436b47143e47c93adc3c6fd06d8c083886",
+    "signal": "유보",
+    "summary": "첨부 발표자료에서 ‘주식병합 발표’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.",
+    "title": "주식병합 발표"
+   },
+   "cik": 1904286,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "MIRA"
+   ],
+   "updated": "2026-12-23T21:30:35+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226058166/0001493152-26-058166-index.htm"
+  },
+  "0001493152-26-058167": {
+   "analysis": {
+    "category": "보고",
+    "cik": 1622345,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K"
+     ],
+     [
+      "근거 원문",
+      "to Section 13(a) of the Exchange Act. ☐ Item 3.03 Material Modification to Rights of Security Holders. The information set forth in Item 5.03 of this Current Report on Form 8-K is i"
+     ],
+     [
+      "본문 키워드",
+      "전환증권"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "전환증권 원문",
+      "…nation of Preferences, Rights and Limitations of the Series A Convertible Preferred Stock (as corrected, the “Certificate of Designation”) with the Secretary of State o…"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "ed9a847d785ea1df6df20b5b285f02306fbc495d9dafbd2086ffabc79d296b7f",
+    "signal": "유보",
+    "summary": "증권 보유자의 권리가 바뀌었습니다. 어떤 종류의 증권에 적용되는지 확인하세요.",
+    "title": "증권 보유자 권리 변경 보고"
+   },
+   "cik": 1622345,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "POLA"
+   ],
+   "updated": "2026-12-23T21:30:35+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1622345/000149315226058167/0001493152-26-058167-index.htm"
+  },
+  "0001493152-26-058170": {
+   "analysis": {
+    "category": "조달",
+    "cik": 1641631,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 증권 매매계약 체결 언급"
+     ],
+     [
+      "증권 매매계약 체결 언급 원문",
+      "holly owned Irish subsidiary of the Company (the “Seller”), entered into a Share Purchase Agreement (the “SPA”) with Univo Pharmaceutical Industries Ltd. (TASE: UNVO) (“UNIVO”), an Israeli company wh"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "8251d1ff84d9f5b7c75971265ee4f6fd19260d52e473d276951209dc56c8ddfa",
+    "signal": "유보",
+    "summary": "증권을 사고파는 계약을 맺었습니다. 회사가 주식을 새로 발행하는지, 기존 주주끼리 거래하는지 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "증권 매매계약 체결 언급"
+   },
+   "cik": 1641631,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "XAIR"
+   ],
+   "updated": "2026-12-23T21:30:36+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1641631/000149315226058170/0001493152-26-058170-index.htm"
+  },
   "0001497487-26-000014": {
    "analysis": {
     "cik": 1524566,
@@ -77070,6 +78280,40 @@
    ],
    "updated": "2026-12-21T20:30:28+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/743367/000160907726000012/0001609077-26-000012-index.htm"
+  },
+  "0001609284-26-000006": {
+   "analysis": {
+    "cik": 1637715,
+    "facts": [
+     [
+      "보고자",
+      "Saccomano Nicholas A"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-21"
+     ],
+     [
+      "2026-12-21 · S 처분",
+      "Class A Common Stock × 90 · $2.399"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "sale",
+    "sha256": "9237034f34405ee1bcb51c87d77e9281508da684f9335d9679fd2c12363f4a0d"
+   },
+   "cik": 1637715,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "OKUR"
+   ],
+   "updated": "2026-12-23T21:33:14+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637715/000160928426000006/0001609284-26-000006-index.htm"
   },
   "0001611024-26-000007": {
    "analysis": {
@@ -83819,6 +85063,42 @@
    "updated": "2026-12-23T21:29:24+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1701758/000162828026081151/0001628280-26-081151-index.htm"
   },
+  "0001628280-26-081156": {
+   "analysis": {
+    "category": "계약",
+    "cik": 1441236,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01. Entry into a Material Definitive Agreement. On December 22, 2026, Clearwater Paper Corporation (the “Company”) entered into the First Amendm"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "030a2c267ac3e47d3e1f1d2e989e5c28b53bbcdee984d24395a92696878a6c74",
+    "signal": "유보",
+    "summary": "중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "주요 계약 체결·변경 보고"
+   },
+   "cik": 1441236,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "CLW"
+   ],
+   "updated": "2026-12-23T21:33:09+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1441236/000162828026081156/0001628280-26-081156-index.htm"
+  },
   "0001634146-26-000006": {
    "analysis": {
     "cik": 1778016,
@@ -86803,6 +88083,40 @@
    ],
    "updated": "2026-12-22T22:00:15+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/717538/000169217526000020/0001692175-26-000020-index.htm"
+  },
+  "0001692747-26-000006": {
+   "analysis": {
+    "cik": 1637715,
+    "facts": [
+     [
+      "보고자",
+      "Leverone Jason A."
+     ],
+     [
+      "보고 기준일",
+      "2026-12-21"
+     ],
+     [
+      "2026-12-21 · S 처분",
+      "Class A Common Stock × 309 · $2.399"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "sale",
+    "sha256": "9e8280295ac674338b17b6f5914215ca601656dc5941c20e5d5d5aa35c1f5c6e"
+   },
+   "cik": 1637715,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "OKUR"
+   ],
+   "updated": "2026-12-23T21:32:00+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637715/000169274726000006/0001692747-26-000006-index.htm"
   },
   "0001694028-26-000074": {
    "cik": 1694028,
@@ -91265,6 +92579,188 @@
    "updated": "2026-12-23T14:08:08+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013755/0001829126-26-013755-index.htm"
   },
+  "0001829126-26-013780": {
+   "analysis": {
+    "cik": 2093507,
+    "facts": [
+     [
+      "보고자",
+      "BAQAR HASSAN"
+     ],
+     [
+      "보고 기준일",
+      "2026-04-24"
+     ],
+     [
+      "2026-04-24 · A 취득",
+      "Restricted Stock Units × 10,000"
+     ],
+     [
+      "2026-04-29 · A 취득",
+      "Non Qualified Stock Options (Right to Buy) × 200,000"
+     ],
+     [
+      "행사가",
+      "$3.36"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "award",
+    "sha256": "021d3355918a005d850f0168ee2e5ba42167b38265950f812d7b4c9c4e7ca63c"
+   },
+   "cik": 2093507,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "GLND",
+    "GLNDW"
+   ],
+   "updated": "2026-12-23T21:30:09+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013780/0001829126-26-013780-index.htm"
+  },
+  "0001829126-26-013781": {
+   "analysis": {
+    "category": "계약",
+    "cik": 1883814,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01 Entry into a Material Definitive Agreement. As previously reported, Southland Holdings, Inc., a Delaware corporation (the “Company”) entered"
+     ],
+     [
+      "본문 키워드",
+      "워런트"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "…par value $0.0001 per share SLND NYSE American LLC Redeemable warrants, exercisable for shares of common stock at an exercise price of $11.50 per share SLN…"
+     ],
+     [
+      "행사가·전환가 원문",
+      "…emable warrants, exercisable for shares of common stock at an exercise price of $11.50 per share SLND WS NYSE American LLC Indicate by check mark whether the registrant is…"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "5a12f98c97bdfbf459c8760636db149ae19f89556417ef599c2ef03a8dd30ae5",
+    "signal": "유보",
+    "summary": "중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "주요 계약 체결·변경 보고"
+   },
+   "cik": 1883814,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "SLND",
+    "SLND-WT"
+   ],
+   "updated": "2026-12-23T21:30:29+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1883814/000182912626013781/0001829126-26-013781-index.htm"
+  },
+  "0001829126-26-013782": {
+   "analysis": {
+    "cik": 2093507,
+    "facts": [
+     [
+      "보고자",
+      "SWETS LARRY G JR"
+     ],
+     [
+      "보고 기준일",
+      "2026-04-24"
+     ],
+     [
+      "2026-04-24 · A 취득",
+      "Restricted Stock Units × 50,000"
+     ],
+     [
+      "2026-04-29 · A 취득",
+      "Non Qualified Stock Options (Right to Buy) × 200,000"
+     ],
+     [
+      "행사가",
+      "$3.36"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "award",
+    "sha256": "0c5d081d7259aac43c49245e48f4fa71a8d193e3bc7cd7545d5b59bba5a8f027"
+   },
+   "cik": 2093507,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "GLND",
+    "GLNDW"
+   ],
+   "updated": "2026-12-23T21:30:24+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013782/0001829126-26-013782-index.htm"
+  },
+  "0001829126-26-013783": {
+   "analysis": {
+    "cik": 2093507,
+    "facts": [
+     [
+      "보고자",
+      "Price Robert Brooks"
+     ],
+     [
+      "보고 기준일",
+      "2026-04-24"
+     ],
+     [
+      "2026-04-24 · A 취득",
+      "Restricted Stock Units × 100,000"
+     ],
+     [
+      "2026-04-29 · A 취득",
+      "Non Qualified Stock Options (Right to Buy) × 200,000"
+     ],
+     [
+      "행사가",
+      "$3.36"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "4",
+    "kind": "award",
+    "sha256": "1ee96a3ffa962233e901ecf5b4fe641ed83282b00b74d2abb27a28604be11819"
+   },
+   "cik": 2093507,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "GLND",
+    "GLNDW"
+   ],
+   "updated": "2026-12-23T21:30:50+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013783/0001829126-26-013783-index.htm"
+  },
   "0001829864-26-000160": {
    "analysis": {
     "cik": 1829864,
@@ -92587,6 +94083,36 @@
    ],
    "updated": "2026-12-23T21:18:59+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1807120/000184930626000001/0001849306-26-000001-index.htm"
+  },
+  "0001849576-26-000002": {
+   "analysis": {
+    "cik": 1807120,
+    "facts": [
+     [
+      "변동 기준일",
+      "12/22/2026"
+     ],
+     [
+      "Star Irrevocable Trust #1 dated April 22, 2019",
+      "1,234,355주 · 1.9%"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "SCHEDULE 13G/A",
+    "kind": "stake73",
+    "sha256": "2c1809e44e87673359f65e0ef3d776514185ae5c46246f42e0cb5c6c4d5744b7"
+   },
+   "cik": 1807120,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "SCHEDULE 13G/A",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "DSGN"
+   ],
+   "updated": "2026-12-23T21:31:33+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1807120/000184957626000002/0001849576-26-000002-index.htm"
   },
   "0001850778-26-000004": {
    "analysis": {
@@ -94226,6 +95752,42 @@
    ],
    "updated": "2026-12-23T21:14:52+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1865200/000186520026000127/0001865200-26-000127-index.htm"
+  },
+  "0001865200-26-000129": {
+   "analysis": {
+    "category": "인사",
+    "cik": 1865200,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02 Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "ab40fcc99a2df913b0d085c0b4fd4f4a71f4087271ef11b7284f57feea548c4d",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
+   "cik": 1865200,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ANGX"
+   ],
+   "updated": "2026-12-23T21:30:36+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1865200/000186520026000129/0001865200-26-000129-index.htm"
   },
   "0001866802-26-000013": {
    "analysis": {
@@ -103295,6 +104857,42 @@
    ],
    "updated": "2026-12-23T00:44:19+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1109116/000202343426000002/0002023434-26-000002-index.htm"
+  },
+  "0002023658-26-000008": {
+   "analysis": {
+    "category": "계약",
+    "cik": 2023658,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01 - Entry into a Material Definitive Agreement. On December 18, 2026, Bicara Therapeutics Inc. (the “Company”) entered into a Commercial Manufac"
+     ]
+    ],
+    "filed": "20261223",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "419384108222d986eaab6581e60675d5fbf17ad5eb49f427cb08624f776f5718",
+    "signal": "유보",
+    "summary": "중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "주요 계약 체결·변경 보고"
+   },
+   "cik": 2023658,
+   "filed": "20261223",
+   "first_seen": "2026-12-23T21:35:29.301126+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "BCAX"
+   ],
+   "updated": "2026-12-23T21:31:07+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2023658/000202365826000008/0002023658-26-000008-index.htm"
   },
   "0002023849-26-000016": {
    "analysis": {
@@ -113207,13 +114805,13 @@
  },
  "started": "2026-12-17T07:51:30.578896+00:00",
  "summary": {
-  "added": 10,
+  "added": 43,
   "held": 111,
   "initial": false,
-  "pages": 2,
-  "pending": 3090,
-  "scanned": 109,
-  "stored": 3150
+  "pages": 3,
+  "pending": 3133,
+  "scanned": 168,
+  "stored": 3193
  },
  "universe": 3544,
  "version": 1
