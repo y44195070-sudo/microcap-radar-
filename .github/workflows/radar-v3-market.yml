@@ -1,0 +1,71 @@
+name: Radar V3 private market snapshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/radar-v3-market.yml']
+  schedule:
+    - cron: '7,22,37,52 1-23 * * 1-5'
+    - cron: '7,22,37,52 0 * * 2-6'
+permissions:
+  contents: write
+concurrency:
+  group: radar-market-78
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '34567f9d796e90bc36719a6d042773482850b5f3'
+          sparse-checkout: v3
+          persist-credentials: false
+          path: roster
+      - uses: actions/checkout@v6
+        with:
+          ref: 'e7ded3476d1692e316389912c3826ce8efd300e2'
+          sparse-checkout: v3
+          path: engine
+      - name: Prepare isolated market history
+        working-directory: engine
+        run: |
+          set -eu
+          cp ../roster/v3/monitor.tsv v3/
+          mkdir -p out
+          if git ls-remote --exit-code origin refs/heads/radar-market-78 >/dev/null; then
+            git fetch --depth=1 origin refs/heads/radar-market-78
+            git worktree add --detach ../history FETCH_HEAD
+          else
+            git worktree add --detach ../history HEAD
+            git -C ../history switch --orphan radar-market-78
+          fi
+          if [[ "$GITHUB_EVENT_NAME" != schedule || ! -f ../history/daily || "$(cat ../history/daily)" != "$(date -u +%F)" ]]; then
+            echo DAILY=yes >> "$GITHUB_ENV"
+          fi
+      - name: Read selected symbols and encrypt before staging
+        id: data
+        working-directory: engine
+        env:
+          MASSIVE_KEY: ${{ secrets.MASSIVE_API_KEY || secrets.MASSIVE_API_TOKEN || secrets.MASSIVE_API }}
+        run: node v3/market78.cjs
+      - name: Save good sources independently
+        if: always() && (steps.data.outcome == 'success' || steps.data.outcome == 'failure')
+        working-directory: history
+        run: |
+          set -eu
+          for file in borrow short float; do
+            if test -s "../engine/out/$file.json"; then
+              cp "../engine/out/$file.json" .
+              git add -- "$file.json"
+            fi
+          done
+          if [[ -s ../engine/out/float.json && -s ../engine/out/short.json ]]; then
+            date -u +%F > daily
+            git add daily
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Encrypted radar update $GITHUB_RUN_ID [skip ci]"
+          git push origin HEAD:refs/heads/radar-market-78
