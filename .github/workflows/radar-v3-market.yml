@@ -26,7 +26,7 @@ jobs:
           path: roster
       - uses: actions/checkout@v6
         with:
-          ref: '28e01627d91aa09fc9cc180eb7bc627a36ebfefd'
+          ref: '528f87dd8957d1a9080300b83fffd0933d7df16b'
           sparse-checkout: v3
           path: engine
       - name: Prepare isolated market history
