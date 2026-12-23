@@ -56,6 +56,10 @@ jobs:
         working-directory: history
         run: |
           set -eu
+          if [[ -s ../engine/out/borrow.json && -s borrow.json ]]; then
+            cp borrow.json previous.json
+            git add -- previous.json
+          fi
           for file in borrow short float; do
             if test -s "../engine/out/$file.json"; then
               cp "../engine/out/$file.json" .
