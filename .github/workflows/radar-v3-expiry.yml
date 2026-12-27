@@ -1,0 +1,48 @@
+name: V3 warrant expiry reminders
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/radar-v3-expiry.yml]
+  schedule:
+    - cron: '17 6,11,14 * * 1-5'
+    - cron: '17 23 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: radar-expiry-95
+  cancel-in-progress: false
+jobs:
+  reminders:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: engine
+          sparse-checkout: radar-telegram
+          ref: 'a6e8c400873473b72a5cbb981fb7ca24a557aa3e'
+      - run: node engine/radar-telegram/test-expiry.mjs
+      - name: Read filing evidence and separate reminder history
+        run: |
+          set -euo pipefail
+          git -C engine fetch --depth=1 origin refs/heads/radar-v3-monitor-state
+          git -C engine show FETCH_HEAD:monitor/feed.json > feed.json
+          git -C engine show FETCH_HEAD:monitor/telegram.json > paired.json
+          git -C engine fetch --depth=1 origin refs/heads/radar-warrant-86
+          git -C engine show FETCH_HEAD:warrants.json > warrants.json
+          if git -C engine ls-remote --exit-code origin refs/heads/radar-expiry-95 >/dev/null; then
+            git -C engine fetch --depth=1 origin refs/heads/radar-expiry-95
+            git -C engine worktree add --detach ../history FETCH_HEAD
+            test -s history/calendar.json
+          else
+            test "$?" = 2
+            git -C engine worktree add --detach ../history HEAD
+            git -C history switch --orphan radar-expiry-95
+          fi
+      - run: node engine/radar-telegram/expiry.mjs --dry
+      - name: Check pairing and send only due reminders
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: node engine/radar-telegram/expiry.mjs
