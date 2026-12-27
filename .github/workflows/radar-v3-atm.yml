@@ -1,0 +1,39 @@
+name: V3 ATM disclosures
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/radar-v3-atm.yml]
+  schedule:
+    - cron: '41 1,7,13,19 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: radar-atm-96
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 'c8325baea336a4a094c0a2ab04ab57df3114df8d'
+          sparse-checkout: v3
+      - run: |
+          git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
+          git show FETCH_HEAD:monitor/feed.json > /tmp/feed.json
+          if git ls-remote --exit-code origin refs/heads/radar-atm-96 >/dev/null; then
+            git fetch --depth=1 origin refs/heads/radar-atm-96
+            git worktree add --detach ../wdata FETCH_HEAD
+          else
+            git worktree add --detach ../wdata HEAD
+            git -C ../wdata switch --orphan radar-atm-96
+          fi
+      - run: python3 v3/atm96.py /tmp/feed.json ../wdata/atm.json
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+      - run: |
+          cd ../wdata
+          git add --sparse -- atm.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update ATM evidence [skip ci]'
+          git push origin HEAD:refs/heads/radar-atm-96
