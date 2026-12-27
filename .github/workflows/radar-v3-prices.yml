@@ -20,6 +20,16 @@ jobs:
           ref: 'f912902d016ffef478401cb53f72745ae48e8c30'
           sparse-checkout: v3
       - run: |
+          git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
+          git show FETCH_HEAD:monitor/feed.json > /tmp/market-feed.json
+          node - <<'JS'
+          const fs=require('fs'),rows=new Map()
+          for(const r of Object.values(require('/tmp/market-feed.json').rows)){
+            if(Number.isSafeInteger(+r.cik)&&Array.isArray(r.symbols)&&r.symbols.every(s=>/^[A-Z0-9.-]+$/.test(s)))rows.set(+r.cik,r.symbols.join(','))
+          }
+          console.log('issuer coverage',rows.size)
+          fs.writeFileSync('v3/monitor.tsv',[...rows].map(row=>row.join('\t')).join('\n'))
+          JS
           mkdir out
           node v3/price91.cjs
         env:
