@@ -28,18 +28,13 @@ async function query(path){
 async function run(){
  if(!process.env.MASSIVE_KEY)throw Error('key')
  const prices=new Map(),split=new Map()
- const snap=await query('/v2/snapshot/locale/us/markets/stocks/tickers')
- for(const x of snap.tickers||[]){
-  const {t,c}=x.min||{}
-  if(byTicker.get(x.ticker)&&Number.isFinite(c)&&c>0&&Number.isSafeInteger(t)&&t<=+now&&now-t<3600000)prices.set(x.ticker,[c,t,'minute'])
- }
- console.log('minute coverage',prices.size)
  for(let i=Number(+new Intl.DateTimeFormat('en-US',{hour:'2-digit',hourCycle:'h23',timeZone:'America/New_York'}).format(now)<17);i<=6;i++){
   const d=day(Date.parse(today)-86400000*i)
   if([0,6].includes(new Date(d).getUTCDay()))continue
   const p=await query('/v2/aggs/grouped/locale/us/market/stocks/'+d+'?adjusted=false')
   if(!p.results?.length)continue
   for(const {T,c,t} of p.results)if(byTicker.get(T)&&!prices.has(T)&&Number.isFinite(c)&&c>0&&Number.isSafeInteger(t)&&et(t)===d)prices.set(T,[c,d,'close'])
+  console.log("US close date",d)
   break
  }
  if(prices.size<100)throw Error('coverage')
