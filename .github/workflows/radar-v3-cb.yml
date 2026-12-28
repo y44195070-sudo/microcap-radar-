@@ -1,0 +1,39 @@
+name: V3 CB disclosures
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/radar-v3-cb.yml]
+  schedule:
+    - cron: '11 2,8,14,20 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: radar-cb-98
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '826d8e54b339848f34830f60725bd062e32ba1b7'
+          sparse-checkout: v3
+      - run: |
+          git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
+          git show FETCH_HEAD:monitor/feed.json > /tmp/feed.json
+          if git ls-remote --exit-code origin refs/heads/radar-cb-98 >/dev/null; then
+            git fetch --depth=1 origin refs/heads/radar-cb-98
+            git worktree add --detach ../wdata FETCH_HEAD
+          else
+            git worktree add --detach ../wdata HEAD
+            git -C ../wdata switch --orphan radar-cb-98
+          fi
+      - run: python3 v3/cb98.py /tmp/feed.json ../wdata/cb.json
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+      - run: |
+          cd ../wdata
+          git add --sparse -- cb.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update CB evidence [skip ci]'
+          git push origin HEAD:refs/heads/radar-cb-98
