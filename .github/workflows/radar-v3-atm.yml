@@ -31,6 +31,22 @@ jobs:
       - run: python3 v3/atm96.py /tmp/feed.json ../wdata/atm.json
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+      - name: Verify issuer identities and report evidence coverage
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          feed='/tmp/feed.json'
+          atm=re.compile(r'\b(?:ATM|at[ -]the[ -]market)\b',re.I)
+          rows={k:r for k,r in json.loads(Path(feed).read_text())['rows'].items() if re.fullmatch(r'\d{10}-\d{2}-\d{6}',k) and any(atm.search(str(v)) for _,v in (r.get('analysis') or {}).get('facts',[]))}
+          data=json.loads(Path('../wdata/atm.json').read_text())['rows']
+          if any(key not in rows or v['cik']!=int(rows[key]['cik']) or not isinstance(v['docs'],list) for key,v in data.items()):
+              raise SystemExit('Evidence identity mismatch')
+          missing=len(rows.keys()-data.keys())
+          retry=sum(bool(v.get('retry')) for v in data.values())
+          print('Candidates',len(rows),'collected',len(data),'missing',missing,'retry',retry,'empty extracts',sum(not v['docs'] for v in data.values()))
+          if missing or retry: print('::warning::Incomplete evidence coverage; inspect scan logs')
+          PY
       - run: |
           cd ../wdata
           git add --sparse -- atm.json

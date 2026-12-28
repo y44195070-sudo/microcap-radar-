@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '42fe33334af3d5c1aa56e7311ebb11e7b563c3e7'
+          ref: '4bd290191cf24bb79eb797385cd4f66007ea1c27'
           sparse-checkout: v3
       - run: |
           git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
@@ -31,6 +31,22 @@ jobs:
       - run: python3 v3/cb98.py /tmp/feed.json ../wdata/cb.json
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+      - name: Verify issuer identities and report evidence coverage
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          feed='/tmp/feed.json'
+          cb=re.compile(r'\bconvertible (?:[a-z-]+ ){0,5}(?:notes?|debentures?|bonds?|debt)\b|\bconversion price\b',re.I)
+          rows={k:r for k,r in json.loads(Path(feed).read_text())['rows'].items() if re.fullmatch(r'\d{10}-\d{2}-\d{6}',k) and any((cb.search(str(v)) or '전환사채' in str(_) or '전환증권' in str(_)) for _,v in (r.get('analysis') or {}).get('facts',[]))}
+          data=json.loads(Path('../wdata/cb.json').read_text())['rows']
+          if any(key not in rows or v['cik']!=int(rows[key]['cik']) or not isinstance(v['docs'],list) for key,v in data.items()):
+              raise SystemExit('Evidence identity mismatch')
+          missing=len(rows.keys()-data.keys())
+          retry=sum(bool(v.get('retry')) for v in data.values())
+          print('Candidates',len(rows),'collected',len(data),'missing',missing,'retry',retry,'empty extracts',sum(not v['docs'] for v in data.values()))
+          if missing or retry: print('::warning::Incomplete evidence coverage; inspect scan logs')
+          PY
       - run: |
           cd ../wdata
           git add --sparse -- cb.json
