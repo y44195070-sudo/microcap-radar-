@@ -51,10 +51,10 @@ def main(feed,path):
     keys=sorted(rows.keys()-{k for k,v in done.items() if v.get('terms99')},key=lambda k:(rows[k]['form'].startswith(('8-K','6-K','424','S-','F-')),rows[k]['filed']),reverse=True)
     client=urllib.request.build_opener(Direct())
     count=0
-    for k in keys[:30]:
+    for k in keys[:60]:
         r=rows[k]
         url=f"https://www.sec.gov/Archives/edgar/data/{int(r['cik'])}/{k.replace('-','')}/{k}.txt"
-        time.sleep(.5)
+        time.sleep(.65)
         try:
             req=urllib.request.Request(url,headers={'User-Agent':ua,'Accept-Encoding':'gzip'})
             with client.open(req,timeout=18) as res:
