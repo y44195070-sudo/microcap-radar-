@@ -32,11 +32,11 @@ def extract(raw,form):
         lines=[]
         for line in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9(])',s):
             if not 15<len(line)<=1400: continue
-            if not (cb.search(line) or re.search(r'floor price|conversion floor|convertible into|conversion discount',line,re.I)):continue
+            if not (cb.search(line) or re.search(r'outstanding principal|principal (?:amount )?(?:balance|outstanding)|remaining principal|unpaid principal|issuable upon conversion|floor price|conversion floor|convertible into|conversion discount',line,re.I)):continue
             if not re.search(r'\$|%|convertible',line,re.I):continue
             if line not in lines:lines.append(line)
         lines.sort(key=lambda l:(not bool(re.search(r'\b(?:conversion price|floor price|VWAP)\b',l,re.I)),not bool(cb.search(l))))
-        if lines:docs.append(dict(file=name[1],quotes=lines[:45]))
+        if lines:docs.append(dict(file=name[1],quotes=lines[:45]+[l for l in lines[45:] if re.search(r'principal|issuable upon conversion',l,re.I)][:20]))
     return docs[:6]
 
 class Direct(urllib.request.HTTPRedirectHandler):
@@ -48,7 +48,7 @@ def main(feed,path):
     rows={k:r for k,r in json.loads(Path(feed).read_text())['rows'].items() if re.fullmatch(r'\d{10}-\d{2}-\d{6}',k) and any((cb.search(str(v)) or '전환사채' in str(_) or '전환증권' in str(_)) for _,v in (r.get('analysis') or {}).get('facts',[]))}
     cached=json.loads(path.read_text())['rows'] if path.exists() else {}
     done={k:v for k,v in cached.items() if k in rows}
-    keys=sorted(rows.keys()-done.keys(),key=lambda k:(rows[k]['form'].startswith(('8-K','6-K','424','S-','F-')),rows[k]['filed']),reverse=True)
+    keys=sorted(rows.keys()-{k for k,v in done.items() if v.get('terms99')},key=lambda k:(rows[k]['form'].startswith(('8-K','6-K','424','S-','F-')),rows[k]['filed']),reverse=True)
     client=urllib.request.build_opener(Direct())
     count=0
     for k in keys[:30]:
@@ -62,7 +62,7 @@ def main(feed,path):
                 b=stream.read(20000001)
             if len(b)>20000000 or b'</SEC-DOCUMENT>' not in b or k.encode() not in b[:5000]: continue
             docs=extract(b.decode('utf-8','replace'),r['form'])
-            done[k]=dict(cik=int(r['cik']),docs=docs)
+            done[k]=dict(terms99=True,cik=int(r['cik']),docs=docs)
             count+=1
         except urllib.error.HTTPError as e:
             print(k,e.code)
