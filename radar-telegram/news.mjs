@@ -13,7 +13,8 @@ export function merge(state,feeds,now){
   const old=state.sources[f.name]||{}
   state.sources[f.name]={checked:now,count:f.count,error:f.error,lastOK:f.count?now:old.lastOK}
   for(const x of f.rows){
-   if(state.rows.some(y=>y.key===x.key||y.url===x.url))continue
+   const existing=state.rows.find(y=>y.key===x.key||y.url===x.url)
+   if(existing){existing.tag=x.tag;existing.summary=x.summary;continue}
    state.rows.push({...x,alert:old.lastOK&&x.ts>=state.start&&x.ts>=now-3600?'pending':'history'})
   }
  }
@@ -41,6 +42,7 @@ async function main(){
  let id
  try{id=unlock(token,JSON.parse(readFileSync('../paired/monitor/telegram.json')).box)}catch{}
  console.log('NEWS102 paired',!!id)
+ state.deliveryReady=!!id
  const start=Date.now()
  let success=false
  for(let i=0;i<5;i++){
