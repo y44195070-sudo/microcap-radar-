@@ -11,7 +11,7 @@ export function active(ms){
 export function merge(state,feeds,now){
  for(const f of feeds){
   const old=state.sources[f.name]||{}
-  state.sources[f.name]={checked:now,count:f.count,error:f.error,lastOK:f.count?now:old.lastOK}
+  state.sources[f.name]={checked:now,format:f.format,count:f.count,error:f.error,lastOK:f.count?now:old.lastOK}
   for(const x of f.rows){
    const existing=state.rows.find(y=>y.key===x.key||y.url===x.url)
    if(existing){existing.tag=x.tag;existing.summary=x.summary;continue}
@@ -31,7 +31,7 @@ async function main(){
  const token=process.env.TELEGRAM_BOT_TOKEN
  delete process.env.TELEGRAM_BOT_TOKEN
  const file='news.json'
- const state=existsSync(file)?JSON.parse(readFileSync(file)): {start:Math.floor(Date.now()/1000),sources:{},rows:[]}
+ const state=existsSync(file)?JSON.parse(execFileSync('python3',[dir+'news.py','recheck',file],{env:{PATH:process.env.PATH},maxBuffer:4000000})): {start:Math.floor(Date.now()/1000),sources:{},rows:[]}
  const git=(...args)=>execFileSync('git',args,{stdio:'pipe'})
  function save(){
   writeFileSync(file,JSON.stringify(state)+'\n')
@@ -48,12 +48,13 @@ async function main(){
  for(let i=0;i<5;i++){
   await sleep(Math.max(0,start+i*60000-Date.now()))
   if(!active(Date.now()))break
-  const feeds=JSON.parse(execFileSync('python3',[dir+'news.py','../universe/v3/monitor.tsv'],{env:{PATH:process.env.PATH},timeout:35000}))
+  const feeds=JSON.parse(execFileSync('python3',[dir+'news.py','../universe/v3/monitor.tsv'],{env:{PATH:process.env.PATH},timeout:40000}))
+  const changed=feeds.some(f=>Boolean(f.count)!==Boolean(state.sources[f.name]?.count))
   const now=Math.floor(Date.now()/1000),previous=state.rows.map(x=>x.key).join()
   merge(state,feeds,now)
-  console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||'ok']))
+  console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
   success ||= feeds.every(x=>x.count)
-  if(i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
+  if(changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
   if(!id)continue
   for(const x of state.rows.filter(x=>x.alert==='pending').reverse().slice(0,8)){
    if(!active(Date.now()))break
