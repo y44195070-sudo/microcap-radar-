@@ -1,0 +1,25 @@
+name: Radar direct news
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/radar-news-102.yml']
+permissions:
+  contents: read
+jobs:
+  feeds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify public feed formats
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen,Request
+          import xml.etree.ElementTree as E
+          for url in ['https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies','https://www.globenewswire.com/AtomFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies','https://www.prnewswire.com/rss/news-releases-list.rss']:
+              try:
+                  data=E.fromstring(urlopen(Request(url,headers={'User-Agent':'MicrocapRadar/1.0 RSS Reader'}),timeout=12).read(4000000))
+                  items=data.findall('.//item') or data.findall('{*}entry')
+                  print(url,len(items),[x.tag for x in items[0]],items[0].findtext('{*}pubDate'),items[0].findtext('{*}link','')[:50])
+              except Exception as e: print(url,type(e).__name__,getattr(e,'code',0))
+          PY
