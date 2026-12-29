@@ -1,0 +1,66 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {setTimeout as sleep} from 'node:timers/promises'
+import {unlock} from './telegram.mjs'
+import {fileURLToPath} from 'node:url'
+const dir=fileURLToPath(new URL('.',import.meta.url))
+export function active(ms){
+ const d=new Date(ms+32400000),h=((d.getUTCDay()+6)%7)*24+d.getUTCHours()
+ return h>=10&&h<130
+}
+export function merge(state,feeds,now){
+ for(const f of feeds){
+  const old=state.sources[f.name]||{}
+  state.sources[f.name]={checked:now,count:f.count,error:f.error,lastOK:f.count?now:old.lastOK}
+  for(const x of f.rows){
+   if(state.rows.some(y=>y.key===x.key||y.url===x.url))continue
+   state.rows.push({...x,alert:old.lastOK&&x.ts>=state.start&&x.ts>=now-3600?'pending':'history'})
+  }
+ }
+ state.rows=state.rows.filter(x=>x.ts>=now-604800).sort((a,b)=>b.ts-a.ts).slice(0,500)
+ for(const x of state.rows)if(x.alert==='pending'&&x.ts<now-3600)x.alert='history'
+ return state
+}
+export function message(x){
+ const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
+ const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
+ return [dot+' [뉴스] '+x.symbols.join(' · ')+' | '+x.tag,x.summary,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url].join('\n')
+}
+async function main(){
+ const token=process.env.TELEGRAM_BOT_TOKEN
+ delete process.env.TELEGRAM_BOT_TOKEN
+ const file='news.json'
+ const state=existsSync(file)?JSON.parse(readFileSync(file)): {start:Math.floor(Date.now()/1000),sources:{},rows:[]}
+ const git=(...args)=>execFileSync('git',args,{stdio:'pipe'})
+ function save(){
+  writeFileSync(file,JSON.stringify(state)+'\n')
+  git('add','--',file)
+  git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','News checkpoint [skip ci]','--',file)
+  git('push','origin','HEAD:refs/heads/radar-news-102')
+ }
+ let id
+ try{id=unlock(token,JSON.parse(readFileSync('../paired/monitor/telegram.json')).box)}catch{}
+ console.log('NEWS102 paired',!!id)
+ const start=Date.now()
+ let success=false
+ for(let i=0;i<5;i++){
+  await sleep(Math.max(0,start+i*60000-Date.now()))
+  if(!active(Date.now()))break
+  const feeds=JSON.parse(execFileSync('python3',[dir+'news.py','../universe/v3/monitor.tsv'],{env:{PATH:process.env.PATH},timeout:35000}))
+  const now=Math.floor(Date.now()/1000),previous=state.rows.map(x=>x.key).join()
+  merge(state,feeds,now)
+  console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||'ok']))
+  success ||= feeds.every(x=>x.count)
+  if(i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
+  if(!id)continue
+  for(const x of state.rows.filter(x=>x.alert==='pending').reverse().slice(0,8)){
+   if(!active(Date.now()))break
+   const res=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:id,text:message(x),link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)})
+   const b=await res.json()
+   if(!res.ok||!b.ok||b.result?.chat?.id!==id)throw Error()
+   x.alert='sent';save();await sleep(1200)
+  }
+ }
+ if(!id||active(start)&&!success)process.exitCode=1
+}
+if(process.argv[1]===fileURLToPath(import.meta.url))main().catch(()=>{console.error('NEWS102 checkpoint, fetch or delivery failed');process.exitCode=1})
