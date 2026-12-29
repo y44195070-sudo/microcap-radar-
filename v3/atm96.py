@@ -60,8 +60,10 @@ def main(feed,path):
             req=urllib.request.Request(url,headers={'User-Agent':ua,'Accept-Encoding':'gzip'})
             with client.open(req,timeout=18) as res:
                 stream=gzip.GzipFile(fileobj=res) if res.headers.get('Content-Encoding')=='gzip' else res
-                b=stream.read(20000001)
-            if len(b)>20000000 or b'</SEC-DOCUMENT>' not in b or k.encode() not in b[:5000]: continue
+                b=stream.read(64000001)
+            if len(b)>64000000 or b'</SEC-DOCUMENT>' not in b or k.encode() not in b[:5000]:
+                print(k,'incomplete or oversized submission')
+                continue
             docs=extract(b.decode('utf-8','replace'),r['form'])
             done[k]=dict(cik=int(r['cik']),docs=docs)
             count+=1

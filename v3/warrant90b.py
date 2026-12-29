@@ -114,8 +114,8 @@ def download(client,ua,cik,acc):
     req=urllib.request.Request(url,headers={'User-Agent':ua,'Accept-Encoding':'gzip'})
     with client.open(req,timeout=12) as res:
         stream=gzip.GzipFile(fileobj=res) if res.headers.get('Content-Encoding')=='gzip' else res
-        b=stream.read(20000001)
-    if len(b)>20000000 or b'</SEC-DOCUMENT>' not in b or acc.encode() not in b[:5000]: return ''
+        b=stream.read(64000001)
+    if len(b)>64000000 or b'</SEC-DOCUMENT>' not in b or acc.encode() not in b[:5000]: return ''
     return b.decode('utf-8','replace')
 
 def main(feed,path):
@@ -150,16 +150,22 @@ def main(feed,path):
         cik=int(r['cik'])
         try:
             raw=download(client,ua,cik,k)
-            if not raw: continue
+            if not raw:
+                print(k,'incomplete or oversized submission')
+                continue
             docs,activity=extract(raw,r['form'])
             item=dict(cik=cik,docs=docs,activity=activity,prior=[],retry=True)
+            # Keep verified current documents even when older exhibits cannot be fetched.
+            if k not in done:
+                done[k]=item
+                count+=1
             for acc,files in references(raw,cik,k):
                 old=download(client,ua,cik,acc)
                 if not old: raise ValueError('Incomplete referenced filing')
                 item['prior'].extend(prior(old,acc,files,r['filed']))
             item['retry']=False
+            if done[k] is not item: count+=1
             done[k]=item
-            count+=1
         except urllib.error.HTTPError as e:
             print(k,e.code)
             if e.code in (403,429): break
