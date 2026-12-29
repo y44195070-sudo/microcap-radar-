@@ -75,7 +75,7 @@ def parse(data,name,watch,now):
     return valid,out
 def run():
     now=int(time.time())
-    if len(sys.argv)>2:
+    if sys.argv[1]=='recheck':
         state=json.loads(Path(sys.argv[2]).read_text())
         for row in state['rows']:
             row['tag'],row['summary']=classify(row['title'])
@@ -83,6 +83,10 @@ def run():
     raw=Path(sys.argv[1]).read_bytes()
     if hashlib.sha256(raw).hexdigest()!='fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e':raise ValueError()
     watch={s for line in raw.decode().splitlines() for s in line.split('\t')[1].split(',')}
+    disabled=set(sys.argv[2:])
+    collect(now,watch,disabled)
+
+def collect(now,watch,disabled):
     def get(name,atom=False):
         try:
             with urlopen(Request(FEEDS[name].replace("RssFeed","AtomFeed") if atom else FEEDS[name],headers={'User-Agent':'MicrocapRadar/1.0 RSS Reader'}),timeout=12) as r:
@@ -90,7 +94,15 @@ def run():
                 count,rows=parse(r.read(4000001),name,watch,now)
             return dict(name=name,count=count,rows=rows,format='Atom' if atom else 'RSS')
         except Exception as e:
-            if name=='GlobeNewswire' and not atom and getattr(e,'code',0)!=429:return get(name,True)
+            code=getattr(e,'code',0)
+            if code in (401,403,429,503):
+                retry=e.headers.get('Retry-After','') if getattr(e,'headers',None) else ''
+                delay=300 if code in (401,403,429) else 60
+                try:
+                    delay=max(delay,int(retry) if retry.strip().isdigit() else int(parsedate_to_datetime(retry).timestamp())-now)
+                except (TypeError,ValueError,OverflowError,AttributeError):pass
+                return dict(name=name,count=0,rows=[],error=str(code),delay=delay)
+            if name=='GlobeNewswire' and not atom:return get(name,True)
             return dict(name=name,count=0,rows=[],error=str(getattr(e,'code',type(e).__name__)))
-    with ThreadPoolExecutor(2) as pool:print(json.dumps(list(pool.map(get,FEEDS))))
+    with ThreadPoolExecutor(2) as pool:print(json.dumps(list(pool.map(get,[n for n in FEEDS if n not in disabled]))))
 if __name__=='__main__':run()
