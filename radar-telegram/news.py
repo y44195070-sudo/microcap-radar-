@@ -40,6 +40,18 @@ def classify(t):
 def parse(data,name,watch,now):
     if len(data)>4000000 or b'<!DOCTYPE' in data.upper():raise ValueError()
     entries=ET.fromstring(data).findall('./channel/item')
+    if not entries:
+        for entry in ET.fromstring(data).findall('{*}entry')[:200]:
+            try:
+                item=ET.Element('item')
+                link=next(c for c in entry.findall('{*}link') if c.get('rel','alternate')=='alternate')
+                ET.SubElement(item,'link').text=link.get('href')
+                stamp=datetime.fromisoformat(entry.findtext('{*}published') or entry.findtext('{*}updated'))
+                ET.SubElement(item,'pubDate').text=stamp.strftime('%a, %d %b %Y %H:%M:%S %z')
+                ET.SubElement(item,'title').text=entry.findtext('{*}title')
+                ET.SubElement(item,'description').text=' '.join(' '.join(c.itertext()) for c in entry)
+                entries.append(item)
+            except (ValueError,TypeError,StopIteration):continue
     if not entries:raise ValueError()
     out=[]; valid=0
     for e in entries[:200]:
@@ -63,15 +75,22 @@ def parse(data,name,watch,now):
     return valid,out
 def run():
     now=int(time.time())
+    if len(sys.argv)>2:
+        state=json.loads(Path(sys.argv[2]).read_text())
+        for row in state['rows']:
+            row['tag'],row['summary']=classify(row['title'])
+        print(json.dumps(state));return
     raw=Path(sys.argv[1]).read_bytes()
     if hashlib.sha256(raw).hexdigest()!='fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e':raise ValueError()
     watch={s for line in raw.decode().splitlines() for s in line.split('\t')[1].split(',')}
-    def get(name):
+    def get(name,atom=False):
         try:
-            with urlopen(Request(FEEDS[name],headers={'User-Agent':'MicrocapRadar/1.0 RSS Reader'}),timeout=12) as r:
+            with urlopen(Request(FEEDS[name].replace("RssFeed","AtomFeed") if atom else FEEDS[name],headers={'User-Agent':'MicrocapRadar/1.0 RSS Reader'}),timeout=12) as r:
                 if urlsplit(r.url).netloc!=urlsplit(FEEDS[name]).netloc:raise ValueError()
                 count,rows=parse(r.read(4000001),name,watch,now)
-            return dict(name=name,count=count,rows=rows)
-        except Exception as e:return dict(name=name,count=0,rows=[],error=str(getattr(e,'code',type(e).__name__)))
+            return dict(name=name,count=count,rows=rows,format='Atom' if atom else 'RSS')
+        except Exception as e:
+            if name=='GlobeNewswire' and not atom and getattr(e,'code',0)!=429:return get(name,True)
+            return dict(name=name,count=0,rows=[],error=str(getattr(e,'code',type(e).__name__)))
     with ThreadPoolExecutor(2) as pool:print(json.dumps(list(pool.map(get,FEEDS))))
 if __name__=='__main__':run()
