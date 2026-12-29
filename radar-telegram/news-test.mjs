@@ -28,3 +28,31 @@ for name,url in FEEDS.items():
     assert not fixture('Shareholder alert')
     assert not fixture('class action lawsuit')
 `])
+
+import {paused} from './news.mjs'
+const st={rows:[],sources:{},start:1}
+merge(st,[feed('old',5)],7)
+const fail={name:'G',count:0,error:'403',delay:300,rows:[]}
+merge(st,[fail,{...feed('p',10),name:'P'}],10)
+assert.deepEqual(paused(st,309),['G'])
+assert.deepEqual(paused(st,310),[])
+merge(st,[{...feed('p2',14),name:'P'}],15)
+assert.equal(st.rows[0].alert,'pending')
+assert.equal(st.sources.G.lastOK,7)
+merge(st,[feed('old',5),feed('new',50)],310)
+assert.equal(st.sources.G.recoveredAt,310)
+assert.equal(st.sources.G.error,undefined)
+assert.equal(st.rows.filter(x=>x.alert==='pending').length,2)
+assert.equal(st.rows.length,4)
+execFileSync('python3',['-B','-c',`
+import news,contextlib,json,io
+from urllib.error import HTTPError
+from unittest.mock import patch
+calls=[]
+def denied(req,timeout):
+    calls.append(req.full_url)
+    raise HTTPError(req.full_url,429,'busy',{'Retry-After':'770'},None)
+with patch.object(news,'urlopen',denied),contextlib.redirect_stdout(io.StringIO()) as out:
+    news.collect(500,{'ABC'},{'PR Newswire'})
+assert len(calls)==1 and json.loads(out.getvalue())[0]['delay']==770
+`])
