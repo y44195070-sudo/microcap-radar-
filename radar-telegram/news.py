@@ -12,7 +12,18 @@ def clean(s):
     return ' '.join(re.sub(r'<[^>]*>',' ',html.unescape(s or '')).split())
 def classify(t):
     if re.search(r'\b(?:not approved|approval denied|does not|fails to secure|no longer|non.binding|seeking|investigational|withdraws|cancels|terminates)\b',t,re.I):return '판단 보류','부정 또는 제한 문구가 있어요. 진행 상태를 확인하세요.'
+    amount=re.search(r'(?:US)?\$\s*([\d,.]+)\s*(million|billion)?\b',t,re.I)
+    size=''
+    if amount and re.fullmatch(r'\d{1,12}(?:,\d{3})*(?:\.\d{1,6})?',amount[1]):
+        dollars=float(amount[1].replace(',',''))*{'million':10**6,'billion':10**9,'':1}[(amount[2] or '').lower()]
+        size='제목에 나온 금액은 '+(f'{int(dollars/10000):,}만' if dollars>=10000 and dollars%10000==0 else f'{dollars:,.2f}'.rstrip('0').rstrip('.'))+' 달러예요. '
+    t=re.sub(r'\bAcquisition (?:Corp(?:oration)?|Inc|Ltd)\b','',t,flags=re.I)
     rules=[
+      (r'\b(?:nasdaq|nyse) halts\b|trading (?:halted|suspended)\b','악재 후보','거래 정지 소식이에요. 정지 사유와 재개 시각을 거래소에서 확인하세요.'),
+      (r'\blate filing of\b|\bfailure to timely file\b','악재 후보','보고서 제출이 늦어졌어요. 거래소의 시정 기한과 제출 여부를 확인하세요.'),
+      (r'\b(?:amendment|amends)\b.{0,70}\bagreement\b','판단 보류','계약 변경 소식이에요. 달라진 조건을 확인하세요.'),
+      (r'\b(?:closing of|closes|completes)\b.{0,70}\b(?:registered direct offering|private placement|public offering)\b','악재 후보',size+'자금 조달을 마쳤다는 발표예요. 실제 발행 주식 수를 확인하세요.'),
+      (r'\bannounces\b.{0,70}\bprivate placement\b','악재 후보',size+'일부 투자자를 대상으로 자금을 조달한다고 발표했어요. 발행가와 주식 수를 확인하세요.'),
       (r'\b(?:fails? to meet|failed to meet|did not meet|misses?)\b.{0,55}(?:endpoint|goal)|clinical hold imposed|receives? (?:a )?delisting determination','악재 후보','임상 목표 미달·중단 또는 상장폐지 결정 통지를 확인하세요.'),
       (r'\b(?:pricing of|prices|launches|announces|closing of)\b.{0,75}\b(?:public offering|registered direct offering|private placement|at-the-market offering)\b','악재 후보','자금 조달 발표예요. 새 주식 발행 규모와 가격을 확인하세요.'),
       (r'\b(?:denied|not|seeks?|plans?|expects?|potential|pending|may|could|intends?|awaits?|submission|files?|proposed|if|application|review|non.binding|anticipated)\b','판단 보류','계획이나 조건이 포함돼 있어요. 확정 여부를 확인하세요.'),
