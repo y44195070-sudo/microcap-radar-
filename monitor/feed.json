@@ -1,17 +1,17 @@
 {
  "anchors": [
-  "0002163607-26-000003",
-  "0001193125-26-511670",
-  "0001839882-26-061823",
-  "0001888524-26-023351",
-  "0001193125-26-511664",
-  "0001193125-26-511665",
-  "0001193125-26-511666",
-  "0001193125-26-511663",
-  "0001193125-26-511662",
-  "0001193125-26-511661"
+  "0002171929-26-000002",
+  "0001019155-26-000569",
+  "0001193125-26-511707",
+  "0001918704-26-040561",
+  "0001193125-26-511705",
+  "0001193125-26-511706",
+  "0001193125-26-511703",
+  "0001193125-26-511702",
+  "0001193125-26-511704",
+  "0001193125-26-511701"
  ],
- "checked": "2026-12-29T16:00:29.318729+00:00",
+ "checked": "2026-12-29T16:05:29.677553+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -1298,7 +1298,7 @@
    "updated": "2026-12-28T05:15:14+00:00"
   }
  },
- "latest": "2026-12-29T15:59:02+00:00",
+ "latest": "2026-12-29T16:04:53+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -3490,7 +3490,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/739421/000073942126000111/0000739421-26-000111-index.htm"
   },
   "0000752642-26-000144": {
-   "attempts": 1715,
+   "attempts": 1716,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:20:30.761210+00:00",
@@ -3505,7 +3505,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000144/0000752642-26-000144-index.htm"
   },
   "0000752642-26-000145": {
-   "attempts": 1715,
+   "attempts": 1716,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:20:30.761210+00:00",
@@ -3520,7 +3520,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000145/0000752642-26-000145-index.htm"
   },
   "0000752642-26-000146": {
-   "attempts": 1714,
+   "attempts": 1715,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:25:29.109727+00:00",
@@ -3535,7 +3535,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000146/0000752642-26-000146-index.htm"
   },
   "0000752642-26-000147": {
-   "attempts": 1713,
+   "attempts": 1714,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:30:29.914141+00:00",
@@ -3550,7 +3550,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000147/0000752642-26-000147-index.htm"
   },
   "0000752642-26-000148": {
-   "attempts": 1712,
+   "attempts": 1713,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:35:29.173150+00:00",
@@ -3565,7 +3565,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000148/0000752642-26-000148-index.htm"
   },
   "0000752642-26-000149": {
-   "attempts": 1711,
+   "attempts": 1712,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:40:28.543381+00:00",
@@ -4344,7 +4344,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/891166/000089116626000097/0000891166-26-000097-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -4638,7 +4638,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/886128/000089706926002070/0000897069-26-002070-index.htm"
   },
   "0000897069-26-002075": {
-   "attempts": 227,
+   "attempts": 228,
    "cik": 1840780,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:20:27.649023+00:00",
@@ -14388,7 +14388,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -25203,6 +25203,19 @@
    "updated": "2026-12-29T14:11:37+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1814423/000110465926141187/0001104659-26-141187-index.htm"
   },
+  "0001104659-26-141244": {
+   "cik": 276720,
+   "filed": "20261229",
+   "first_seen": "2026-12-29T16:05:29.677553+00:00",
+   "form": "DFAN14A",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PCYO"
+   ],
+   "updated": "2026-12-29T16:03:45+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926141244/0001104659-26-141244-index.htm"
+  },
   "0001123292-26-001707": {
    "analysis": {
     "cik": 1134115,
@@ -32050,7 +32063,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1553846/000117891326005911/0001178913-26-005911-index.htm"
   },
   "0001183010-26-000086": {
-   "attempts": 1928,
+   "attempts": 1929,
    "cik": 58361,
    "filed": "20261218",
    "first_seen": "2026-12-18T23:10:29.766319+00:00",
@@ -53662,7 +53675,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -53710,7 +53723,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -53724,7 +53737,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -67647,7 +67660,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390026133076/0001213900-26-133076-index.htm"
   },
   "0001213900-26-133077": {
-   "attempts": 230,
+   "attempts": 231,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -67661,7 +67674,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026133077/0001213900-26-133077-index.htm"
   },
   "0001213900-26-133078": {
-   "attempts": 230,
+   "attempts": 231,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -67719,7 +67732,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2032341/000121390026133079/0001213900-26-133079-index.htm"
   },
   "0001213900-26-133080": {
-   "attempts": 230,
+   "attempts": 231,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -67921,7 +67934,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026133086/0001213900-26-133086-index.htm"
   },
   "0001213900-26-133087": {
-   "attempts": 230,
+   "attempts": 231,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -68854,7 +68867,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1758021/000121390026133182/0001213900-26-133182-index.htm"
   },
   "0001213900-26-133213": {
-   "attempts": 203,
+   "attempts": 204,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -68870,7 +68883,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133213/0001213900-26-133213-index.htm"
   },
   "0001213900-26-133215": {
-   "attempts": 203,
+   "attempts": 204,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -68886,7 +68899,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133215/0001213900-26-133215-index.htm"
   },
   "0001213900-26-133216": {
-   "attempts": 203,
+   "attempts": 204,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -68902,7 +68915,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133216/0001213900-26-133216-index.htm"
   },
   "0001213900-26-133217": {
-   "attempts": 203,
+   "attempts": 204,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -68918,7 +68931,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133217/0001213900-26-133217-index.htm"
   },
   "0001213900-26-133218": {
-   "attempts": 203,
+   "attempts": 204,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -68934,7 +68947,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133218/0001213900-26-133218-index.htm"
   },
   "0001213900-26-133223": {
-   "attempts": 200,
+   "attempts": 201,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:35:29.797271+00:00",
@@ -69902,6 +69915,75 @@
    ],
    "updated": "2026-12-29T15:15:04+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1928948/000121390026133375/0001213900-26-133375-index.htm"
+  },
+  "0001213900-26-133397": {
+   "analysis": {
+    "category": "공급",
+    "cik": 1825452,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 미등록 지분증권 판매 보고"
+     ],
+     [
+      "미등록 지분증권 판매 보고 원문",
+      "Item 3.02 Unregistered Sales of Equity Securities. The information set forth in Item 1.01 of this Current Report on Form 8-K is incorporated by reference int"
+     ],
+     [
+      "확인 문서",
+      "8-K · 증권 매매계약 체결 언급"
+     ],
+     [
+      "증권 매매계약 체결 언급 원문",
+      " On December 21, 2026, Onfolio Holdings Inc (the “Company”) entered into a Securities Purchase Agreement (the “Purchase Agreement”) with Hinterland Partners LLC, a Delaware limited liability company (the "
+     ],
+     [
+      "확인 문서",
+      "8-K · 채무 부담 관련 보고"
+     ],
+     [
+      "채무 부담 관련 보고 원문",
+      "Item 2.03 Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant. The information set forth in"
+     ],
+     [
+      "본문 키워드",
+      "워런트"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "… Stock, $0.001 par value per share ONFO Nasdaq Capital Market Warrants To Purchase Common Stock ONFOW Nasdaq Capital Market Indicate by check mark whether …"
+     ],
+     [
+      "한도 문구 원문",
+      "…ber 21, 2026 (the “Note”) in an aggregate principal amount of up to $50,000,000.00, for an aggregate purchase price of up to $47,500,000.00, to be funded in tranches (…"
+     ]
+    ],
+    "filed": "20261229",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "e719eb458e969b85af6ae4e1f1c8b33031ea40bf854ed735515c80ebd11cb979",
+    "signal": "유보",
+    "summary": "등록 절차를 거치지 않은 지분증권 판매에 관한 항목입니다. 증권 종류와 주식 전환 조건, 재판매 제한을 확인하세요. 증권을 사고파는 계약을 맺었습니다. 회사가 주식을 새로 발행하는지, 기존 주주끼리 거래하는지 확인하세요. 회사에 직접 생긴 채무나 다른 거래에 따라 떠안게 된 의무에 관한 항목입니다. 금액과 상환 조건을 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "미등록 지분증권 판매 보고 · 증권 매매계약 체결 언급"
+   },
+   "cik": 1825452,
+   "filed": "20261229",
+   "first_seen": "2026-12-29T16:05:29.677553+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ONFO",
+    "ONFOW"
+   ],
+   "updated": "2026-12-29T16:00:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1825452/000121390026133397/0001213900-26-133397-index.htm"
   },
   "0001214659-26-015573": {
    "analysis": {
@@ -74427,7 +74509,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/43196/000137149126000005/0001371491-26-000005-index.htm"
   },
   "0001373604-26-000095": {
-   "attempts": 1102,
+   "attempts": 1103,
    "cik": 1815776,
    "filed": "20261223",
    "first_seen": "2026-12-23T21:30:29.571377+00:00",
@@ -77089,7 +77171,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -77103,7 +77185,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -77117,7 +77199,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -77131,7 +77213,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -77145,7 +77227,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -77159,7 +77241,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -77173,7 +77255,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 2198,
+   "attempts": 2199,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -77187,7 +77269,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 2197,
+   "attempts": 2198,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -77201,7 +77283,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 2197,
+   "attempts": 2198,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -77215,7 +77297,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 2197,
+   "attempts": 2198,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -77229,7 +77311,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 2197,
+   "attempts": 2198,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -146655,9 +146737,9 @@
   "held": 159,
   "initial": false,
   "pages": 2,
-  "pending": 4008,
-  "scanned": 164,
-  "stored": 4068
+  "pending": 4010,
+  "scanned": 167,
+  "stored": 4070
  },
  "universe": 3544,
  "version": 1
