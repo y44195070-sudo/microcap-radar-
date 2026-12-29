@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '913cfeec562e3bd18d60de824c750cd8fd223b1e'
+          ref: '8e96a28aa0ab8406b957909954a2dd15ac23d55a'
           sparse-checkout: v3
       - run: |
           git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
