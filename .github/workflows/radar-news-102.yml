@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '1aab61ab59fc80fc7d66c7a92d4bcc9a12d5142d'
+          ref: 'e99ae61a31e0da6e568fad3f0265a62b6625cb4f'
           path: engine
           sparse-checkout: radar-telegram
           persist-credentials: false
@@ -64,5 +64,6 @@ jobs:
       - name: Check press feeds and deliver new matches
         working-directory: data
         env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: node ../engine/radar-telegram/news.mjs
