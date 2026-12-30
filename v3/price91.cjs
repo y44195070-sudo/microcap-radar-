@@ -10,7 +10,7 @@ function save(name,date,rows){
  fs.writeFileSync('out/'+name+'.json',JSON.stringify([wrapped,iv,body].map(b=>b.toString('base64'))))
  console.log(name,rows.length,date)
 }
-const et=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(t)
+const et=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format
 const today=et(now),byTicker=new Map()
 for(const row of fs.readFileSync('v3/monitor.tsv','utf8').trim().split('\n')){
  const [id,tickers]=row.split('\t')
@@ -27,6 +27,7 @@ async function query(path){
 }
 async function run(){
  if(!process.env.MASSIVE_KEY)throw Error('key')
+ let latest,latestBars
  const prices=new Map(),split=new Map()
  for(let i=Number(+new Intl.DateTimeFormat('en-US',{hour:'2-digit',hourCycle:'h23',timeZone:'America/New_York'}).format(now)<17);i<=6;i++){
   const d=day(Date.parse(today)-86400000*i)
@@ -34,6 +35,7 @@ async function run(){
   const p=await query('/v2/aggs/grouped/locale/us/market/stocks/'+d+'?adjusted=false')
   if(!p.results?.length)continue
   for(const {T,c,t} of p.results)if(byTicker.get(T)&&!prices.has(T)&&Number.isFinite(c)&&c>0&&Number.isSafeInteger(t)&&et(t)===d)prices.set(T,[c,d,'close'])
+  latest=d;latestBars=p.results
   console.log("US close date",d)
   break
  }
@@ -53,5 +55,32 @@ async function run(){
  console.log('split coverage',complete,split.size)
  const rows=[...prices].map(([s,a])=>[s,byTicker.get(s),...a,complete?since:null,split.get(s)||null])
  save('prices',today,rows)
+ if(!complete||fs.existsSync('/tmp/close-day107')&&fs.readFileSync('/tmp/close-day107','utf8').trim()===latest)return
+ try{
+  const ids=new Map()
+  for(const line of fs.readFileSync('/tmp/universe107.tsv','utf8').trim().split('\n')){
+   const [id,syms]=line.split('\t')
+   for(const s of syms.split(','))if(/^[A-Z][A-Z0-9.-]{0,9}$/.test(s))ids.set(s,ids.has(s)?null:+id)
+  }
+  const dates=[],series=new Map()
+  for(let i=0;i<17&&dates.length<8;i++){
+   const d=day(Date.parse(latest)-i*86400000)
+   if([0,6].includes(new Date(d).getUTCDay()))continue
+   const bars=i===0?latestBars: (await query('/v2/aggs/grouped/locale/us/market/stocks/'+d+'?adjusted=false')).results
+   if(!bars?.length)continue
+   const map=new Map()
+   for(const {T,c,t} of bars)if(ids.get(T)&&c>0&&Number.isFinite(c)&&Number.isSafeInteger(t)&&et(t)===d)map.set(T,map.has(T)?null:c)
+   if(map.size<500)continue
+   dates.push(d)
+   for(const [s,v] of map){
+    if(!series.has(s))series.set(s,[s,ids.get(s),split.get(s)||null,{}])
+    series.get(s)[3][d]=v
+   }
+  }
+  if(dates[0]!==latest||dates.length<6)return
+  save('reactions',dates,[...series.values()])
+  console.log('reaction sessions',dates.length,'observations', [...series.values()].reduce((n,r)=>n+Object.keys(r[3]).length,0))
+  if(dates.length===8)fs.writeFileSync('out/close-day107',latest+'\n')
+ }catch(e){console.log('::warning::Historical prices unavailable',e.name)}
 }
 run().catch(e=>{console.error('price collection failed',e.name);process.exitCode=1})
