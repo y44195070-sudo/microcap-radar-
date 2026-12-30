@@ -84,12 +84,80 @@ export function link104(x,db,now){
  }
  return matches
 }
+const usd105=v=>'$'+v.toLocaleString('en-US',{maximumFractionDigits:2})
+export function deal105(t){
+ if(!/\b(?:contracts?|purchase orders?|orders?|contracted)\b/i.test(t)||/\b(?:court|executive|restraining|delisting) orders?\b/i.test(t))return
+ const hold=note=>({note})
+ if(/\b(?:up to|ceiling|maximum|as much as|not to exceed)\b/i.test(t)&&/\b(?:potential|option|proposed|framework)\b/i.test(t))return hold('조건부 계약 한도 · 확정 주문액 미확인')
+ if(/\b(?:proposed|pending|pipeline|potential|expected|anticipates?|expects?|non.binding|letter of intent|mou|could|may|plans?|option(?:al|s)?|framework|subject to|contingent|estimated|cancell?ed|terminat\w*|loses|fails?|seeking|if|not|backlog|targets?|bid|demand forecast|intends?|cancel\w*|withdraw\w*|contracted and|guidance|dispute|termination|expir\w*|opportunit\w*|seeks?|worth between|eligible|forecast|estimates?|to win|to receive|to sign|to secure)\b/i.test(t))return hold('제안·조건이 섞여 있어 확정 수주액 비교를 보류했어요.')
+ if((t.match(/\$/g)||[]).length!==1||/(?:[a-z]|\d)\$|(?:CAD|AUD|HKD|NZD|SGD|EUR|CNY|GBP)\b|[€£¥]|(?:\d|million|billion)\s*(?:-|–|to)\s*\d/i.test(t.replace(/\bUS\$/gi,'$')))return hold('단일 달러 수주액을 확인할 수 없어요.')
+ const m=t.match(/(?:US)?\$\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(billion|million|thousand|bn|mm|m|b|k)?(?![\w,]|\.\d)/i)
+ if(!m||/\d\s+(?:bn|million|billion|thousand)\s*(?:to|-)\s*\d/i.test(t)||/\b(?:per (?:share|year|month|unit)|annualized|annual recurring|valuation|financing|offering|market cap|revenue|investment|raises?|profit|savings|contractor)\b/i.test(t))return hold('계약 총액을 구분하기 어려워요.')
+ const amount=Math.round(Number(m[1].replaceAll(',','')+(m[2]||''))*({billion:1e9,bn:1e9,b:1e9,million:1e6,mm:1e6,m:1e6,thousand:1000,k:1000}[m[3]?.toLowerCase()]||1)*100)/100
+ if(!(amount>0&&amount<=1e13))return hold('금액 확인 필요')
+ const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length)
+ if(/\b(?:up to|ceiling|maximum|as much as|not to exceed)\b/i.test(t))return hold('계약 한도 '+usd105(amount)+' · 확정 주문액은 미확인')
+ if(!/\b(?:wins?|won|awarded|secures?|secured|receives?|received|signs?|signed|lands?|landed|books?|booked|obtains?|obtained)\b/i.test(t)||!(/^(?:\s+|-)(?:[\w-]+ ){0,6}(?:orders?|contracts?)\b/i.test(after)||/\b(?:orders?|contracts?)\b.{0,48}$/i.test(before)))return hold('수주 여부나 금액의 용도를 확인해야 해요.')
+ const floor=/(?:more than|over|exceeding|in excess of|at least)\s*$/i.test(before)||/^\s*\+/.test(after)
+ if(/\b(?:about|approx\w*|nearly|roughly|less than|below|around|range|between)\b/i.test(t))return hold('추정 금액 · 확정 수주액 비교 보류')
+ return {amount,floor,note:'발표 수주액 '+usd105(amount)+(floor?' 이상':'')+(/\b(?:multi.year|years?|\d+.year|long.term)\b/i.test(t)?' · 장기 계약 가능':'')}
+}
+export function annual105(data,id,ts){
+ if(+data.cik!==id)return
+ const day=new Date(ts*1000).toISOString().slice(0,10)
+ const list=[]
+ let latest=''
+ for(const tax of ['us-gaap','ifrs-full']){
+  for(const [concept,entry] of Object.entries(data.facts?.[tax]||{})){
+   for(const unit of Object.values(entry.units||{}))for(const f of unit){
+    if(!/^(10-K|20-F|40-F)(\/A)?$/.test(f.form)||f.fp!=='FY'||!f.filed||f.filed>=day||!f.end||f.end>f.filed||!/^\d{10}-\d\d-\d{6}$/.test(f.accn))continue
+    const days=(Date.parse(f.end)-Date.parse(f.start))/86400000
+    if(!(days>=350&&days<=379)||ts-Date.parse(f.end)/1000>550*86400)continue
+    if(f.end>latest)latest=f.end
+    if(unit===entry.units.USD&&['Revenues','RevenueFromContractWithCustomerExcludingAssessedTax','SalesRevenueNet','Revenue'].includes(concept))list.push(f)
+   }
+  }
+ }
+ const current=list.filter(f=>f.end===latest).sort((a,b)=>b.filed.localeCompare(a.filed))
+ const f=current[0]
+ if(!f||!Number.isFinite(f.val)||f.val<=0||current.some(y=>y.filed===f.filed&&y.val!==f.val))return
+ return {end:f.end,revenue:f.val,url:'https://www.sec.gov/Archives/edgar/data/'+id+'/'+f.accn.replaceAll('-','')+'/'+f.accn+'-index.htm'}
+}
+export function compare105(d,f){
+ if(!f)return {...d,detail:'비교 가능한 SEC 연매출 미확인'}
+ const ratio=d.amount/f.revenue*100
+ const pct=d.floor?('최소 '+(Math.floor(ratio*10)/10).toLocaleString('ko-KR')+'%'):('약 '+ratio.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%')
+ return {...d,...f,detail:f.end+' 결산 연매출 '+usd105(f.revenue)+' 대비 '+(ratio<0.1?(d.floor?'하한 0.1% 미만':'0.1% 미만'):pct)+' · 매출 반영 시점과 금액은 달라질 수 있어요.'}
+}
+async function enrich105(rows,db,now,ua){
+ let budget=3
+ for(const x of rows){
+  const d=deal105(x.title)
+  if(!d)continue
+  if(!d.amount){x.deal=d;continue}
+  const id=x.symbols.length===1&&db?.ids.get(x.symbols[0])
+  if(!id){x.deal={...d,detail:'단일 발행사 확인 필요'};continue}
+  if(x.deal?.id===id&&(x.deal.revenue||x.deal.retry>now))continue
+  x.deal={...compare105(d),id}
+  if(!ua||!budget)continue
+  budget--
+  try{
+   const res=await fetch('https://data.sec.gov/api/xbrl/companyfacts/CIK'+String(id).padStart(10,'0')+'.json',{redirect:'error',headers:{'User-Agent':ua},signal:AbortSignal.timeout(6000)})
+   if(!res.ok){if([403,429].includes(res.status))budget=0;throw Error()}
+   const f=annual105(await res.json(),id,x.ts)
+   x.deal={...compare105(d,f),id,retry:now+86400}
+  }catch{x.deal.retry=now+1800}
+  await sleep(250)
+ }
+}
 export function message(x){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
- return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...(x.sec?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...x.sec.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),x.sec[0].url]:x.sec===null?['공시 대조 불가']:[])].join('\n')
+ return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...(x.sec?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...x.sec.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),x.sec[0].url]:x.sec===null?['공시 대조 불가']:[])].join('\n')
 }
 async function main(){
+ const ua=process.env.SEC_USER_AGENT
+ delete process.env.SEC_USER_AGENT
  const token=process.env.TELEGRAM_BOT_TOKEN
  delete process.env.TELEGRAM_BOT_TOKEN
  const file='news.json'
@@ -124,6 +192,7 @@ async function main(){
   const now=Math.floor(Date.now()/1000),previous=state.rows.map(x=>x.key).join()
   merge(state,feeds,now)
   for(const row of state.rows)row.sec=link104(row,db,now)
+  await enrich105(state.rows,db,now,ua)
   console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
   success ||= feeds.some(x=>x.count)
   if(changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
