@@ -18,7 +18,7 @@ assert.equal(s.sources.G.lastOK,14)
 execFileSync('python3',['-B','-c',`
 from news import *
 for name,url in FEEDS.items():
-    link='https://'+urlsplit(url).netloc+'/news-release/a.html'
+    link='http://www.businesswire.com/news/home/20261230123456/en/title?ref=x' if name==BW else 'https://'+urlsplit(url).netloc+'/news-release/a.html'
     def fixture(t):
         data=f'<rss><channel><item><title>{t}</title><description>(Nasdaq: ABC)</description><link>{link}</link><pubDate>Tue, 29 Dec 2026 08:00 GMT</pubDate></item></channel></rss>'.encode()
         return parse(data,name,{'ABC'},int(datetime(2026,12,29,8,1,tzinfo=timezone.utc).timestamp()))[1]
@@ -53,6 +53,27 @@ def denied(req,timeout):
     calls.append(req.full_url)
     raise HTTPError(req.full_url,429,'busy',{'Retry-After':'770'},None)
 with patch.object(news,'urlopen',denied),contextlib.redirect_stdout(io.StringIO()) as out:
-    news.collect(500,{'ABC'},{'PR Newswire'})
+    news.collect(500,{'ABC'},{'PR Newswire',news.BW})
 assert len(calls)==1 and json.loads(out.getvalue())[0]['delay']==770
+`])
+const prior={sources:{A:{lastOK:1}},start:1,rows:[]}
+const report={key:'a',url:'a',ts:90,title:'Test Company Announces FDA Approval',symbols:['ABC']}
+const bw={name:'Business Wire',count:1,delay:300,rows:[{...report,key:'b',url:'b',source:'Business Wire',symbols:['ABC','XYZ']}]}
+merge(prior,[bw,{name:'A',count:1,rows:[{...report,source:'A'}]}],100)
+assert.equal(prior.rows.length,1)
+assert.equal(prior.rows[0].alert,'pending')
+assert.deepEqual(paused(prior,399),['Business Wire'])
+assert.deepEqual(paused(prior,400),[])
+execFileSync('python3',['-B','-c',`
+from news import *
+def release(link):
+    xml=f'<rss><channel><item><title>Test announces FDA approval of ABC</title><description>(NASDAQ/GM: XYZ)</description><link>{link}</link><pubDate>Wed, 30 Dec 2026 09:14:00 UT</pubDate></item></channel></rss>'
+    return parse(xml.encode(),BW,{'XYZ'},1798623036)[1][0]
+u='http://www.businesswire.com/news/home/20261229358623/en/Test-Company/'
+x=release(u+'?feedref=test')
+assert x['url']==u.replace('http:', 'https:') and x['tag']=='호재 후보'
+for bad in [u.replace('/en/','/fr/'),u.replace('.com/','.com.invalid/')]:
+    try: release(bad)
+    except ValueError:continue
+    raise AssertionError('invalid link')
 `])
