@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 'c0422ee77510c25b1163f0e5d4a8161b3caf85d7'
+          ref: '1aab61ab59fc80fc7d66c7a92d4bcc9a12d5142d'
           path: engine
           sparse-checkout: radar-telegram
           persist-credentials: false
@@ -40,7 +40,9 @@ jobs:
         with:
           ref: radar-v3-monitor-state
           path: paired
-          sparse-checkout: monitor/telegram.json
+          sparse-checkout: |
+            monitor/telegram.json
+            monitor/feed.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/checkout@v6
