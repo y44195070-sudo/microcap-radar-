@@ -151,24 +151,93 @@ async function enrich105(rows,db,now,ua){
   await sleep(250)
  }
 }
+const day106=86400
+const omit106=new Set(('the and from with that for into new its this over under inc corp corporation holdings announces announce announced reports announces update provides news release press today company announces limited ltd group announces secures wins receives awarded award signs signed million billion thousand contract contracts orders order agreement supply purchase announces shares common offering public pricing closing private placement announces phase study trial clinical results fda approval submits application approves submission granted completed completes initiates announces launches approved annual earnings financial fiscal quarter year first second third fourth full quarterly').split(' '))
+function terms106(t){
+ return new Set((t.toLowerCase().match(/[a-z][a-z0-9-]{2,}/g)||[]).filter(s=>!omit106.has(s)))
+}
+function stage106(t){
+ const rules=[
+ [/\b(?:terminat\w+|cancel\w+|withdraw\w+|failed|fails|denied|reject\w+|not approved|did not meet|discontinued)\b/i,'중단·부정 문구'],
+ [/\b(?:proposed|plans?|intends?|seeks?|potential|pending|non.binding|mou|letter of intent)\b/i,'계획·협의'],
+ [/\b(?:submits?|submission|submitted|files?|under review|accepts? for review)\b/i,'신청·심사'],
+ [/\b(?:fda approves|receives? (?:u.s. )?fda approval|announces fda approval)\b/i,'승인 언급'],
+ [/\b(?:top.line|topline|primary endpoint|trial results)\b/i,'임상 결과'],
+ [/\b(?:initiates?|begins?|first patient|commences?)\b/i,'착수'],
+ [/\b(?:closes|closing|completes?|completed)\b/i,'완료 언급'],
+ [/\b(?:pricing|prices)\b/i,'가격 발표'],
+ [/\b(?:wins?|award(?:ed)?|secures?|signs?|signed|receives?)\b/i,'수주·체결 등']]
+ return rules.find(([rx])=>rx.test(t))?.[1]
+}
+function changes106(a,b){
+ const out=[]
+ const nums=t=>(t.match(/(?:US)?\$\s*[\d,.]+(?:\s*(?:million|billion|thousand|bn|mm|[kmb])\b)?|\d+(?:\.\d+)?%(?:[-–]\d+(?:\.\d+)?%)?|\bphase\s+[1-4iv]+[ab]?\b/gi)||[]).join(', ').slice(0,70)
+ const from=nums(a),to=nums(b)
+ if(from&&!to)out.push('이전 제목에만 수치·단계 표기 ('+from+')')
+ else if(from!==to)out.push('제목 수치·단계 '+(from||'표기 없음')+' → '+(to||'표기 없음'))
+ const old=stage106(a),next=stage106(b)
+ if(old!==next)out.push('진행 표현 '+(old||'미표기')+' → '+(next||'미표기'))
+ if(/\b(?:additional|follow.on|renewal|extension|amend\w*|correction|expands?|new order|revised|second order|further|expansion)\b/i.test(b))out.push('추가·갱신 또는 정정 문구 확인')
+ return out
+}
+export function compare106(rows,archive,now){
+ const all=new Map(),bySymbol=new Map()
+ for(const {ts,title,url,source,symbols} of [...archive,...rows]){
+  if(ts>=now-37*day106&&ts<=now+120&&title&&url&&symbols?.length===1)all.set(url,{ts,title,url,source,symbols})
+ }
+ const saved=[...all.values()].sort((a,b)=>b.ts-a.ts).slice(0,10000)
+ for(const x of saved){
+  const id=x.symbols[0]
+  if(!bySymbol.has(id))bySymbol.set(id,[])
+  bySymbol.get(id).push(x)
+ }
+ for(const x of rows){
+  delete x.prior
+  if(x.symbols.length!==1)continue
+  const a=terms106(x.title),matches=[]
+  for(const y of bySymbol.get(x.symbols[0])||[]){
+   if(x.ts<=y.ts||x.ts-y.ts>30*day106||x.url===y.url)continue
+   const b=terms106(y.title),shared=[...a].filter(s=>b.has(s)),common=shared.length
+   const subject=t=>t.split(/\b(?:announces?|sees|reports?|secures?|receives?|wins?|provides?|submits?|obtains?|begins?|signs?|initiates?)\b/i)
+   const parts=subject(x.title),prior=subject(y.title)
+   if(parts.length>1&&prior.length>1&&!shared.some(s=>terms106(parts.slice(1).join(' ')).has(s)&&terms106(prior.slice(1).join(' ')).has(s))&&x.title!==y.title)continue
+   const same=x.title.toLowerCase()===y.title.toLowerCase()
+   if(!same&&(common<3||common/Math.min(a.size,b.size)<0.75||common/Math.max(a.size,b.size)<0.45))continue
+   matches.push(y)
+  }
+  if(!matches.length)continue
+  const first=matches.at(-1),changes=changes106(first.title,x.title)
+  x.prior={ts:first.ts,url:first.url,title:first.title,source:first.source,
+   label:changes.length&&!changes.every(c=>c.startsWith('이전 제목에만'))?'후속 보도 가능성':'반복 보도 가능성',
+   note:changes.join(' · ')||'제목에서 새 수치나 단계 변화를 찾지 못했어요.'}
+ }
+ return saved
+}
+function priorLines106(p){
+ if(!p)return []
+ const when=new Date(p.ts*1000+32400000).toISOString().slice(0,16).replace('T',' ')
+ return [p.label+' · 수집 내 첫 유사 기사 '+when+' 한국시간',p.note,p.url]
+}
 export function message(x){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
- return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...(x.sec?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...x.sec.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),x.sec[0].url]:x.sec===null?['공시 대조 불가']:[])].join('\n')
+ return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(x.sec?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...x.sec.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),x.sec[0].url]:x.sec===null?['공시 대조 불가']:[])].join('\n')
 }
 async function main(){
  const ua=process.env.SEC_USER_AGENT
  delete process.env.SEC_USER_AGENT
  const token=process.env.TELEGRAM_BOT_TOKEN
  delete process.env.TELEGRAM_BOT_TOKEN
- const file='news.json'
+ const file='news.json',historyFile='headlines106.json'
+ let archive=existsSync(historyFile)?JSON.parse(readFileSync(historyFile,'utf8')):[]
  const state=existsSync(file)?JSON.parse(execFileSync('python3',[dir+'news.py','recheck',file],{env:{PATH:process.env.PATH},maxBuffer:4000000})): {start:Math.floor(Date.now()/1000),sources:{},rows:[]}
  const git=(...args)=>execFileSync('git',args,{stdio:'pipe'})
  function save(){
   writeFileSync(file,JSON.stringify(state)+'\n')
-  git('add','--',file)
-  if(!git('diff','--cached','--name-only','--',file).length)return
-  git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','News checkpoint [skip ci]','--',file)
+  writeFileSync(historyFile,JSON.stringify(archive)+'\n')
+  git('add','--',file,historyFile)
+  if(!git('diff','--cached','--name-only','--',file,historyFile).length)return
+  git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','News checkpoint [skip ci]','--',file,historyFile)
   git('push','origin','HEAD:refs/heads/radar-news-102')
  }
  let id
@@ -193,6 +262,8 @@ async function main(){
   const now=Math.floor(Date.now()/1000),previous=state.rows.map(x=>x.key).join()
   merge(state,feeds,now)
   for(const row of state.rows)row.sec=link104(row,db,now)
+  archive=compare106(state.rows,archive,now)
+  state.comparison106={count:archive.length,oldest:archive.at(-1)?.ts}
   await enrich105(state.rows,db,now,ua)
   console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
   success ||= feeds.some(x=>x.count)
