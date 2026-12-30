@@ -35,10 +35,59 @@ export function merge(state,feeds,now){
  for(const x of state.rows)if(x.alert==='pending'&&x.ts<now-3600)x.alert='history'
  return state
 }
+export function index104(feed,tsv){
+ if(feed?.roster!=='fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e'||!feed.rows||Object.keys(feed.rows).length!==feed.summary.stored||!Number.isFinite(Date.parse(feed.checked)))throw Error('monitor schema')
+ const ids=new Map(),index=new Map()
+ for(const line of tsv.trim().split(/\r?\n/)){
+  const [id,syms]=line.split('\t')
+  for(const s of syms.split(','))ids.set(s,ids.has(s)&&ids.get(s)!==+id?0:+id)
+ }
+ for(const [key,r] of Object.entries(feed.rows)){
+  const a=r.analysis
+  if(r.role!=='Filer'||!a||!Array.isArray(a.facts)||a.cik!==r.cik||a.form!==r.form||a.filed!==r.filed||!/^\d{10}-\d\d-\d{6}$/.test(key)||!Number.isSafeInteger(r.cik)||!/^\d{8}$/.test(r.filed))continue
+  const url='https://www.sec.gov/Archives/edgar/data/'+r.cik+'/'+key.replaceAll('-','')+'/'+key+'-index.htm'
+  const time=Date.parse(r.updated)/1000
+  if(url!==r.url||!Number.isFinite(time)||time>Date.parse(feed.checked)/1000)continue
+  const tags=[]
+  for(const pair of a.facts){
+   if(!Array.isArray(pair)||!String(pair[0]).endsWith('원문'))continue
+   const q=String(pair[1])
+   if(/Nasdaq|New York Stock Exchange|NYSE|table of contents|description of warrants|trading symbol/i.test(q))continue
+   if(/\bat.the.market (?:equity|sales|offering|issuance|program)|\bATM (?:offering|sales|agreement|program)/i.test(q))
+    tags.push(/suspend|suspension|terminat|expir|cancel|no longer/i.test(q)?'ATM 중단·종료 문구':'ATM 장내 매각')
+   if(/\bwarrants?\b/i.test(q)&&/exercise price|exercisable|warrants? to (?:purchase|acquire)|pre.funded warrants?|warrant shares|cashless exercise/i.test(q))
+    tags.push(/expired|terminated|fully exercised|no longer outstanding/i.test(q)?'워런트 종료·행사 문구':'워런트')
+   if(/unregistered sales of equity securities|issued and sold.{0,100}shares|public offering of .{0,65}shares|registered direct offering of .{0,65}shares/i.test(q))tags.push('주식 발행·매각')
+   if(/\bconvertible (?:senior |secured |promissory )*(?:notes?|debentures?|preferred stock|bonds?)\b/i.test(q))tags.push('전환증권')
+  }
+  if(!tags.length)continue
+  const date=r.filed.replace(/^(....)(..)(..)$/,'$1-$2-$3')
+  if(!index.has(r.cik))index.set(r.cik,[])
+  index.get(r.cik).push({time,date,url,tags:[...new Set(tags)]})
+ }
+ return {ids,index,checked:Date.parse(feed.checked)/1000}
+}
+export function link104(x,db,now){
+ if(!db||db.checked>now+300||now-db.checked>86400)return null
+ const matches=[],seen=new Set()
+ for(const symbol of x.symbols){
+  const id=db.ids.get(symbol)
+  if(!id||seen.has(id))continue
+  seen.add(id)
+  const used=new Set()
+  for(const r of (db.index.get(id)||[]).filter(y=>y.time<=x.ts&&x.ts-y.time<=30*86400).sort((a,b)=>b.time-a.time)){
+   const labels=r.tags.filter(t=>!used.has(t.split(' ')[0]))
+   if(!labels.length)continue
+   for(const t of labels)used.add(t.split(' ')[0])
+   matches.push({symbol,date:r.date,url:r.url,labels})
+  }
+ }
+ return matches
+}
 export function message(x){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
- return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url].join('\n')
+ return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...(x.sec?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...x.sec.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),x.sec[0].url]:x.sec===null?['공시 대조 불가']:[])].join('\n')
 }
 async function main(){
  const token=process.env.TELEGRAM_BOT_TOKEN
@@ -57,6 +106,8 @@ async function main(){
  try{id=unlock(token,JSON.parse(readFileSync('../paired/monitor/telegram.json')).box)}catch{}
  console.log('NEWS102 paired',!!id)
  state.deliveryReady=!!id
+ let db
+ try{db=index104(JSON.parse(readFileSync('../paired/monitor/feed.json')),readFileSync('../universe/v3/monitor.tsv','utf8'))}catch{console.log('::warning::SEC comparison unavailable')}
  const start=Date.now()
  let success=false,deliveryFailed=false
  for(let i=0;i<5;i++){
@@ -72,6 +123,7 @@ async function main(){
   const changed=feeds.some(f=>f.name==='Business Wire'||Boolean(f.count)!==Boolean(state.sources[f.name]?.count))
   const now=Math.floor(Date.now()/1000),previous=state.rows.map(x=>x.key).join()
   merge(state,feeds,now)
+  for(const row of state.rows)row.sec=link104(row,db,now)
   console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
   success ||= feeds.some(x=>x.count)
   if(changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
