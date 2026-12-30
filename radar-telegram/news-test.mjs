@@ -97,3 +97,19 @@ for title,p,t in [
     x=assess(title)
     assert (x['priority'],x['tag'])==(p,t),(title,x)
 `])
+import {index104,link104} from './news.mjs'
+const acc='0000000123-26-000001',date='20261220',updated='2026-12-20T15:00:00Z',stamp=Date.parse(updated)/1000
+const url='https://www.sec.gov/Archives/edgar/data/123/000000012326000001/'+acc+'-index.htm'
+function test104(quote){
+ const fields={cik:123,form:'6-K',filed:date}
+ return index104({checked:updated,roster:'fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e',rows:{[acc]:{...fields,role:'Filer',updated,url,analysis:{...fields,facts:[['근거 원문',quote]]}}},summary:{stored:1}},'123\tAAA,AAAW\n124\tAA')
+}
+const item={symbols:['AAA','AAAW'],ts:stamp+60}
+const sample=test104('Suspension of Sales of the At-the-Market Offering')
+assert.deepEqual(link104(item,sample,stamp),[{date:'2026-12-20',symbol:'AAA',url,labels:['ATM 중단·종료 문구']}])
+for(const q of ['conditions warrant its use','DESCRIPTION OF WARRANTS','NASDAQ Warrants exercisable for one share'])assert.deepEqual(link104(item,test104(q),stamp),[])
+assert.deepEqual(link104({...item,symbols:['AA']},sample,stamp),[])
+assert.deepEqual(link104({...item,ts:stamp-1},sample,stamp),[])
+assert.deepEqual(link104({...item,ts:stamp+31*86400},sample,stamp),[])
+assert.equal(link104(item,sample,stamp+86401),null)
+assert.match(message({...item,title:'test',sec:link104(item,test104('Warrants to purchase shares'),stamp)}),/워런트.*\nhttps:\/\/www.sec.gov/)
