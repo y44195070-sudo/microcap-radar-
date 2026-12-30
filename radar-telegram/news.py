@@ -6,7 +6,9 @@ from urllib.request import Request,urlopen
 from xml.etree import ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-FEEDS={'GlobeNewswire':'https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies',
+BW='Business Wire'
+FEEDS={BW:'https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJcFVJYWQ==',
+       'GlobeNewswire':'https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies',
        'PR Newswire':'https://www.prnewswire.com/rss/news-releases-list.rss'}
 def clean(s):
     return ' '.join(re.sub(r'<[^>]*>',' ',html.unescape(s or '')).split())
@@ -27,9 +29,11 @@ def classify(t):
       (r'\b(?:fails? to meet|failed to meet|did not meet|misses?)\b.{0,55}(?:endpoint|goal)|clinical hold imposed|receives? (?:a )?delisting determination','악재 후보','임상 목표 미달·중단 또는 상장폐지 결정 통지를 확인하세요.'),
       (r'\b(?:pricing of|prices|launches|announces|closing of)\b.{0,75}\b(?:public offering|registered direct offering|private placement|at-the-market offering)\b','악재 후보','자금 조달 발표예요. 새 주식 발행 규모와 가격을 확인하세요.'),
       (r'\b(?:denied|not|seeks?|plans?|expects?|potential|pending|may|could|intends?|awaits?|submission|files?|proposed|if|application|review|non.binding|anticipated)\b','판단 보류','계획이나 조건이 포함돼 있어요. 확정 여부를 확인하세요.'),
-      (r'\bfda approves\b|\b(?:receives?|obtains?|granted|secures?) (?:u\.?s\.? )?fda approval\b','호재 후보','미국 FDA 승인 발표예요. 승인 대상과 범위를 확인하세요.'),
+      (r'\bannounces (?:u\.?s\.? )?fda approval of\b|\bfda approves\b|\b(?:receives?|obtains?|granted|secures?) (?:u\.?s\.? )?fda approval\b','호재 후보','미국 FDA 승인 발표예요. 승인 대상과 범위를 확인하세요.'),
       (r'\b(?:met|meets|achieved|achieves) (?:its |the |all )?primary (?:efficacy )?endpoints?\b','호재 후보','임상시험의 주요 목표를 달성했다고 발표했어요. 판매 승인 여부는 별개예요.'),
       (r'\b(?:wins|awarded|secures)\b.{0,60}\bcontract\b','호재 후보','계약 수주 발표예요. 확정 금액과 계약 기간을 확인하세요.'),
+      (r'\b(?:signs|enters into) (?:a )?letter of intent\b','판단 보류','거래 의향서를 체결했어요. 최종 계약 체결 여부를 별도로 확인하세요.'),
+      (r'\bdeclares (?:a )?(?:quarterly |cash )*dividend\b','판단 보류','배당 발표예요. 주당 배당금과 지급일을 확인하세요.'),
       (r'\b(?:merger|acquisition|acquire|buyout)\b','판단 보류','인수·합병 관련 소식이에요. 거래 조건과 완료 여부를 확인하세요.'),
       (r'\b(?:earnings|financial results|quarterly results|revenue)\b','판단 보류','실적 관련 소식이에요. 매출과 손익을 함께 확인하세요.'),
       (r'\b(?:clinical|trial|phase [123i]+|fda)\b','판단 보류','신약·임상 관련 발표예요. 진행 단계와 실제 결과를 확인하세요.'),
@@ -38,7 +42,7 @@ def classify(t):
         if re.search(rx,t,re.I):return tag,msg
     return '판단 보류','제목만으로 영향을 판단하기 어려워요. 원문을 확인하세요.'
 def parse(data,name,watch,now):
-    if len(data)>4000000 or b'<!DOCTYPE' in data.upper():raise ValueError()
+    if len(data)>(16000000 if name==BW else 4000000) or b'<!DOCTYPE' in data.upper():raise ValueError()
     entries=ET.fromstring(data).findall('./channel/item')
     if not entries:
         for entry in ET.fromstring(data).findall('{*}entry')[:200]:
@@ -54,19 +58,27 @@ def parse(data,name,watch,now):
             except (ValueError,TypeError,StopIteration):continue
     if not entries:raise ValueError()
     out=[]; valid=0
-    for e in entries[:200]:
+    for e in entries[:12000 if name==BW else 200]:
         try:
             url=e.findtext('link','').strip().split('?')[0].split('#')[0]
             u=urlsplit(url)
-            if u.scheme!='https' or u.netloc!=urlsplit(FEEDS[name]).netloc or not u.path.startswith('/news-release') or len(url)>900 or re.search(r'[\s\\]',url):continue
+            if name==BW:
+                if u.scheme not in ('http','https') or u.netloc!='www.businesswire.com':continue
+                match=re.fullmatch(r'/news/home/([0-9]{12,20})/en(?:/[^/]*)?/?',u.path)
+                if not match:continue
+                if len(url)>900 or re.search(r'[\s\\]',url):continue
+                url='https://www.businesswire.com'+u.path
+            elif u.scheme!='https' or u.netloc!=urlsplit(FEEDS[name]).netloc or not u.path.startswith('/news-release') or len(url)>900 or re.search(r'[\s\\]',url):continue
             ts=int(parsedate_to_datetime(e.findtext('pubDate')).timestamp())
             title=clean(e.findtext('title'))[:260]
             if not title or ts>now+120:continue
             valid+=1
             if ts<now-86400:continue
             body=title+' '+clean(e.findtext('description'))[:1200]+' '+' '.join(c.text or '' for c in e if c.tag.endswith(('subject','category')))
-            tickers=sorted(set(x.rstrip('.') for x in re.findall(r'\b(?:NASDAQ(?:CM|GS|GM| CAPITAL MARKET)?|NYSE(?: AMERICAN|AMEX)?|AMEX|NYSEAMERICAN|NYSEAMER|OTCQ[XB]|OTC)\s*[:：]\s*([A-Z][A-Z0-9.-]{0,9})(?![\w.-])',body.upper()))&watch)
-            if not tickers or len(tickers)>4 or re.search(r'class action|law (?:firm|offices)|shareholder alert|lead plaintiff|investor alert|investigat(?:es|ing) (?:claims|potential)|to present at|to participate in|webinar|reminds investors',title,re.I):continue
+            if name==BW:
+                body=re.sub(r'\s+', ' ',body)
+            tickers=sorted(set(x.rstrip('.') for x in re.findall(r'\b(?:NASDAQ(?:/?(?:CM|GS|GM)| CAPITAL MARKET)?|NYSE(?: AMERICAN|AMEX)?|AMEX|NYSEAMERICAN|NYSEAMER|OTCQ[XB]|OTC)\s*[:：]\s*([A-Z][A-Z0-9.-]{0,9})(?![\w.-])',body.upper()))&watch)
+            if not tickers or len(tickers)>4 or re.search(r'class action|law (?:firm|offices)|shareholder alert|lead plaintiff|investor alert|investigat(?:es|ing) (?:claims|potential)|to present at|to participate in|announces participation in upcoming|schedules .{0,65}earnings conference call|webinar|reminds investors',title,re.I):continue
             tag,msg=classify(title)
             key=hashlib.sha256((' '.join(tickers)+re.sub(r'\W','',title.casefold())).encode()).hexdigest()[:24]
             out.append(dict(key=key,symbols=tickers,url=url,source=name,ts=ts,tag=tag,summary=msg,title=title))
@@ -91,8 +103,8 @@ def collect(now,watch,disabled):
         try:
             with urlopen(Request(FEEDS[name].replace("RssFeed","AtomFeed") if atom else FEEDS[name],headers={'User-Agent':'MicrocapRadar/1.0 RSS Reader'}),timeout=12) as r:
                 if urlsplit(r.url).netloc!=urlsplit(FEEDS[name]).netloc:raise ValueError()
-                count,rows=parse(r.read(4000001),name,watch,now)
-            return dict(name=name,count=count,rows=rows,format='Atom' if atom else 'RSS')
+                count,rows=parse(r.read(16000001 if name==BW else 4000001),name,watch,now)
+            return dict(name=name,count=count,rows=rows,delay=300 if name==BW else 0,format='Atom' if atom else 'RSS')
         except Exception as e:
             code=getattr(e,'code',0)
             if code in (401,403,429,503):
@@ -104,5 +116,5 @@ def collect(now,watch,disabled):
                 return dict(name=name,count=0,rows=[],error=str(code),delay=delay)
             if name=='GlobeNewswire' and not atom:return get(name,True)
             return dict(name=name,count=0,rows=[],error=str(getattr(e,'code',type(e).__name__)))
-    with ThreadPoolExecutor(2) as pool:print(json.dumps(list(pool.map(get,[n for n in FEEDS if n not in disabled]))))
+    with ThreadPoolExecutor(3) as pool:print(json.dumps(list(pool.map(get,[n for n in FEEDS if n not in disabled]))))
 if __name__=='__main__':run()
