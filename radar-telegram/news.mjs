@@ -11,8 +11,14 @@ export function active(ms){
 export function paused(state,now){
  return Object.keys(state.sources).filter(n=>state.sources[n].retryAt>now)
 }
+function sameRelease(a,b){
+ if(a.key===b.key||a.url===b.url)return true
+ if(a.source===b.source||!a.title||!b.title||Math.abs(a.ts-b.ts)>86400)return false
+ const normalize=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')
+ return a.symbols.some(s=>b.symbols.includes(s))&&normalize(a.title)===normalize(b.title)
+}
 export function merge(state,feeds,now){
- for(const f of feeds){
+ for(const f of [...feeds].sort((a,b)=>Number(!!state.sources[b.name]?.lastOK)-Number(!!state.sources[a.name]?.lastOK))){
   const old=state.sources[f.name]||{}
   state.sources[f.name]={checked:now,format:f.format,count:f.count,error:f.error,lastOK:f.count?now:old.lastOK,
    retryAt:f.delay?now+f.delay:undefined,
@@ -20,8 +26,8 @@ export function merge(state,feeds,now){
    recoveredAt:f.count&&old.error?now:old.recoveredAt,
    attempts:(old.attempts||0)+1, failures:(old.failures||0)+(f.count?0:1)}
   for(const x of f.rows){
-   const existing=state.rows.find(y=>y.key===x.key||y.url===x.url)
-   if(existing){existing.tag=x.tag;existing.summary=x.summary;continue}
+   const existing=state.rows.find(y=>sameRelease(y,x))
+   if(existing)continue
    state.rows.push({...x,alert:old.lastOK&&x.ts>=state.start&&x.ts>=now-3600?'pending':'history'})
   }
  }
@@ -59,11 +65,11 @@ async function main(){
   const skip=paused(state,Math.floor(Date.now()/1000))
   let feeds=[]
   try{
-   feeds=JSON.parse(execFileSync('python3',[dir+'news.py','../universe/v3/monitor.tsv',...skip],{env:{PATH:process.env.PATH},timeout:40000}))
+   feeds=JSON.parse(execFileSync('python3',[dir+'news.py','../universe/v3/monitor.tsv',...skip],{env:{PATH:process.env.PATH},timeout:40000,maxBuffer:4000000}))
   }catch{console.log('::warning::News collection timed out or parser failed')}
   if(skip.length)console.log('NEWS102 cooling down',skip)
   if(!active(Date.now()))break
-  const changed=feeds.some(f=>Boolean(f.count)!==Boolean(state.sources[f.name]?.count))
+  const changed=feeds.some(f=>f.name==='Business Wire'||Boolean(f.count)!==Boolean(state.sources[f.name]?.count))
   const now=Math.floor(Date.now()/1000),previous=state.rows.map(x=>x.key).join()
   merge(state,feeds,now)
   console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
