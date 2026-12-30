@@ -77,3 +77,23 @@ for bad in [u.replace('/en/','/fr/'),u.replace('.com/','.com.invalid/')]:
     except ValueError:continue
     raise AssertionError('invalid link')
 `])
+assert.match(message({...report,priority:'주요',topic:'FDA 승인',tag:'호재 후보',summary:'승인'}),/뉴스 · 주요.*ABC.*호재 후보\nFDA 승인/)
+execFileSync('python3',['-B','-c',`
+from news import assess
+for title,p,t in [
+ ('FDA Approves Product','주요','호재 후보'),
+ ('FDA Accepts Application for Review','일반','판단 보류'),
+ ('Receives FDA Approval to Begin Clinical Trial','일반','판단 보류'),
+ ('Plans to obtain FDA approval','일반','판단 보류'),
+ ('Signs Non-Binding Letter of Intent for $10M Contract','일반','판단 보류'),
+ ('Wins $12 Million Contract','주요','호재 후보'),
+ ('Wins Contract Worth Up to $12 Million','일반','판단 보류'),
+ ('Announces Participation in ABC Private Placement','일반','판단 보류'),
+ ('Pricing of a Public Offering','주요','악재 후보'),
+ ('Announces Reverse Stock Split','주요','판단 보류'),
+ ('To Showcase at CES','참고','판단 보류'),
+ ('ABC Primary Endpoint Not Met','주요','악재 후보'),
+ ('Announces Timing of Earnings Release','참고','판단 보류')]:
+    x=assess(title)
+    assert (x['priority'],x['tag'])==(p,t),(title,x)
+`])
