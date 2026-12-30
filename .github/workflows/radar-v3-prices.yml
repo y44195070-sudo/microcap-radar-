@@ -13,11 +13,11 @@ concurrency: radar-price-91
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '88249d1347b366a06c79cc940a92f537dd720e29'
+          ref: 'bb523cb1ab3fc76aae1bfa52fcc877c4895492bb'
           sparse-checkout: v3
       - run: |
           git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
@@ -30,6 +30,11 @@ jobs:
           console.log('issuer coverage',rows.size)
           fs.writeFileSync('v3/monitor.tsv',[...rows].map(row=>row.join('\t')).join('\n'))
           JS
+          git fetch --depth=1 origin 34567f9d796e90bc36719a6d042773482850b5f3
+          git show FETCH_HEAD:v3/monitor.tsv > /tmp/universe107.tsv
+          if git fetch --depth=1 origin refs/heads/radar-price-91; then
+            git show FETCH_HEAD:close-day107 > /tmp/close-day107 2>/dev/null || true
+          fi
           mkdir out
           node v3/price91.cjs
         env:
@@ -43,7 +48,12 @@ jobs:
             git -C ../prices switch --orphan radar-price-91
           fi
           cp out/prices.json ../prices/
+          if test -f out/reactions.json; then cp out/reactions.json ../prices/; fi
+          if test -f out/close-day107; then cp out/close-day107 ../prices/; fi
           cd ../prices
+          for f in reactions.json close-day107; do
+            if test -f "$f"; then git add --sparse -- "$f"; fi
+          done
           git add --sparse -- prices.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update encrypted warrant comparison prices [skip ci]'
           git push origin HEAD:refs/heads/radar-price-91
