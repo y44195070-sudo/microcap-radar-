@@ -127,3 +127,25 @@ assert.equal(calc105([f105,{...f105,val:2}]),undefined)
 assert.match(compare105(deal105('Secures Over $350,000 in Defense Orders'),calc105([f105])).detail,/최소 11.6%/)
 for(const t of ['Secures $2 Million Credit Facility to Fund Orders','Secures $2 Million Loan for Purchase Orders','Wins $20–30 Million Contract','Secures $5 Million Canadian Dollars in Orders'])assert.ok(!deal105(t)?.amount,t)
 assert.equal(deal105('Wins US$1.25 Million Contract').amount,1250000)
+import {compare106} from './news.mjs'
+const n106=1798623309
+const example106=(title,ts,url)=>({ts,title,url,source:'Business Wire',symbols:['AAA'],alert:'sent'})
+const old106=example106('Acme Wins $2 Million Falcon Defense Radar Contract',n106-864000,'old')
+const revised106=example106('Acme Wins $5 Million Falcon Defense Radar Contract',n106,'revised')
+const similar106=example106('Acme Wins $2 Million Falcon Defense Radar Contract Again',n106-100,'similar')
+const archive106=compare106([old106],[],n106)
+const compareRows=[revised106,similar106]
+const records106=compare106(compareRows,archive106,n106)
+assert.equal(revised106.prior.url,'old')
+assert.equal(similar106.prior.label,'반복 보도 가능성')
+assert.match(message(revised106),/후속 보도 가능성/)
+assert.match(revised106.prior.note,/2 Million → \$5 Million/)
+assert.equal(revised106.alert,'sent')
+assert.equal(compare106(compareRows,records106,n106).length,3)
+for(const patch of [{symbols:['BBB']},{symbols:['AAA','BBB']},{ts:n106+1},{ts:n106-31*86400},{title:'Acme Announces Annual Earnings Results'}]){
+ compare106([revised106],[{...old106,...patch}],n106)
+ assert.equal(revised106.prior,undefined)
+}
+const fda106=example106('Acme Receives FDA Approval for ZX123 Lung Cancer Treatment',n106,'approval')
+compare106([fda106],[{...old106,title:'Acme Submits FDA Application for ZX123 Lung Cancer Treatment'}],n106)
+assert.match(fda106.prior.note,/신청·심사 → 승인/)
