@@ -38,7 +38,7 @@ export function merge(state,feeds,now){
 export function message(x){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
- return [dot+' [뉴스] '+x.symbols.join(' · ')+' | '+x.tag,x.summary,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url].join('\n')
+ return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url].join('\n')
 }
 async function main(){
  const token=process.env.TELEGRAM_BOT_TOKEN
