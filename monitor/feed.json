@@ -1,17 +1,17 @@
 {
  "anchors": [
-  "0001171843-26-008318",
-  "0001104659-26-141723",
-  "0001213900-26-134120",
-  "0001918704-26-040808",
-  "0001213900-26-134121",
-  "0001292814-26-005678",
-  "0000909832-26-000199",
-  "0001213900-26-134119",
-  "0001957554-26-000015",
-  "0001683168-26-009826"
+  "0001628297-26-001162",
+  "0002140173-26-000009",
+  "0001193125-26-515422",
+  "0000935836-26-000688",
+  "0001213900-26-134129",
+  "0001193125-26-515419",
+  "0001888524-26-024021",
+  "0001470831-26-001084",
+  "0001398344-26-022520",
+  "0002020948-26-000003"
  ],
- "checked": "2026-12-30T22:00:29.800186+00:00",
+ "checked": "2026-12-30T22:05:31.589011+00:00",
  "held": {
   "0000719733-26-000050": {
    "filed": "20261217",
@@ -1301,6 +1301,14 @@
    ],
    "updated": "2026-12-30T21:10:20+00:00"
   },
+  "0001493152-26-058902": {
+   "filed": "20261230",
+   "form": "8-A12B",
+   "reason": [
+    "role"
+   ],
+   "updated": "2026-12-30T22:02:47+00:00"
+  },
   "0001505155-26-000091": {
    "filed": "20261218",
    "form": "25",
@@ -1470,7 +1478,7 @@
    "updated": "2026-12-28T05:15:14+00:00"
   }
  },
- "latest": "2026-12-30T22:00:03+00:00",
+ "latest": "2026-12-30T22:04:54+00:00",
  "roster": "fa87b6e2fc98e4f4ffe9106ae5bb2c5c7f449b56a7517f64efa0bbbfa3bb776e",
  "rows": {
   "0000006955-26-000125": {
@@ -3936,7 +3944,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/739421/000073942126000111/0000739421-26-000111-index.htm"
   },
   "0000752642-26-000144": {
-   "attempts": 2077,
+   "attempts": 2078,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:20:30.761210+00:00",
@@ -3951,7 +3959,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000144/0000752642-26-000144-index.htm"
   },
   "0000752642-26-000145": {
-   "attempts": 2077,
+   "attempts": 2078,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:20:30.761210+00:00",
@@ -3966,7 +3974,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000145/0000752642-26-000145-index.htm"
   },
   "0000752642-26-000146": {
-   "attempts": 2076,
+   "attempts": 2077,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:25:29.109727+00:00",
@@ -3981,7 +3989,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000146/0000752642-26-000146-index.htm"
   },
   "0000752642-26-000147": {
-   "attempts": 2075,
+   "attempts": 2076,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:30:29.914141+00:00",
@@ -3996,7 +4004,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000147/0000752642-26-000147-index.htm"
   },
   "0000752642-26-000148": {
-   "attempts": 2074,
+   "attempts": 2075,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:35:29.173150+00:00",
@@ -4011,7 +4019,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/752642/000075264226000148/0000752642-26-000148-index.htm"
   },
   "0000752642-26-000149": {
-   "attempts": 2073,
+   "attempts": 2074,
    "cik": 752642,
    "filed": "20261221",
    "first_seen": "2026-12-21T19:40:28.543381+00:00",
@@ -4918,7 +4926,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/891166/000089116626000097/0000891166-26-000097-index.htm"
   },
   "0000891839-26-000548": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1854445,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -5356,7 +5364,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/886128/000089706926002070/0000897069-26-002070-index.htm"
   },
   "0000897069-26-002075": {
-   "attempts": 589,
+   "attempts": 590,
    "cik": 1840780,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:20:27.649023+00:00",
@@ -17155,7 +17163,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm"
   },
   "0001104659-26-138468": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1867102,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -30466,6 +30474,42 @@
    "updated": "2026-12-30T21:31:26+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/2100848/000110465926141711/0001104659-26-141711-index.htm"
   },
+  "0001104659-26-141724": {
+   "analysis": {
+    "category": "인사",
+    "cik": 886128,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 이사·임원 인사 또는 보상 보고"
+     ],
+     [
+      "이사·임원 인사 또는 보상 보고 원문",
+      "Item 5.02. Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officer"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "958075e3ea92c9de29feb41cf019d78ee2c87ca3d4b6643c5580830ab95cfb21",
+    "signal": "유보",
+    "summary": "이사나 임원의 인사 또는 보상에 관한 항목입니다. 해당 인물과 적용일을 확인하세요.",
+    "title": "이사·임원 인사 또는 보상 보고"
+   },
+   "cik": 886128,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "FCEL"
+   ],
+   "updated": "2026-12-30T22:00:34+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926141724/0001104659-26-141724-index.htm"
+  },
   "0001123292-26-001707": {
    "analysis": {
     "cik": 1134115,
@@ -38297,7 +38341,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005942/0001178913-26-005942-index.htm"
   },
   "0001183010-26-000086": {
-   "attempts": 2290,
+   "attempts": 2291,
    "cik": 58361,
    "filed": "20261218",
    "first_seen": "2026-12-18T23:10:29.766319+00:00",
@@ -60565,6 +60609,54 @@
    "updated": "2026-12-30T21:53:16+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/2119292/000119312526515404/0001193125-26-515404-index.htm"
   },
+  "0001193125-26-515418": {
+   "analysis": {
+    "category": "병합",
+    "cik": 1785056,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K"
+     ],
+     [
+      "근거 원문",
+      " of State of the State of Delaware to effect a reverse stock split of the Company’s common stock, $0.0001 par value per share (“Common Stock”), at a ratio of 1-for-22 (the “Reverse Stock"
+     ],
+     [
+      "본문 키워드",
+      "전환증권"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "전환증권 원문",
+      "…tificate of Designation of Series F1, Series F2 and Series F3 Convertible Preferred Stock On December 23, 2026, the Company filed a Certificate of Designation of Prefer…"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "f86657d68737ab23d063446806383f937d266635e83f8d384fb8fb933233d6e0",
+    "signal": "유보",
+    "summary": "공시 본문에서 ‘주식병합 발표’ 관련 문구를 찾았습니다. 조건과 적용 시점은 원문 확인이 필요합니다.",
+    "title": "주식병합 발표"
+   },
+   "cik": 1785056,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "TRNR"
+   ],
+   "updated": "2026-12-30T22:02:54+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1785056/000119312526515418/0001193125-26-515418-index.htm"
+  },
   "0001193805-26-001643": {
    "analysis": {
     "cik": 2012096,
@@ -62609,7 +62701,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130470/0001213900-26-130470-index.htm"
   },
   "0001213900-26-130471": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -62657,7 +62749,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130472/0001213900-26-130472-index.htm"
   },
   "0001213900-26-130473": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -62671,7 +62763,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130473/0001213900-26-130473-index.htm"
   },
   "0001213900-26-130474": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 65596,
    "filed": "20261217",
    "first_seen": "2026-12-17T23:46:13.384375+00:00",
@@ -76594,7 +76686,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390026133076/0001213900-26-133076-index.htm"
   },
   "0001213900-26-133077": {
-   "attempts": 592,
+   "attempts": 593,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -76608,7 +76700,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026133077/0001213900-26-133077-index.htm"
   },
   "0001213900-26-133078": {
-   "attempts": 592,
+   "attempts": 593,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -76666,7 +76758,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2032341/000121390026133079/0001213900-26-133079-index.htm"
   },
   "0001213900-26-133080": {
-   "attempts": 592,
+   "attempts": 593,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -76868,7 +76960,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026133086/0001213900-26-133086-index.htm"
   },
   "0001213900-26-133087": {
-   "attempts": 592,
+   "attempts": 593,
    "cik": 65596,
    "filed": "20261228",
    "first_seen": "2026-12-28T21:05:29.009880+00:00",
@@ -77801,7 +77893,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1758021/000121390026133182/0001213900-26-133182-index.htm"
   },
   "0001213900-26-133213": {
-   "attempts": 565,
+   "attempts": 566,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -77817,7 +77909,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133213/0001213900-26-133213-index.htm"
   },
   "0001213900-26-133215": {
-   "attempts": 565,
+   "attempts": 566,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -77833,7 +77925,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133215/0001213900-26-133215-index.htm"
   },
   "0001213900-26-133216": {
-   "attempts": 565,
+   "attempts": 566,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -77849,7 +77941,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133216/0001213900-26-133216-index.htm"
   },
   "0001213900-26-133217": {
-   "attempts": 565,
+   "attempts": 566,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -77865,7 +77957,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133217/0001213900-26-133217-index.htm"
   },
   "0001213900-26-133218": {
-   "attempts": 565,
+   "attempts": 566,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:20:28.685713+00:00",
@@ -77881,7 +77973,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133218/0001213900-26-133218-index.htm"
   },
   "0001213900-26-133223": {
-   "attempts": 562,
+   "attempts": 563,
    "cik": 2085659,
    "filed": "20261228",
    "first_seen": "2026-12-28T23:35:29.797271+00:00",
@@ -82872,6 +82964,127 @@
    ],
    "updated": "2026-12-30T22:00:02+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1871638/000121390026134120/0001213900-26-134120-index.htm"
+  },
+  "0001213900-26-134122": {
+   "analysis": {
+    "category": "재무",
+    "cik": 1859199,
+    "facts": [
+     [
+      "확인 문서",
+      "8-K · 채무 부담 관련 보고"
+     ],
+     [
+      "채무 부담 관련 보고 원문",
+      "Item 2.03. Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant. The information set forth in"
+     ],
+     [
+      "확인 문서",
+      "8-K · 주요 계약 체결·변경 보고"
+     ],
+     [
+      "주요 계약 체결·변경 보고 원문",
+      "Item 1.01. Entry Into a Material Definitive Agreement. Mortgage Loan Warehouse Agreement with First Bank On December 22, 2026, InstaMortgage Inc. (“Ins"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "8-K",
+    "kind": "news59",
+    "sha256": "249668b6ff71fd53f7d6c689899fc242a1106c103b9bf6b7244365378213770d",
+    "signal": "유보",
+    "summary": "회사에 직접 생긴 채무나 다른 거래에 따라 떠안게 된 의무에 관한 항목입니다. 금액과 상환 조건을 확인하세요. 중요한 계약을 맺거나 조건을 바꾼 내용입니다. 계약 상대방과 회사가 돈을 받는 쪽인지 지급하는 쪽인지 확인하세요.",
+    "title": "채무 부담 관련 보고 · 주요 계약 체결·변경 보고"
+   },
+   "cik": 1859199,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "8-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "AIRE"
+   ],
+   "updated": "2026-12-30T22:00:32+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390026134122/0001213900-26-134122-index.htm"
+  },
+  "0001213900-26-134124": {
+   "analysis": {
+    "category": "조달",
+    "cik": 1807389,
+    "facts": [
+     [
+      "확인 문서",
+      "6-K · 증권 매매계약 체결 언급"
+     ],
+     [
+      "증권 매매계약 체결 언급 원문",
+      "cember 29, 2026, Pop Culture Group Co., Ltd (the “Company”) entered into a Securities Purchase Agreement (the “Securities Purchase Agreement”) with several “non-U.S. Persons” (as defined in Regulation S u"
+     ],
+     [
+      "본문 키워드",
+      "재매각 · 워런트 · 변동가"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "재매각 원문",
+      "…exceptions, and the Company has no obligation to register the resale of the Shares or Warrant shares. The foregoing descriptions of the Warrants and the Sec…"
+     ],
+     [
+      "워런트 원문",
+      "…shares sold in the Offering, the “Shares”), (ii) one Series A warrant to purchase one Class A Ordinary Share (each, a “Series A Warrant,” and, collectivel…"
+     ],
+     [
+      "변동가 원문",
+      "… Event”), the exercise price will reset to the greater of (i) 20% of the lowest daily VWAP of the Class A Ordinary Shares during the ten trading days following the Share Combi…"
+     ],
+     [
+      "행사가·전환가 원문",
+      "…ble upon issuance (the “Initial Exercise Date”) at an initial exercise price of $1.60 per Class A Ordinary Share, expire five years from the Initial Exercise Date, and ar…"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "6-K",
+    "kind": "news59",
+    "sha256": "54cf27309b62d9b7686fbbb9665085561b6185b043cbced49050775624943a00",
+    "signal": "유보",
+    "summary": "증권을 사고파는 계약을 맺었습니다. 회사가 주식을 새로 발행하는지, 기존 주주끼리 거래하는지 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "증권 매매계약 체결 언급"
+   },
+   "cik": 1807389,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "6-K",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "CPOP"
+   ],
+   "updated": "2026-12-30T22:00:56+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1807389/000121390026134124/0001213900-26-134124-index.htm"
+  },
+  "0001213900-26-134126": {
+   "cik": 2087446,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "425",
+   "review72": 3,
+   "role": "Subject",
+   "screen59": "manual",
+   "stage": "pending_analysis",
+   "symbols": [
+    "PAAC",
+    "PAACU",
+    "PAACW"
+   ],
+   "updated": "2026-12-30T22:01:50+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2087446/000121390026134126/0001213900-26-134126-index.htm"
   },
   "0001214659-26-015573": {
    "analysis": {
@@ -88228,7 +88441,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/43196/000137149126000005/0001371491-26-000005-index.htm"
   },
   "0001373604-26-000095": {
-   "attempts": 1464,
+   "attempts": 1465,
    "cik": 1815776,
    "filed": "20261223",
    "first_seen": "2026-12-23T21:30:29.571377+00:00",
@@ -91138,7 +91351,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/21535/000143774926040200/0001437749-26-040200-index.htm"
   },
   "0001437749-26-040202": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -91152,7 +91365,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040202/0001437749-26-040202-index.htm"
   },
   "0001437749-26-040205": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -91166,7 +91379,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040205/0001437749-26-040205-index.htm"
   },
   "0001437749-26-040207": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -91180,7 +91393,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040207/0001437749-26-040207-index.htm"
   },
   "0001437749-26-040209": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:35:35.751167+00:00",
@@ -91194,7 +91407,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040209/0001437749-26-040209-index.htm"
   },
   "0001437749-26-040211": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -91208,7 +91421,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040211/0001437749-26-040211-index.htm"
   },
   "0001437749-26-040213": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -91222,7 +91435,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040213/0001437749-26-040213-index.htm"
   },
   "0001437749-26-040215": {
-   "attempts": 2560,
+   "attempts": 2561,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:40:30.338231+00:00",
@@ -91236,7 +91449,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040215/0001437749-26-040215-index.htm"
   },
   "0001437749-26-040217": {
-   "attempts": 2559,
+   "attempts": 2560,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -91250,7 +91463,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040217/0001437749-26-040217-index.htm"
   },
   "0001437749-26-040219": {
-   "attempts": 2559,
+   "attempts": 2560,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -91264,7 +91477,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040219/0001437749-26-040219-index.htm"
   },
   "0001437749-26-040221": {
-   "attempts": 2559,
+   "attempts": 2560,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -91278,7 +91491,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1754226/000143774926040221/0001437749-26-040221-index.htm"
   },
   "0001437749-26-040223": {
-   "attempts": 2559,
+   "attempts": 2560,
    "cik": 1754226,
    "filed": "20261217",
    "first_seen": "2026-12-18T00:45:30.256701+00:00",
@@ -115448,6 +115661,104 @@
    "updated": "2026-12-30T21:54:54+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1516899/000149315226058894/0001493152-26-058894-index.htm"
   },
+  "0001493152-26-058899": {
+   "analysis": {
+    "cik": 1687277,
+    "facts": [
+     [
+      "변동 기준일",
+      "12/09/2026"
+     ],
+     [
+      "Orca Capital AG",
+      "0주 · 0%"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "SCHEDULE 13G/A",
+    "kind": "stake73",
+    "sha256": "9f27e3639bdb53957e52b3d5fd37d4d1b9bc1f67c541d0d31228e5f8db98a993"
+   },
+   "cik": 1687277,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "SCHEDULE 13G/A",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "RETO"
+   ],
+   "updated": "2026-12-30T22:00:16+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1687277/000149315226058899/0001493152-26-058899-index.htm"
+  },
+  "0001493152-26-058900": {
+   "analysis": {
+    "cik": 2041829,
+    "facts": [
+     [
+      "본문 키워드",
+      "워런트"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "워런트 원문",
+      "…0 of Class A Ordinary Shares Preferred Shares Debt Securities Warrants Rights and Units ChowChow Cloud International Holdings Limited We may, from time to …"
+     ],
+     [
+      "한도 문구 원문",
+      "…, from time to time, in one or more offerings, offer and sell up to $100,000,000 of our Class A ordinary shares, par value US$0.001 per share (“Class A Ordinary Shar…"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "F-3",
+    "kind": "register57",
+    "sha256": "0c89ed6f95a4629ab8419e39a4da11f17aad8c228b4088dceeb5f331a99136ec"
+   },
+   "cik": 2041829,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "F-3",
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "CHOW"
+   ],
+   "updated": "2026-12-30T22:00:58+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/2041829/000149315226058900/0001493152-26-058900-index.htm"
+  },
+  "0001493152-26-058901": {
+   "analysis": {
+    "cik": 1687277,
+    "facts": [
+     [
+      "변동 기준일",
+      "12/24/2026"
+     ],
+     [
+      "Orca Capital AG",
+      "413,932주 · 9.9%"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "SCHEDULE 13G/A",
+    "kind": "stake73",
+    "sha256": "3453f1ea2c3b0f992cbbde39845f31e598e77ac9a1a3fda01e1023ec51c95fa9"
+   },
+   "cik": 1687277,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "SCHEDULE 13G/A",
+   "role": "Subject",
+   "stage": "pending_analysis",
+   "symbols": [
+    "RETO"
+   ],
+   "updated": "2026-12-30T22:02:02+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1687277/000149315226058901/0001493152-26-058901-index.htm"
+  },
   "0001497487-26-000014": {
    "analysis": {
     "cik": 1524566,
@@ -119384,6 +119695,48 @@
    ],
    "updated": "2026-12-28T21:06:17+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1603978/000160397826000123/0001603978-26-000123-index.htm"
+  },
+  "0001604457-26-000011": {
+   "analysis": {
+    "cik": 1557746,
+    "facts": [
+     [
+      "보고자",
+      "Walker Neal"
+     ],
+     [
+      "보고 기준일",
+      "2026-12-28"
+     ],
+     [
+      "2026-12-28 · S 처분",
+      "Common Stock × 144,170 · $3.6472"
+     ],
+     [
+      "2026-12-29 · S 처분",
+      "Common Stock × 144,170 · $3.5366"
+     ],
+     [
+      "2026-12-30 · S 처분",
+      "Common Stock × 144,169 · $3.4512"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "4",
+    "kind": "sale",
+    "sha256": "c431515e14bd6fb37424093a965e53fce66f120748d9f1e9fe1edc77101c8166"
+   },
+   "cik": 1557746,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "4",
+   "role": "Issuer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "ACRS"
+   ],
+   "updated": "2026-12-30T22:01:36+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1557746/000160445726000011/0001604457-26-000011-index.htm"
   },
   "0001604525-26-000005": {
    "analysis": {
@@ -135616,6 +135969,74 @@
    ],
    "updated": "2026-12-30T21:58:46+00:00",
    "url": "https://www.sec.gov/Archives/edgar/data/1419951/000173112226001588/0001731122-26-001588-index.htm"
+  },
+  "0001731122-26-001590": {
+   "analysis": {
+    "category": "조달",
+    "cik": 1924482,
+    "facts": [
+     [
+      "확인 문서",
+      "6-K/A · 증권 매매계약 체결 언급"
+     ],
+     [
+      "증권 매매계약 체결 언급 원문",
+      "es Act of 1933, as amended. On August 25, 2026, the Company entered into a securities purchase agreement (the “August Purchase Agreement”) with the Investor and issued to the Investor a convertible promis"
+     ],
+     [
+      "본문 키워드",
+      "ELOC · 재매각 · 워런트 · 전환증권 · 변동가"
+     ],
+     [
+      "판독 범위",
+      "주요 문서 앞부분 · 첨부 제외"
+     ],
+     [
+      "ELOC 원문",
+      "…irst anniversary of issuance, the right to participate in any equity line of credit financing, and prohibits the Company from entering into variable rate transactions w…"
+     ],
+     [
+      "재매각 원문",
+      "…cluding that a registration statement covering the Investor’s resale of the Ordinary Shares has been declared effective by the U.S. Securities and Exchange …"
+     ],
+     [
+      "워런트 원문",
+      "…after the Company or a subsidiary receives covered financing, warrant exercise or asset sale proceeds, the Company must notify FirstFire or publicly discl…"
+     ],
+     [
+      "전환증권 원문",
+      "…ble promissory note in the principal amount of $690,000 (the “Convertible Note”) for a purchase price of $600,000, reflecting an original issue discount of $90,000…"
+     ],
+     [
+      "변동가 원문",
+      "…ering a written request notice. The purchase price will equal 95% of the lowest daily volume-weighted average price of the Ordinary Shares during the ten days preceding the purchase date. Each request…"
+     ],
+     [
+      "한도 문구 원문",
+      "…as the right, but not the obligation, to sell to the Investor up to $30,000,000 of the Company’s ordinary shares, no par value (the “Ordinary Shares”), from time to…"
+     ]
+    ],
+    "filed": "20261230",
+    "form": "6-K/A",
+    "kind": "news59",
+    "sha256": "6f78485a82498c10131d09fd3f506f8fda6d7f82172f236147ef4dff70cb13ab",
+    "signal": "유보",
+    "summary": "증권을 사고파는 계약을 맺었습니다. 회사가 주식을 새로 발행하는지, 기존 주주끼리 거래하는지 확인하세요. 과거 거래가 포함될 수 있어 발생일을 확인하세요.",
+    "title": "증권 매매계약 체결 언급"
+   },
+   "cik": 1924482,
+   "filed": "20261230",
+   "first_seen": "2026-12-30T22:05:31.589011+00:00",
+   "form": "6-K/A",
+   "review64": 3,
+   "review72": 3,
+   "role": "Filer",
+   "stage": "pending_analysis",
+   "symbols": [
+    "IBG"
+   ],
+   "updated": "2026-12-30T22:00:17+00:00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1924482/000173112226001590/0001731122-26-001590-index.htm"
   },
   "0001731193-26-000002": {
    "analysis": {
@@ -164565,7 +164986,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1828016/000212553326000023/0002125533-26-000023-index.htm"
   },
   "0002126186-26-000003": {
-   "attempts": 17,
+   "attempts": 18,
    "cik": 1620463,
    "filed": "20261230",
    "first_seen": "2026-12-30T20:40:29.864315+00:00",
@@ -170632,13 +171053,13 @@
  },
  "started": "2026-12-17T07:51:30.578896+00:00",
  "summary": {
-  "added": 9,
-  "held": 179,
+  "added": 10,
+  "held": 180,
   "initial": false,
   "pages": 2,
-  "pending": 4650,
-  "scanned": 133,
-  "stored": 4710
+  "pending": 4660,
+  "scanned": 138,
+  "stored": 4720
  },
  "universe": 3544,
  "version": 1
