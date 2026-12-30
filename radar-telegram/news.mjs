@@ -92,14 +92,15 @@ export function deal105(t){
  if(/\b(?:proposed|pending|pipeline|potential|expected|anticipates?|expects?|non.binding|letter of intent|mou|could|may|plans?|option(?:al|s)?|framework|subject to|contingent|estimated|cancell?ed|terminat\w*|loses|fails?|seeking|if|not|backlog|targets?|bid|demand forecast|intends?|cancel\w*|withdraw\w*|contracted and|guidance|dispute|termination|expir\w*|opportunit\w*|seeks?|worth between|eligible|forecast|estimates?|to win|to receive|to sign|to secure)\b/i.test(t))return hold('제안·조건이 섞여 있어 확정 수주액 비교를 보류했어요.')
  if((t.match(/\$/g)||[]).length!==1||/(?:[a-z]|\d)\$|(?:CAD|AUD|HKD|NZD|SGD|EUR|CNY|GBP)\b|[€£¥]|(?:\d|million|billion)\s*(?:-|–|to)\s*\d/i.test(t.replace(/\bUS\$/gi,'$')))return hold('단일 달러 수주액을 확인할 수 없어요.')
  const m=t.match(/(?:US)?\$\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(billion|million|thousand|bn|mm|m|b|k)?(?![\w,]|\.\d)/i)
- if(!m||/\d\s+(?:bn|million|billion|thousand)\s*(?:to|-)\s*\d/i.test(t)||/\b(?:per (?:share|year|month|unit)|annualized|annual recurring|valuation|financing|offering|market cap|revenue|investment|raises?|profit|savings|contractor)\b/i.test(t))return hold('계약 총액을 구분하기 어려워요.')
+ if(!m||/\d\s+(?:bn|million|billion|thousand)\s*(?:to|-)\s*\d/i.test(t)||/\b(?:per (?:share|year|month|unit)|annualized|annually|annual recurring|valuation|credit|debt|loan|loans|working capital|facility|funding|grant|cash flow|convertible|financing|offering|market cap|revenue|investment|raises?|profit|savings|contractor)\b/i.test(t))return hold('계약 총액을 구분하기 어려워요.')
  const amount=Math.round(Number(m[1].replaceAll(',','')+(m[2]||''))*({billion:1e9,bn:1e9,b:1e9,million:1e6,mm:1e6,m:1e6,thousand:1000,k:1000}[m[3]?.toLowerCase()]||1)*100)/100
+ if(/\b(?:Canadian|Australian|Singapore|Hong Kong|New Zealand) dollars?\b/i.test(t))return hold('달러 통화 단위를 확인해야 해요.')
  if(!(amount>0&&amount<=1e13))return hold('금액 확인 필요')
  const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length)
  if(/\b(?:up to|ceiling|maximum|as much as|not to exceed)\b/i.test(t))return hold('계약 한도 '+usd105(amount)+' · 확정 주문액은 미확인')
  if(!/\b(?:wins?|won|awarded|secures?|secured|receives?|received|signs?|signed|lands?|landed|books?|booked|obtains?|obtained)\b/i.test(t)||!(/^(?:\s+|-)(?:[\w-]+ ){0,6}(?:orders?|contracts?)\b/i.test(after)||/\b(?:orders?|contracts?)\b.{0,48}$/i.test(before)))return hold('수주 여부나 금액의 용도를 확인해야 해요.')
- const floor=/(?:more than|over|exceeding|in excess of|at least)\s*$/i.test(before)||/^\s*\+/.test(after)
- if(/\b(?:about|approx\w*|nearly|roughly|less than|below|around|range|between)\b/i.test(t))return hold('추정 금액 · 확정 수주액 비교 보류')
+ const floor=/(?:more than|over|exceeding|in excess of|at least|greater than)\s*$/i.test(before)||/^\s*\+/.test(after)
+ if(/\b(?:about|approx\w*|nearly|in the region of|roughly|less than|below|around|range|between)\b/i.test(t))return hold('추정 금액 · 확정 수주액 비교 보류')
  return {amount,floor,note:'발표 수주액 '+usd105(amount)+(floor?' 이상':'')+(/\b(?:multi.year|years?|\d+.year|long.term)\b/i.test(t)?' · 장기 계약 가능':'')}
 }
 export function annual105(data,id,ts){
