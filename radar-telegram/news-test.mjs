@@ -149,3 +149,27 @@ for(const patch of [{symbols:['BBB']},{symbols:['AAA','BBB']},{ts:n106+1},{ts:n1
 const fda106=example106('Acme Receives FDA Approval for ZX123 Lung Cancer Treatment',n106,'approval')
 compare106([fda106],[{...old106,title:'Acme Submits FDA Application for ZX123 Lung Cancer Treatment'}],n106)
 assert.match(fda106.prior.note,/신청·심사 → 승인/)
+
+import {lines109} from './news.mjs'
+const one109={...item,symbols:['AAA'],title:'New order',tag:'호재 후보',summary:'수주 발표',source:'Business Wire',url:'https://www.businesswire.com/news/home/123/en'}
+const grade109=q=>lines109(one109,test104(q),stamp+60).join('\n')
+const atm109='Under our ATM sales agreement the remaining sales capacity was $2 million.'
+assert.match(grade109(atm109),/희석 주의.*\n.*ATM.*\$2,000,000/)
+assert.match(grade109('Under the SEPA, the investor buys at a 4% discount to VWAP.'),/위험 높음.*\n.*ELOC.*4%/)
+assert.match(grade109('The convertible notes have a conversion price of 85% of the lowest VWAP.'),/위험 높음.*\n.*15%/)
+assert.match(grade109('A full ratchet resets the exercise price of warrants.'),/희석 주의/)
+assert.match(grade109('Warrants were fully exercised.'),/확인 필요/)
+assert.match(grade109('Our ATM sales agreement was terminated.'),/종료/)
+assert.doesNotMatch(grade109('The ELOC purchase price is 100% of VWAP.'),/위험 높음/)
+assert.match(lines109(item,sample,stamp)[0],/여러 종목/)
+assert.match(lines109(one109,null,stamp)[0],/미확인/)
+assert.match(lines109(one109,sample,stamp+86401)[0],/미확인/)
+assert.match(lines109({...one109,ts:stamp-1},sample,stamp)[0],/근거 부족/)
+const db109=test104(atm109)
+const full109=message({...one109,sec:link104(one109,db109,stamp)},db109,stamp)
+assert.equal(full109.split(url).length,2)
+assert.ok(full109.includes(one109.url))
+assert.ok(message({...one109,title:'a'.repeat(6000)},db109,stamp).length<=4000)
+db109.index.get(123).push(...sample.index.get(123))
+assert.doesNotMatch(lines109(one109,db109,stamp).join(' '),/희석 주의/)
+console.log('Telegram news risk checks passed')
