@@ -422,12 +422,12 @@ export function lines109(x,db,now){
  return [['','🔎 희석 확인 필요','🟠 희석 주의','🔴 희석 위험 높음'][top.level]+' · 발표 전 30일 공시 기준',
  ...rows.map(r=>r.date+' '+r.key+' · '+r.why),'실제 추가 발행 여부는 별도 확인',top.url]
 }
-export function message(x,db,now=Math.floor(Date.now()/1000)){
+export function message(x,db,now=Math.floor(Date.now()/1000),flow=[]){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
  const risk=lines109(x,db,now)
  const refs=x.sec?.filter(r=>!risk.includes(r.url)||r.labels.includes('주식 발행·매각'))
- const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),...risk,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
+ const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),...risk,...flow,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
  if(body.length<=4000)return body
  return body.slice(0,3800).replace(/[\uD800-\uDBFF]$/,'')+'\n… 긴 알림 일부 생략'
 }
@@ -454,6 +454,13 @@ async function main(){
  state.deliveryReady=!!id
  let db
  try{db=index104(JSON.parse(readFileSync('../paired/monitor/feed.json')),readFileSync('../universe/v3/monitor.tsv','utf8'))}catch{console.log('::warning::SEC comparison unavailable')}
+ let snapshot,format
+ if(id&&db)try{
+  const mod=(await import('../v3/market80.cjs')).default
+  snapshot=mod.snapshot111(token,id,'../alerts80.enc',JSON.parse(readFileSync('../paired/monitor/feed.json')))
+  format=mod.flow111
+  console.log('NEWS111 private snapshot connected')
+ }catch{console.log('::warning::Private market snapshot unavailable')}
  const start=Date.now()
  let success=false,deliveryFailed=false
  for(let i=0;i<5;i++){
@@ -477,10 +484,12 @@ async function main(){
   success ||= feeds.some(x=>x.count)
   if(changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
   if(!id||deliveryFailed)continue
+  let market
+  try{market=snapshot?.(Date.now())}catch{console.log('::warning::Market comparison unavailable')}
   for(const x of state.rows.filter(x=>x.alert==='pending').reverse().slice(0,8)){
    if(!active(Date.now()))break
    try{
-   const res=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:id,text:message(x,db,now),link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)})
+   const res=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:id,text:message(x,db,now,x.tag!=='호재 후보'?[]:market&&format?format(x,market):['수급 자료 미확인']),link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)})
    const b=await res.json()
    if(!res.ok||!b.ok||b.result?.chat?.id!==id)throw Error()
    }catch{
