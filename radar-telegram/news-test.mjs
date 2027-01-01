@@ -214,3 +214,6 @@ try{
  assert.equal(y.alert,'pending')
 }finally{globalThis.fetch=original110}
 console.log('Revenue tiers and Telegram integration passed')
+const news111={tag:'호재 후보',symbols:['ABC'],ts:12,title:'test'}
+assert.match(message(news111,null,13,['수급 조건 3/3 충족']),/수급 조건 3\/3 충족/)
+assert.doesNotMatch(JSON.stringify(news111),/수급/)
