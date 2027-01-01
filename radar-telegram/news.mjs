@@ -60,10 +60,11 @@ export function index104(feed,tsv){
    if(/unregistered sales of equity securities|issued and sold.{0,100}shares|public offering of .{0,65}shares|registered direct offering of .{0,65}shares/i.test(q))tags.push('주식 발행·매각')
    if(/\bconvertible (?:senior |secured |promissory )*(?:notes?|debentures?|preferred stock|bonds?)\b/i.test(q))tags.push('전환증권')
   }
-  if(!tags.length)continue
+  const signals=risks109(a.facts)
+  if(!tags.length&&!signals.length)continue
   const date=r.filed.replace(/^(....)(..)(..)$/,'$1-$2-$3')
   if(!index.has(r.cik))index.set(r.cik,[])
-  index.get(r.cik).push({time,date,url,tags:[...new Set(tags)]})
+  index.get(r.cik).push({time,date,url,signals,tags:[...new Set(tags)]})
  }
  return {ids,index,checked:Date.parse(feed.checked)/1000}
 }
@@ -218,10 +219,198 @@ function priorLines106(p){
  const when=new Date(p.ts*1000+32400000).toISOString().slice(0,16).replace('T',' ')
  return [p.label+' · 수집 내 첫 유사 기사 '+when+' 한국시간',p.note,p.url]
 }
-export function message(x){
+// Same clause parsers as Radar V3 release 108.
+const mark96=/\b(?:ATM|at[ -]the[ -]market|open market sales? agreement)\b/i
+const amount96=String.raw`((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?: (?:million|billion|thousand))?)(?!\d|[.,]\d|%|[a-z])`
+function format96(raw){
+ const [n,u]=raw.toLowerCase().split(' ')
+ const v=Number(n.replaceAll(',',''))*({million:1e6,billion:1e9,thousand:1e3}[u]||1)
+ return Number.isFinite(v)&&v<=Number.MAX_SAFE_INTEGER?v.toLocaleString('en-US',{maximumFractionDigits:6}):''
+}
+function parse96(s,context=false,filed=''){
+ if(typeof s!=='string'||s.length>1400||/priced at[ -]the[ -]market|automated teller|\b(?:would|could|hypothetical|assuming|assumed|unless|if|prohibited)\b|upon termination/i.test(s))return []
+ const direct=mark96.test(s)
+ if(!direct&&!(context&&/\b(?:sales? agreement|equity distribution agreement)\b/i.test(s)))return []
+ const rows=[],match=rx=>s.match(new RegExp(rx,'i'))
+ const stock=/preferred stock|preferred shares/i.test(s)?'우선주':/common stock|common shares|ordinary shares/i.test(s)?'보통주':/\bADSs?\b/i.test(s)?'예탁증권':'주식 종류 확인 필요'
+ const period=s.match(/\b(?:through|as of|during the [\w -]{1,40} ended|for the [\w -]{1,40} ended) [a-z]+ \d{1,2}, 20\d{2}/i)?.[0]||''
+ function put(type,value){rows.push({type,value,stock,period,s})}
+ const effective=s.match(/^Termination of the (?:Open Market |ATM )?Sales? Agreement was effective ([a-z]+ \d{1,2}, 20\d\d)\.?$/i)
+ if(effective){
+  const date=new Date(effective[1]+' UTC')
+  if(Number.isFinite(+date)&&date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).toLowerCase()===effective[1].toLowerCase()){
+   const iso=date.toISOString().slice(0,10)
+   if(/^\d{4}-\d\d-\d\d$/.test(filed)&&iso<=filed)put('종료 공시','매각 계약 종료일 '+iso)
+   else put('종료 예정','매각 계약 종료일 확인 필요 · '+iso)
+  }
+  return rows
+ }
+ if(/\bgave notice to terminate the (?:Open Market |ATM )?Sales? Agreement\b/i.test(s)){
+  put('종료 통지','종료 의사를 알렸어요. 실제 종료일은 별도 확인이 필요해요.');return rows
+ }
+ if(/\b(?:we|company) (?:has |have )?terminated (?:its |our |the )?(?:ATM |at.the.market )?(?:prospectus supplement|sales? agreement|offering agreement|program)|(?:ATM |sales? |offering )(?:agreement|program) (?:was|has been) terminated\b/i.test(s)){
+  put('종료 공시',/terminated (?:the )?ATM prospectus supplement/i.test(s)?'해당 투자설명서에 따른 모집 종료':'매각 계약·프로그램 종료 문구 확인');return rows
+ }
+ const money=String.raw`(?:approximately |about )?\$\s*`+amount96
+ const rem=match('(?:remaining (?:offering |sales? )?capacity (?:of |was |is )?|remaining (?:amount|balance) of |remaining aggregate (?:offering|sales) price of )'+money)||
+ match(money+' (?:of (?:our )?(?:common stock|ordinary shares|shares) )?(?:remained available|remains available|remaining (?:available |under)|available for (?:issuance|sale) under)')
+ if(rem&&direct&&!/no remaining|not available|not remaining|did not|may have|would have|base prospectus|shelf|revolving|credit facility|commission/i.test(s))put('잔여 한도',(/approximately|about/i.test(rem[0])?'약 ':'')+'$'+format96(rem[1]))
+ const none=/\bno shares (?:of (?:common stock |our common stock ))?(?:have been |were |had been )(?:issued (?:or|and) )?sold|\b(?:we|company) (?:have |has |had )?not sold any shares/i.test(s)
+ const sold=match('(?:we|company|issuer) (?:have |had |has )?(?:issued and )?sold (?:a total of |an aggregate of )?(?:approximately )?'+amount96+' (?:common |ordinary |preferred )?shares')||
+ match('(?:approximately )?'+amount96+' (?:common |ordinary |preferred )?shares(?: of (?:our )?common stock)? (?:were|have been|had been) sold')
+ if(none)put('매각 없음','해당 기간 매각 없음')
+ else if(sold&&!/not sold|sold by|selling (?:stock|share)holders?|may be sold|to be sold|up to|shall|\bwill\b/i.test(s)){
+  const gross=match('gross proceeds (?:of |were |totaling )?'+money),net=match('net proceeds (?:of |were |totaling )?'+money)
+  const details=[(/approximately/i.test(sold[0])?'약 ':'')+format96(sold[1])+'주']
+  for(const [name,m] of [['매각 총액',gross],['순수입',net]])if(m)details.push(name+' '+(/approximately|about/i.test(m[0])?'약 ':'')+'$'+format96(m[1]))
+  put('매각 실적',details.join(' · '))
+ }
+ const cap=match('up to (?:a maximum aggregate offering price of )?'+money)
+ const linked=/at.the.market offering of up to \$|up to \$[\d,.]+ of (?:ordinary |common )?shares under an at.the.market/i.test(s)
+ if(direct&&cap&&!rem&&(linked||!/base prospectus|\bshelf\b/i.test(s))&&!/reimbursement|commission|expenses|warrants|private placement|terminated/i.test(s)&&
+ (s.match(/up to (?:a maximum aggregate offering price of )?\$/ig)||[]).length===1&&/shares|aggregate (?:offering|sales) price/i.test(s))put('모집 한도','최대 $'+format96(cap[1])+' · 잔여액 미확인')
+ return rows
+}
+const mark97=/\b(?:ELOC|SEPA|equity line(?: of credit)?|equity purchase facility|standby equity (?:purchase|distribution))\b/i
+function parse97(s){
+ if(typeof s!=='string'||s.length>1400||/prohibition on|prohibited from|original issue discount|convertible|promissory|principal amount|exercise price|conversion price|warrants?|assuming|hypothetical|revolving credit|would have|could have/i.test(s))return []
+ const direct=mark97.test(s),out=[]
+ const put=(type,value,stock='')=>out.push({s,type,value,stock})
+ if(direct&&/exercised its contractual right to terminate|(?:has |have )?terminated (?:its |our |the )?(?:ELOC|SEPA|equity line|equity purchase)|(?:agreement|facility) (?:was|has been) terminated/i.test(s)){
+  put('종료 공시','계약 종료 문구 · 종료일 확인 필요')
+  return out
+ }
+ if(/had the right|[Ii]f |would be|not available|no remaining|prior to termination|upon termination/i.test(s))return out
+ const match=p=>s.match(new RegExp(p,'i'))
+ const dollars=String.raw`(?:approximately |about )?\$\s*`+amount96
+ const remaining=match('(?:remaining (?:purchase |available )?(?:commitment|capacity|amount|balance)(?: amount)? (?:of |is |was )?)'+dollars)||
+ match(dollars+' (?:remained available|remains available|remaining (?:available |under)|available for (?:issuance|sale) under)')
+ if(direct&&remaining&&!/registered for resale|resale registration|initial available|commitment fee|subject to increase/i.test(s)){
+  put('잔여 한도',(/approximately|about/i.test(remaining[0])?'약 ':'')+'$'+format96(remaining[1])+' · 공시 기준')
+ }
+ const cap=match('up to '+dollars)
+ if(!remaining&&direct&&cap&&!/resale|registration statement|registered|selling stockholder may|per (?:put|purchase|advance)|daily|fee|initial available|additional amount|\(i\)/i.test(s)&&
+ (s.match(/up to \$/ig)||[]).length===1&&/aggregate (?:gross proceeds|amount|purchase price)|total commitment|newly issued common stock|total purchase/i.test(s)){
+  put('계약 한도','최대 $'+format96(cap[1])+' · 잔여액 미확인')
+ }
+ const kind=/additional accelerated purchase/i.test(s)?'추가 가속 매각':/accelerated purchase/i.test(s)?(/extended purchase/i.test(s)?'가속·연장 매각':'가속 매각'):/regular purchase/i.test(s)?'일반 매각':/second put notice/i.test(s)?'두 번째 매각 요청':/first put notice/i.test(s)?'첫 번째 매각 요청':'계약상 매각 조건'
+ const basis=/VWAP|volume[ -]weighted/i.test(s)?'거래량 가중평균가':/closing (?:sale )?price/i.test(s)?'종가':/market price/i.test(s)?'시장가':'거래가'
+ const rates=[...s.matchAll(/(?<![\d.-])(\d{1,3}(?:\.\d+)?)\s*%/g)]
+ const context=direct||/as defined in the Facility|regular purchase|accelerated purchase|put notice|advance notice|Yorkville|White Lion/i.test(s)
+ if(!context||!rates.length)return out
+ const risk=/beneficial owner|outstanding shares|trading volume|exchange cap|ownership limitation|commitment fee|penalty|reserve[d]? (?:from|for)|voting power|interest rate/i.test(s)
+ if(risk)return out
+ const values=new Set(rates.map(m=>Number(m[1])))
+ const floor=/floor price|price floor|minimum price threshold/i.test(s)
+ const price=/purchase price|advance price|price per share|price for (?:each|the) (?:ELOC )?shares/i.test(s)
+ const ratio=price&&/purchase price|advance price|price per share|price for/i.test(s.slice(0,rates[0].index))&&rates.every(m=>/^\s*of (?:the )?(?:lower|lesser|lowest|average|market price|VWAP|daily VWAP|closing|volume[ -]weighted|dollar volume[ -]weighted|purchase date VWAP|trading price)/i.test(s.slice(m.index+m[0].length)))
+ const explicit=!/fee|commission|penalty|interest|premium/i.test(s)&&rates.length===1&&/(?:\d% discount (?:to|from|off)|discount of \d+(?:\.\d+)?% (?:to|from|off))/i.test(s)
+ if(!price&&!explicit&&!floor)return out
+ if(values.size!==1||!ratio&&!explicit||/floor price (?:equal to|is|of|shall be)|minimum floor|up to \d+(?:\.\d+)?%|at least \d+(?:\.\d+)?%|between \d+%/i.test(s)){
+  put('조건 확인',floor?'최저 가격 조건 · 할인율 별도 확인':'복수 비율 또는 조건부 산식 · 원문 확인',kind);return out
+ }
+ const pct=[...values][0]
+ if(pct<=0||pct>100)return out
+ const discount=explicit?pct:+(100-pct).toFixed(6)
+ const formula=s.slice(rates[0].index).split(/, (?:subject to|provided that|in an amount)|; \(ii\)/i)[0]
+ const bases=[/VWAP|volume[ -]weighted/i.test(formula)?'VWAP':'',/lowest (?:traded|sale) price/i.test(formula)?'최저 거래가':'',/closing bid price/i.test(formula)?'마감 매수호가':/closing (?:sale )?price/i.test(formula)?'종가':''].filter(Boolean)
+ const base=/lesser of|lower of/i.test(s)?(bases.length>=2?bases.join('·'):'여러 가격')+' 중 낮은 값':basis
+ const notes=[floor?'최저 가격 조건 있음':'',/may be reduced|may be adjusted/i.test(s)?'비율 변경 가능':''].filter(Boolean)
+ put('할인율',discount+'% 할인 · 기준가의 '+(+(100-discount).toFixed(6))+'%',kind+' · '+base+(notes.length?' · '+notes.join(' · '):''))
+ return out
+}
+const mark98=/(?<!non[- ])\bconvertible (?:[a-z-]+ ){0,5}(?:notes?|debentures?|bonds?|debt)\b/i
+function parse98(s){
+ const out=[]
+ for(const part of s.split(/;\s*●|•/)){
+  if(!mark98.test(part)&&!/\b(?:notes?|debentures?|bonds?)\b/i.test(part))continue
+  if(/possible profit|can never be greater|preferred|ELOC|equity line|warrants?|as low as|hypothetical|illustrative|would have|for example|stated value/i.test(part))continue
+  const add=(type,value,stock)=>out.push({s,type,value,stock})
+  const conditional=/until|thereafter|lower of|lesser of|greater of|higher of|event of default|subject to|variable|alternate/i.test(part)
+  const until=part.match(/until ([A-Za-z]+) (\d{1,2}), (20\d{2})/i)
+  const month=until&&'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(until[1].slice(0,3).toLowerCase())+1
+  const tag=month?until[3]+'.'+month+'.'+Number(until[2])+'까지 · 변경 가능':/initial conversion price/i.test(part)?'최초 조건':conditional?'조건에 따라 변경 가능':/converted\b/i.test(part)?'과거 전환 내역':/was adjusted/i.test(part)?'과거 조정 내역':'공시 당시'
+  const m=part.match(/(?<!minimum |floor )\bconversion price[”"]? (?:of|at|is|shall be|equal to|was adjusted to|will be|means) (?:US)?(\$(?:\d+)?(?:\.\d+)?)(?![\d.,]\d|[\w%]|\s*(?:million|billion|thousand))/i)
+  if(m&&Number(m[1].slice(1))>0)add('전환가격',m[1],tag)
+  if(!/\bconversion (?:price|discount|floor)|convertible into|convertible at/i.test(part))continue
+  const floor=part.match(/\b(?:floor (?:conversion )?price|minimum conversion price|conversion floor)[”"]? (?:of|at|is|shall be|equal to) (?:US)?(\$\d+(?:\.\d+)?)(?![\d.,]\d|[\w%]|\s*million)|(\$\d+(?:\.\d+)?)\s*\((?:the )?[“"]?Floor Price[”"]?\)/i)
+  if(floor&&!/no floor|no minimum|without a floor|eliminat|remov|waiv/i.test(part)&&Number((floor[1]||floor[2]).slice(1))>0)add('최저 전환가격',floor[1]||floor[2],tag)
+  const clause=part.slice(part.search(/\bconversion (?:price|discount)|convertible into|convertible at/i))
+  if(/purchase price|original issue discount|exercise price|redemption price/i.test(clause))continue
+  const ratio=clause.match(/\b(\d+(?:\.\d+)?)%\s+(of|discount to|discount from) (?:the )?((?:lowest |average |daily |closing |bid |market |trading |last |reported |sale |weighted )*(?:VWAP|volume.weighted average price|price))\b/i)
+  const direct=clause.match(/^conversion discount (?:of|is|shall be) (\d+(?:\.\d+)?)%/i)
+  const pct=ratio?.[2].toLowerCase()==='of'?100-Number(ratio[1]):Number(ratio?.[1]||direct?.[1])
+  if(pct>0&&pct<100){
+   const basis=ratio?(/lowest/i.test(ratio[3])?'최저 ':'')+(/VWAP|volume/i.test(ratio[3])?'거래량 가중 평균가':'계약 기준가'):'계약 기준가'
+   add('할인율',Number(pct.toFixed(6))+'%',basis+' 대비'+(/lower of|lesser of/i.test(part)?' · 두 가격 중 낮은 쪽 적용':/greater of|higher of/i.test(part)?' · 두 가격 중 높은 쪽 적용':conditional?' · 조건부':''))
+  }
+ }
+ return out
+}
+
+// Read only evidence available at release time. Never persist grades in news state.
+function risks109(facts){
+ const groups=new Map()
+ for(const pair of facts){
+  if(!Array.isArray(pair)||!String(pair[0]).endsWith('원문')||typeof pair[1]!=='string')continue
+  const q=pair[1]
+  if(/table of contents|trading symbol|automated teller|priced at.the.market/i.test(q))continue
+  const keys=[]
+  if(mark96.test(q))keys.push('ATM')
+  if(mark97.test(q))keys.push('ELOC')
+  if(/\bwarrants?\b/i.test(q)&&/exercise|exercisable|purchase|expired|terminated|outstanding|warrant shares|pre.funded/i.test(q))keys.push('워런트')
+  if(mark98.test(q)||/\bconversion price\b|convertible preferred stock/i.test(q))keys.push('전환증권')
+  for(const key of keys){
+   const info=(level,why,stop=false)=>({key,level,why,stop})
+   let s=info(1,'현재 조건·잔량 미확인')
+   if(/suspend|suspension|terminat|expir|cancel|no longer|fully exercised|exercised in full|redeemed in full|fully repaid|not entered|no outstanding|no remaining|no shares remain|not available|prohibit|waiv|without (?:an? )?obligation/i.test(q)){
+    s=info(1,'종료·제한 등 상태 확인 필요',true)
+   }else if(keys.length===1&&!/no (?:sales|shares|remaining)|did not|has not|\b(?:not|never|would|assuming|hypothetical|previously|unless|if|illustrative|proposed)\b|subject to approval/i.test(q)){
+    const rows=key==='ATM'?parse96(q):key==='ELOC'?parse97(q):key==='전환증권'?parse98(q):[]
+    const rem=rows.find(r=>r.type==='잔여 한도')
+    const discount=rows.find(r=>r.type==='할인율')
+    if(discount&&parseFloat(discount.value)>0&&parseFloat(discount.value)<100&&/\b(?:VWAP|volume.weighted average price)\b/i.test(q)){
+     s=info(3,'주가 연동 할인 '+discount.value.split('%')[0]+'% · 주가 하락 시 주식 수 증가 가능')
+    }else if(rem){
+     s=Number(rem.value.match(/\$([\d,.]+)/)?.[1]?.replaceAll(',',''))>0?info(2,'공시상 남은 매각 한도 '+rem.value):info(1,'잔여 한도 재확인 필요',true)
+    }else if(key==='ATM'&&/sales under|entered into|has sold|sold .{0,40}shares/i.test(q))s=info(2,'시장 매각 계약·이력 언급 · 잔여 한도 미확인')
+    else if(key==='ELOC'&&/entered into|issue and sell|purchases are subject/i.test(q))s=info(2,'계약 투자자에게 주식 매각 가능 · 잔여 한도 미확인')
+    else if(key==='워런트'&&/full ratchet/i.test(q)&&/resets? the exercise price/i.test(q))s=info(2,'저가 발행 시 행사가 하향 가능')
+   }
+   const old=groups.get(key)
+   if(!old||s.stop||!old.stop&&s.level>old.level)groups.set(key,s)
+  }
+ }
+ return [...groups.values()]
+}
+export function lines109(x,db,now){
+ if(x.symbols.length!==1)return ['희석 등급 보류 · 여러 종목 포함']
+ const id=db?.ids.get(x.symbols[0])
+ if(!id||!Number.isFinite(db.checked)||db.checked>now+300||now-db.checked>86400)return ['희석 미확인 · 종목 또는 공시 자료 확인 필요']
+ const latest=new Map()
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(x.ts*1000)
+ for(const r of db.index.get(id)||[]){
+  if(r.time>x.ts||x.ts-r.time>30*86400||r.date>day||Date.parse(r.date)<Date.parse(day)-30*86400000)continue
+  for(const s of r.signals){
+   const prev=latest.get(s.key)
+   if(!prev||r.date>prev.date||r.date===prev.date&&(s.stop||!prev.stop&&s.level>prev.level))
+    latest.set(s.key,{...s,date:r.date,url:r.url})
+  }
+ }
+ const rows=[...latest.values()].sort((a,b)=>b.level-a.level||b.date.localeCompare(a.date))
+ if(!rows.length)return ['희석 미확인 · 발표 전 30일 공시에서 판단 근거 부족']
+ const top=rows[0]
+ return [['','🔎 희석 확인 필요','🟠 희석 주의','🔴 희석 위험 높음'][top.level]+' · 발표 전 30일 공시 기준',
+ ...rows.map(r=>r.date+' '+r.key+' · '+r.why),'실제 추가 발행 여부는 별도 확인',top.url]
+}
+export function message(x,db,now=Math.floor(Date.now()/1000)){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
- return [dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(x.sec?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...x.sec.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),x.sec[0].url]:x.sec===null?['공시 대조 불가']:[])].join('\n')
+ const risk=lines109(x,db,now)
+ const refs=x.sec?.filter(r=>!risk.includes(r.url)||r.labels.includes('주식 발행·매각'))
+ const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...risk,...[x.deal?.note,x.deal?.detail].filter(Boolean),x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
+ if(body.length<=4000)return body
+ return body.slice(0,3800).replace(/[\uD800-\uDBFF]$/,'')+'\n… 긴 알림 일부 생략'
 }
 async function main(){
  const ua=process.env.SEC_USER_AGENT
@@ -272,7 +461,7 @@ async function main(){
   for(const x of state.rows.filter(x=>x.alert==='pending').reverse().slice(0,8)){
    if(!active(Date.now()))break
    try{
-   const res=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:id,text:message(x),link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)})
+   const res=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:id,text:message(x,db,now),link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)})
    const b=await res.json()
    if(!res.ok||!b.ok||b.result?.chat?.id!==id)throw Error()
    }catch{
