@@ -2,7 +2,7 @@ const fs=require('node:fs'),crypto=require('node:crypto')
 const pub='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxQK4wFfvAcTEEFp8sDVnP1OZkMuq+1VqaRcmcEUaSTgMPWcizdVBp7J2xjEJZMlq11GOkzcyyfg6nPQsTs6zsZMEdEb2BrmtGZtRggm3Lhzdh9V0J8J0rsC/2zyYosUWZdtMVkBBhUWwdkXlqHgKpbK9wZTSfn9AbuEDLuSTZ+mKFGO+8AKzwye+YN6gRQ1DypU0mVWo5jZjIuv6U8hxDPGLqP2qpkKaHq8JCfoIDleiBvefiUdCESJi7yIgYtxq5tWADyPbY24Ml3QA3rNBF4tmkTWP9mTBnxFRs5kK97rlSDRFAacznE1SQ8j6IyPO6pxFCz7yWssu4FZjXdXsiwIDAQAB'
 const now=new Date(), day=ms=>new Date(ms).toISOString().slice(0,10)
 const symbolMap=new Map()
-for(const row of fs.readFileSync('v3/monitor.tsv','utf8').trim().split('\n')){
+for(const row of fs.readFileSync(__dirname+'/monitor.tsv','utf8').trim().split('\n')){
  const [id,tickers]=row.split('\t')
  for(const t of tickers.split(','))if(/^[A-Z]{1,5}$/.test(t))symbolMap.set(t,symbolMap.has(t)?null:+id)
 }
@@ -14,7 +14,7 @@ function save(name,date,rows){
  const body=Buffer.concat([cipher.update(data),cipher.final(),cipher.getAuthTag()])
  const wrapped=crypto.publicEncrypt({key:Buffer.from(pub,'base64'),format:'der',type:'spki',oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key)
  fs.writeFileSync('out/'+name+'.json',JSON.stringify([wrapped,iv,body].map(b=>b.toString('base64'))))
- if(name!=='short')fs.writeFileSync('out/'+name+'.local',data,{mode:0o600})
+ fs.writeFileSync('out/'+name+'.local',data,{mode:0o600})
  console.log(name,rows.length,date)
 }
 async function request(url,headers={}){
@@ -237,8 +237,9 @@ function batches(rows,prev,current){
  if(body)result.push(header+body)
  return result
 }
-async function deliver(state,current,float,feed,send,save,ms){
+async function deliver(state,current,float,feed,send,save,ms,short){
  if(!active(ms))return
+ if(short)state.short=short
  state.queue=(state.queue||[]).filter(item=>ms-item.time<=1800000)
  if(!state.borrow||current.date>state.borrow.date){
   const previous=state.borrow
@@ -249,7 +250,7 @@ async function deliver(state,current,float,feed,send,save,ms){
   state.borrow=current
   console.log(previous?'alert matches':'alert baseline',hits.length)
   await save(state)
- }else if(float){state.float=float;await save(state)}
+ }else if(float||short){if(float)state.float=float;await save(state)}
  while(state.queue.length){
   await send(state.queue[0].text)
   state.queue.shift()
@@ -286,8 +287,103 @@ async function notify(){
   console.log('alert batch accepted')
  }
  const local=name=>JSON.parse(fs.readFileSync('out/'+name+'.local'))
- await deliver(state,local('borrow'),fs.existsSync('out/float.local')?local('float'):null,read('feed'),send,saveState,Date.now())
+ await deliver(state,local('borrow'),fs.existsSync('out/float.local')?local('float'):null,read('feed'),send,saveState,Date.now(),fs.existsSync('out/short.local')?local('short'):null)
  console.log('alert check complete')
 }
-module.exports={deliver,seal,openBox,active}
+// News cards and private alerts share these conditions. No historical backfill.
+function screen111(rows,borrowDate){
+ const map=new Map()
+ for(const r of rows){
+  const issue=rx=>r.issues.some(s=>rx.test(s))
+  const validFloat=Number.isFinite(r.float)&&!issue(/유통량 갱신|병합/)
+  const validSI=validFloat&&Number.isFinite(r.si)&&!issue(/공매도|100% 초과/)
+  const validFee=Number.isFinite(r.fee)&&!issue(/대차 시각|대차 미확인/)&&typeof borrowDate==='string'
+  const hits=[validFloat&&r.float<=1e7,validSI&&r.si>=20,validFee&&r.fee>=50]
+  const count=hits.filter(Boolean).length
+  const valid=[validFloat,validSI,validFee].filter(Boolean).length
+  const pct=n=>(Math.floor(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%'
+  const lines=[
+   '유통주식 '+(validFloat?r.float.toLocaleString('ko-KR')+'주 · '+r.fd:r.float==null?'미확인':'기준일·병합 확인 필요'),
+   '공매도 잔고 비율 '+(validSI?pct(r.si)+' · '+r.sd:issue(/공매도 자료 지연/)?'자료 지연':'비교 보류'),
+   '연 대차료 '+(validFee?pct(r.fee)+' · '+borrowDate.slice(0,16)+' 미국 동부':r.fee==null?'미확인':'자료 지연')
+  ]
+  if(validFee&&Number.isSafeInteger(r.qty))lines.push('IBKR 대차 가능 '+r.qty.toLocaleString('ko-KR')+'주')
+  const ok=valid===3&&!r.issues.length
+  const title=ok?'수급 조건 '+count+'/3 충족':'수급 판정 보류 · '+valid+'개 확인'
+  if(issue(/유통량 초과/))lines.push('대차 수량과 유통량 기준 확인 필요')
+  map.set(r.symbol,map.has(r.symbol)?null:{title,lines,match:ok&&count===3,cik:r.cik})
+ }
+ return map
+}
+function flow111(x,map){
+ if(x.tag!=='호재 후보')return []
+ if(x.symbols.length!==1)return ['수급 비교 보류 · 여러 종목 포함']
+ const entry=map?.get(x.symbols[0])
+ return entry?[entry.title,...entry.lines]:['수급 자료 미확인']
+}
+
+function snapshot111(token,id,path,feed){
+ const key=createHash('sha256').update('radar-borrow-v80\0'+token+'\0'+id).digest()
+ const {borrow,short,float}=openBox(key,fs.readFileSync(path,'utf8'))
+ const splits=splitMap(feed)
+ return ms=>{
+ const day78=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
+function rows78(data,roster,splits,now,grade){
+ const m={}
+ for(const key of ['short','float','borrow','previous']){
+  const source=data[key],map=m[key]=new Map()
+  if(!source||!Array.isArray(source.rows)||!Number.isFinite(Date.parse(source.checked))||Date.parse(source.checked)>now+300000)continue
+  for(const a of source.rows){
+   if(!Array.isArray(a))continue
+   const [s,id,n,other]=a
+   if(!/^[A-Z]{1,5}$/.test(s)||!Number.isSafeInteger(id)||!roster[id]?.includes(s)||!Number.isFinite(n)||n<0)continue
+   if((key==='borrow'||key==='previous')?(!Number.isSafeInteger(other)||other<0):(!Number.isSafeInteger(n)||(key==='float'&&(!n||!day78(other)))))continue
+   map.set(s,map.has(s)?null:a)
+  }
+ }
+ const result=[],sd=day78(data.short?.date)?data.short.date:null
+ const time=data.borrow?.date,validTime=/^20\d\d-\d\d-\d\d \d\d:\d\d:\d\d$/.test(time)
+ const et=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'medium'}).format(now)
+ const age=(x,t=now)=>(t-Date.parse(x))/86400000
+ const stamp=s=>/^20\d\d-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s)&&day78(s.slice(0,10))?Date.parse(s.replace(' ','T')+'Z'):NaN
+ const lag=stamp(et)-stamp(time)
+ const stale=!validTime||!Number.isFinite(lag)||lag < -60000||lag>3600000||Math.abs(age(data.borrow?.checked))>1/24
+ const gap=stamp(time)-stamp(data.previous?.date)
+ const elapsed=Date.parse(data.borrow?.checked)-Date.parse(data.previous?.checked)
+ const unavailable=stale||stamp(time)>stamp(et)+60000?'최신 대차 자료 확인 필요':
+  !Number.isFinite(gap)||!Number.isFinite(elapsed)?'직전 자료 대기 중':
+  gap<=0||elapsed<=0?'새 자료 시각 대기 중':
+  gap>1800000||elapsed>1800000?'수집 간격 30분 초과':''
+ for(const [k,ss] of Object.entries(roster))for(const symbol of ss){
+  if(!/^[A-Z]{1,5}$/.test(symbol))continue
+  const cik=+k,f=m.float.get(symbol),b=m.borrow.get(symbol),a=m.short.get(symbol)
+  const issues=[],float=f?.[2]??null,fee=b?.[2]??null,qty=b?.[3]??null,fd=f?.[3]
+  let si=a&&float&&sd?a[2]/float*100:null
+  if(!f)issues.push('유통량 미확인')
+  else if(age(fd)>120||fd>et.slice(0,10)||age(data.float.checked)>3)issues.push('유통량 갱신 확인 필요')
+  if(!a||!sd)issues.push('공매도 잔고 미확인')
+  else if(age(sd)>35||sd>et.slice(0,10)||age(data.short.checked)>3)issues.push('공매도 자료 지연')
+  if(!b||!validTime)issues.push('대차 미확인')
+  else if(stale)issues.push('대차 시각 확인 필요 · 1시간 이내 자료만 선별')
+  const split=splits.get(cik)
+  if(split&&(!split.day||split.day<=et.slice(0,10)&&(!fd||!sd||split.day>=sd||split.day>=fd))){
+   issues.push('병합 전후 수량 기준 확인 필요');si=null
+  }
+  if(si>100){issues.push('계산 비율 100% 초과 · 수량 확인 필요');si=null}
+  if(float&&qty>float)issues.push('대차 가능 수량이 유통량 초과')
+  const hits=[float!=null&&float<=1e7,si!=null&&si>=20,fee!=null&&fee>=50]
+  const prev=m.previous.get(symbol)
+  const reason=unavailable||(!b?'현재 자료 없음':!prev?'직전 종목 자료 없음':
+    split&&(!split.day||split.day===et.slice(0,10)||split.day===data.previous.date.slice(0,10))?'병합 기준 확인 필요':
+    float&&(qty>float||prev[3]>float)?'수량 기준 확인 필요':'')
+  const change=reason?{reason}:changes79(prev,fee,qty)
+  result.push({change,borrowCurrent:!!b&&!stale,live:true,symbol,cik,float,si,fee,qty,hits,issues,grade:grade({cik,symbol}),fd,sd,short:a?.[2],match:!issues.length&&hits.every(Boolean)})
+ }
+ return result
+}
+
+ return screen111(rows78({borrow,short,float},roster,splits,ms,()=>null),borrow?.date)
+ }
+}
+module.exports={deliver,seal,openBox,active,snapshot111,flow111}
 if(require.main===module)(process.argv[2]==='notify'?notify():run()).catch(()=>{console.error('market task failed');process.exitCode=1})
