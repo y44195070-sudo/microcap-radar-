@@ -402,7 +402,29 @@ function risks109(facts){
  }
  return [...groups.values()]
 }
-export function lines109(x,db,now){
+function compare112(x,level){
+ if(x.tag!=='호재 후보')return null
+ const risk=['미확인','확인 필요','주의','높음'][level]||'미확인'
+ let strength='판단 보류',reason='발표 내용과 적용 범위를 원문에서 확인하세요.'
+ const d=x.deal
+ if(x.symbols.length!==1)reason='여러 종목이 있어 회사별 영향을 나누기 어려워요.'
+ else if(x.prior?.label==='반복 보도 가능성')reason='비슷한 보도가 있어 새로 바뀐 내용을 먼저 확인하세요.'
+ else if(x.topic==='FDA 승인'){
+  strength='강함';reason='미국 식품의약국 승인 발표예요. 승인 대상과 판매 범위를 확인하세요.'
+ }else if(x.topic==='임상 결과'){
+  strength='중간';reason='임상 주요 목표 달성 발표예요. 판매 승인까지는 추가 확인이 필요해요.'
+ }else if(x.topic==='계약·수주'){
+  reason='확정 주문액과 연매출을 비교하기 어려워요.'
+  if(!d?.conditional&&!d?.long&&[1,2,3].includes(d?.tier)&&Number.isFinite(d.amount)&&d.amount>0&&Number.isFinite(d.revenue)&&d.revenue>0&&!(d.floor&&d.tier===1)){
+   strength=['','제한적','중간','강함'][d.tier]
+   reason='발표 금액이 연매출의 '+(d.floor?'최소 ':'')+(d.tier===3?'30% 이상':d.tier===2?(d.floor?'10% 이상':'10% 이상 30% 미만'):'10% 미만')+'이에요.'
+  }
+ }
+ const conflict=level>=2&&strength==='강함'
+ const caution=conflict?'새 주식이 얼마나 나올 수 있는지 확인하세요.':!level?'희석 위험을 판단할 자료가 부족해요.':''
+ return {strength,conflict,title:'호재 강도 '+strength+' · 희석 '+risk,reason:reason+(caution?' '+caution:'')}
+}
+export function lines109(x,db,now,record){
  if(x.symbols.length!==1)return ['희석 등급 보류 · 여러 종목 포함']
  const id=db?.ids.get(x.symbols[0])
  if(!id||!Number.isFinite(db.checked)||db.checked>now+300||now-db.checked>86400)return ['희석 미확인 · 종목 또는 공시 자료 확인 필요']
@@ -419,15 +441,19 @@ export function lines109(x,db,now){
  const rows=[...latest.values()].sort((a,b)=>b.level-a.level||b.date.localeCompare(a.date))
  if(!rows.length)return ['희석 미확인 · 발표 전 30일 공시에서 판단 근거 부족']
  const top=rows[0]
+ record?.(top.level)
  return [['','🔎 희석 확인 필요','🟠 희석 주의','🔴 희석 위험 높음'][top.level]+' · 발표 전 30일 공시 기준',
  ...rows.map(r=>r.date+' '+r.key+' · '+r.why),'실제 추가 발행 여부는 별도 확인',top.url]
 }
 export function message(x,db,now=Math.floor(Date.now()/1000),flow=[]){
  const stamp=new Date(x.ts*1000+32400000).toISOString().slice(5,16).replace('T',' ')
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
- const risk=lines109(x,db,now)
+ let level=0
+ const risk=lines109(x,db,now,n=>{level=n})
+ const pair=compare112(x,level)
+ const comparison=pair?[pair.title+' (발표 전 30일 기준)',pair.reason]:[]
  const refs=x.sec?.filter(r=>!risk.includes(r.url)||r.labels.includes('주식 발행·매각'))
- const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),...risk,...flow,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
+ const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...comparison,...[x.deal?.note,x.deal?.detail].filter(Boolean),...risk,...flow,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
  if(body.length<=4000)return body
  return body.slice(0,3800).replace(/[\uD800-\uDBFF]$/,'')+'\n… 긴 알림 일부 생략'
 }
