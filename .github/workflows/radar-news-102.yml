@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '0f4de9a62758db4a90506cc9d700964f2a4580af'
+          ref: '67a20cb4504faf42629f1b28b69ab0b6ad695648'
           path: engine
           sparse-checkout: |
             radar-telegram
