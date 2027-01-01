@@ -217,3 +217,8 @@ console.log('Revenue tiers and Telegram integration passed')
 const news111={tag:'호재 후보',symbols:['ABC'],ts:12,title:'test'}
 assert.match(message(news111,null,13,['수급 조건 3/3 충족']),/수급 조건 3\/3 충족/)
 assert.doesNotMatch(JSON.stringify(news111),/수급/)
+const high112={...one109,topic:'계약·수주',deal:{amount:300,revenue:1000,tier:3}}
+assert.match(message(high112,test104(atm109),stamp+60),/호재 강도 강함 · 희석 주의/)
+assert.match(message(high112,null,stamp),/호재 강도 강함 · 희석 미확인/)
+assert.match(message({...high112,prior:{label:'반복 보도 가능성',ts:stamp-60}},null,stamp),/호재 강도 판단 보류/)
+assert.doesNotMatch(message({...high112,tag:'악재 후보'},null,stamp),/호재 강도/)
