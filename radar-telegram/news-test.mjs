@@ -173,3 +173,44 @@ assert.ok(message({...one109,title:'a'.repeat(6000)},db109,stamp).length<=4000)
 db109.index.get(123).push(...sample.index.get(123))
 assert.doesNotMatch(lines109(one109,db109,stamp).join(' '),/희석 주의/)
 console.log('Telegram news risk checks passed')
+
+import {enrich105,rank110} from './news.mjs'
+const row110=title=>({...one109,title,topic:'계약·수주',priority:'주요',alert:'pending'})
+const score110=(title,revenue=10000000)=>{
+ const x=row110(title),d=deal105(title)
+ x.deal=d.amount?compare105(d,{revenue,end:'2025-12-31'}):d
+ rank110(x)
+ return x
+}
+for(const [amount,tier] of [[999999,1],[1000000,2],[2999999,2],[3000000,3]]){
+ const x=score110('Wins $'+amount+' Supply Contract')
+ assert.equal(x.deal.tier,tier)
+ assert.equal(x.priority,tier===1?'일반':'주요')
+ assert.equal(x.alert,'pending')
+}
+assert.match(score110('Wins $999999 Contract').deal.detail,/10% 미만/)
+assert.match(score110('Wins $2999999 Contract').deal.detail,/30% 미만/)
+assert.equal(score110('Wins $5M Multi-Year Contract').priority,'일반')
+assert.equal(score110('Wins $5M 24-month Contract').priority,'일반')
+assert.equal(score110('Wins $5M One-Year Contract').priority,'주요')
+assert.equal(score110('Wins $5M Contract',0).priority,'일반')
+assert.equal(score110('Wins Contract Worth Up To $5M').tag,'판단 보류')
+assert.equal(score110('Wins $5M Conditional Contract').tag,'판단 보류')
+assert.equal(score110('Wins over $500K Contract').deal.tier,null)
+assert.match(score110('Wins Over $3M Contract').deal.note,/최소 대규모/)
+assert.equal(score110('Wins approximately $5M contract').priority,'일반')
+const original110=globalThis.fetch
+try{
+ const x=row110('Wins $1.5 Million Contract')
+ globalThis.fetch=async()=>Response.json({cik:123,facts:{'us-gaap':{Revenues:{units:{USD:[f105]}}}}})
+ await enrich105([x],db109,stamp,'test')
+ assert.match(message(x,db109,stamp),/대규모.*\n.*50%/)
+ assert.equal(x.priority,'주요')
+ globalThis.fetch=async()=>{throw Error()}
+ const y=row110('Wins $2M Contract')
+ await enrich105([y],db109,stamp,'test')
+ assert.match(y.deal.detail,/판단 보류/)
+ assert.equal(y.priority,'일반')
+ assert.equal(y.alert,'pending')
+}finally{globalThis.fetch=original110}
+console.log('Revenue tiers and Telegram integration passed')
