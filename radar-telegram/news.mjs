@@ -89,6 +89,8 @@ const usd105=v=>'$'+v.toLocaleString('en-US',{maximumFractionDigits:2})
 export function deal105(t){
  if(!/\b(?:contracts?|purchase orders?|orders?|contracted)\b/i.test(t)||/\b(?:court|executive|restraining|delisting) orders?\b/i.test(t))return
  const hold=note=>({note})
+ if(/\b(?:conditional|indicative|non.binding|unfunded|anticipated|projected|possible|prospective|preliminary|definitive agreement to negotiate|IDIQ|indefinite.delivery|blanket|memorandum of understanding|minimum guarantee not|subject to|pending|proposed|options?|potentially|contingent|may be|could be|can reach|can total|valued at as much as)\b/i.test(t))return {...hold('조건부 계약 · 확정 주문액 비교 보류'),conditional:true}
+ if(/\b(?:cumulative|pipeline|backlog|consortium|joint venture|market opportunity|contract vehicle|total addressable|per annum|per quarter|monthly|quarterly|per day|per week)\b/i.test(t))return hold('회사에 귀속되는 이번 계약 총액 미확인')
  if(/\b(?:up to|ceiling|maximum|as much as|not to exceed)\b/i.test(t)&&/\b(?:potential|option|proposed|framework)\b/i.test(t))return hold('조건부 계약 한도 · 확정 주문액 미확인')
  if(/\b(?:proposed|pending|pipeline|potential|expected|anticipates?|expects?|non.binding|letter of intent|mou|could|may|plans?|option(?:al|s)?|framework|subject to|contingent|estimated|cancell?ed|terminat\w*|loses|fails?|seeking|if|not|backlog|targets?|bid|demand forecast|intends?|cancel\w*|withdraw\w*|contracted and|guidance|dispute|termination|expir\w*|opportunit\w*|seeks?|worth between|eligible|forecast|estimates?|to win|to receive|to sign|to secure)\b/i.test(t))return hold('제안·조건이 섞여 있어 확정 수주액 비교를 보류했어요.')
  if((t.match(/\$/g)||[]).length!==1||/(?:[a-z]|\d)\$|(?:CAD|AUD|HKD|NZD|SGD|EUR|CNY|GBP)\b|[€£¥]|(?:\d|million|billion)\s*(?:-|–|to)\s*\d/i.test(t.replace(/\bUS\$/gi,'$')))return hold('단일 달러 수주액을 확인할 수 없어요.')
@@ -100,13 +102,14 @@ export function deal105(t){
  const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length)
  if(/\b(?:up to|ceiling|maximum|as much as|not to exceed)\b/i.test(t))return hold('계약 한도 '+usd105(amount)+' · 확정 주문액은 미확인')
  if(!/\b(?:wins?|won|awarded|secures?|secured|receives?|received|signs?|signed|lands?|landed|books?|booked|obtains?|obtained)\b/i.test(t)||!(/^(?:\s+|-)(?:[\w-]+ ){0,6}(?:orders?|contracts?)\b/i.test(after)||/\b(?:orders?|contracts?)\b.{0,48}$/i.test(before)))return hold('수주 여부나 금액의 용도를 확인해야 해요.')
+ if(/^\s*(?:[-–—]\s*\d|to\s+\d|trillion\b|billion\b|million\b|thousand\b|USD per\b)/i.test(after)||/\b(?:under|almost|less than|approaching|close to|upwards of)\s*$/i.test(before))return hold('금액 범위 또는 단위 확인 필요')
  const floor=/(?:more than|over|exceeding|in excess of|at least|greater than)\s*$/i.test(before)||/^\s*\+/.test(after)
  if(/\b(?:about|approx\w*|nearly|in the region of|roughly|less than|below|around|range|between)\b/i.test(t))return hold('추정 금액 · 확정 수주액 비교 보류')
- return {amount,floor,note:'발표 수주액 '+usd105(amount)+(floor?' 이상':'')+(/\b(?:multi.year|years?|\d+.year|long.term)\b/i.test(t)?' · 장기 계약 가능':'')}
+ return {amount,floor,long:/\b(?:multi[ -]?year|long[ -]?term|years|(?:[2-9]|\d{2,}|two|three|four|five|six|seven|eight|nine|ten)[ -]?years?|(?:1[3-9]|[2-9]\d|\d{3,})[ -]?months?)\b/i.test(t),note:'발표 수주액 '+usd105(amount)+(floor?' 이상':'')+(/\b(?:multi.year|years?|\d+.year|long.term)\b/i.test(t)?' · 장기 계약 가능':'')}
 }
 export function annual105(data,id,ts){
  if(+data.cik!==id)return
- const day=new Date(ts*1000).toISOString().slice(0,10)
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(ts*1000)
  const list=[]
  let latest=''
  for(const tax of ['us-gaap','ifrs-full']){
@@ -126,31 +129,47 @@ export function annual105(data,id,ts){
  return {end:f.end,revenue:f.val,url:'https://www.sec.gov/Archives/edgar/data/'+id+'/'+f.accn.replaceAll('-','')+'/'+f.accn+'-index.htm'}
 }
 export function compare105(d,f){
- if(!f)return {...d,detail:'비교 가능한 SEC 연매출 미확인'}
+ if(!Number.isFinite(f?.revenue)||f.revenue<=0||!Number.isFinite(d.amount)||d.amount<=0)return {...d,detail:'규모 판단 보류 · 비교 가능한 SEC 연매출 미확인'}
  const ratio=d.amount/f.revenue*100
- const pct=d.floor?('최소 '+(Math.floor(ratio*10)/10).toLocaleString('ko-KR')+'%'):('약 '+ratio.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%')
- return {...d,...f,detail:f.end+' 결산 연매출 '+usd105(f.revenue)+' 대비 '+(ratio<0.1?(d.floor?'하한 0.1% 미만':'0.1% 미만'):pct)+' · 매출 반영 시점과 금액은 달라질 수 있어요.'}
+ const tier=Math.round(d.amount*100)*10>=Math.round(f.revenue*100)*3?3:Math.round(d.amount*100)*10>=Math.round(f.revenue*100)?2:1
+ const pct=ratio<0.1?(d.floor?'하한 0.1% 미만':'0.1% 미만'):
+  !d.floor&&tier===1&&ratio>=9.95?'10% 미만':!d.floor&&tier===2&&ratio>=29.95?'30% 미만':
+  (d.floor?'최소 ':'약 ')+(d.floor?Math.max([0,0,10,30][tier],Math.floor(ratio*10)/10):ratio).toLocaleString('ko-KR',{maximumFractionDigits:1})+'%'
+ const label=d.long?'기간별 매출 확인 필요':d.floor&&tier===1?'상한 미확인':
+  (d.floor?'최소 ':'')+['','소규모','중규모','대규모'][tier]
+ return {...d,...f,tier:d.long||d.floor&&tier===1?null:tier,
+  note:label+' · '+d.note,
+  detail:f.end+' 결산 연매출 '+usd105(f.revenue)+' 대비 '+pct+' · '+(d.long?'장기 계약 총액으로 연간 매출과 달라요.':'매출 반영 시점과 금액은 달라질 수 있어요.')}
 }
-async function enrich105(rows,db,now,ua){
+export function rank110(x){
+ if(x.topic!=='계약·수주'||x.tag!=='호재 후보')return
+ const d=x.deal
+ if(d?.conditional||/계약 한도|조건이 섞여/.test(d?.note||'')){
+  x.tag='판단 보류';x.topic='조건부 계약';x.summary='실제 주문이 확정된 금액을 확인해야 해요.'
+ }
+ x.priority=d?.tier>=2?'주요':'일반'
+}
+export async function enrich105(rows,db,now,ua){
  let budget=3
  for(const x of rows){
   const d=deal105(x.title)
-  if(!d)continue
+  if(!d){delete x.deal;continue}
   if(!d.amount){x.deal=d;continue}
   const id=x.symbols.length===1&&db?.ids.get(x.symbols[0])
   if(!id){x.deal={...d,detail:'단일 발행사 확인 필요'};continue}
-  if(x.deal?.id===id&&(x.deal.revenue||x.deal.retry>now))continue
-  x.deal={...compare105(d),id}
+  if(x.deal?.id===id&&x.deal.version110===1&&(x.deal.revenue||x.deal.retry>now))continue
+  x.deal={...compare105(d),id,version110:1}
   if(!ua||!budget)continue
   budget--
   try{
    const res=await fetch('https://data.sec.gov/api/xbrl/companyfacts/CIK'+String(id).padStart(10,'0')+'.json',{redirect:'error',headers:{'User-Agent':ua},signal:AbortSignal.timeout(6000)})
    if(!res.ok){if([403,429].includes(res.status))budget=0;throw Error()}
    const f=annual105(await res.json(),id,x.ts)
-   x.deal={...compare105(d,f),id,retry:now+86400}
+   x.deal={...compare105(d,f),id,version110:1,retry:now+86400}
   }catch{x.deal.retry=now+1800}
   await sleep(250)
  }
+ for(const x of rows)rank110(x)
 }
 const day106=86400
 const omit106=new Set(('the and from with that for into new its this over under inc corp corporation holdings announces announce announced reports announces update provides news release press today company announces limited ltd group announces secures wins receives awarded award signs signed million billion thousand contract contracts orders order agreement supply purchase announces shares common offering public pricing closing private placement announces phase study trial clinical results fda approval submits application approves submission granted completed completes initiates announces launches approved annual earnings financial fiscal quarter year first second third fourth full quarterly').split(' '))
@@ -408,7 +427,7 @@ export function message(x,db,now=Math.floor(Date.now()/1000)){
  const dot={'호재 후보':'🟢','악재 후보':'🔴'}[x.tag]||'⚪'
  const risk=lines109(x,db,now)
  const refs=x.sec?.filter(r=>!risk.includes(r.url)||r.labels.includes('주식 발행·매각'))
- const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...risk,...[x.deal?.note,x.deal?.detail].filter(Boolean),x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
+ const body=[dot+' [뉴스'+(x.priority?' · '+x.priority:'')+'] '+x.symbols.join(' · ')+' | '+x.tag,(x.topic?x.topic+' · ':'')+x.summary,...[x.deal?.note,x.deal?.detail].filter(Boolean),...risk,x.title.replace(/[@\u0000-\u001f]/g,' '),x.source+' · '+stamp+' 한국시간',x.url,...priorLines106(x.prior),...(refs?.length?['⚠️ 이전 공시 언급 · 현재 잔량·계약 상태 미확인',...refs.map(r=>r.symbol+' '+r.date+' '+r.labels.join(' · ')),...(!risk.includes(refs[0].url)?[refs[0].url]:[])]:x.sec===null&&x.symbols.length>1?['공시 대조 불가']:[])].join('\n')
  if(body.length<=4000)return body
  return body.slice(0,3800).replace(/[\uD800-\uDBFF]$/,'')+'\n… 긴 알림 일부 생략'
 }
