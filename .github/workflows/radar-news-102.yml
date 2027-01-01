@@ -23,9 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 'b2df4140d99f8b1ec312299fef57b9dfc845f253'
+          ref: '0f4de9a62758db4a90506cc9d700964f2a4580af'
           path: engine
-          sparse-checkout: radar-telegram
+          sparse-checkout: |
+            radar-telegram
+            v3
           persist-credentials: false
       - run: node news-test.mjs
         working-directory: engine/radar-telegram
@@ -62,6 +64,12 @@ jobs:
           else
             test "$?" = 2
             git switch --orphan radar-news-102
+          fi
+      - name: Read encrypted alert snapshot if available
+        run: |
+          cp universe/v3/monitor.tsv engine/v3/monitor.tsv || echo '::warning::Roster unavailable'
+          if timeout 15 git -C data fetch --depth=1 origin refs/heads/radar-market-78; then
+            git -C data show FETCH_HEAD:alerts80.enc > alerts80.enc || rm -f alerts80.enc
           fi
       - name: Check press feeds and deliver new matches
         working-directory: data
