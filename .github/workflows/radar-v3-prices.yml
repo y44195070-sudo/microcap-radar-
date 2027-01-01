@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 'bb523cb1ab3fc76aae1bfa52fcc877c4895492bb'
+          ref: 'bc6e06c86e0f8aacc1e67d62f3d5c3ca91d60697'
           sparse-checkout: v3
       - run: |
           git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
@@ -34,6 +34,15 @@ jobs:
           git show FETCH_HEAD:v3/monitor.tsv > /tmp/universe107.tsv
           if git fetch --depth=1 origin refs/heads/radar-price-91; then
             git show FETCH_HEAD:close-day107 > /tmp/close-day107 2>/dev/null || true
+
+            if git cat-file -e FETCH_HEAD:history114.json 2>/dev/null; then
+              git show FETCH_HEAD:history114.json > /tmp/past114.json
+            else
+              echo '{"version":1,"events":[],"days":[]}' > /tmp/past114.json
+            fi
+            if git fetch --depth=1 origin refs/heads/radar-news-102; then
+              git show FETCH_HEAD:news.json > /tmp/news114.json || true
+            fi
           fi
           mkdir out
           node v3/price91.cjs
@@ -50,8 +59,9 @@ jobs:
           cp out/prices.json ../prices/
           if test -f out/reactions.json; then cp out/reactions.json ../prices/; fi
           if test -f out/close-day107; then cp out/close-day107 ../prices/; fi
+          if test -s out/history114.json; then cp out/history114.json ../prices/; fi
           cd ../prices
-          for f in reactions.json close-day107; do
+          for f in reactions.json close-day107 history114.json; do
             if test -f "$f"; then git add --sparse -- "$f"; fi
           done
           git add --sparse -- prices.json
