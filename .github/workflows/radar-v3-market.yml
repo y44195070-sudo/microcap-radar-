@@ -26,7 +26,7 @@ jobs:
           path: roster
       - uses: actions/checkout@v6
         with:
-          ref: '528f87dd8957d1a9080300b83fffd0933d7df16b'
+          ref: '0f4de9a62758db4a90506cc9d700964f2a4580af'
           sparse-checkout: v3
           path: engine
       - name: Prepare isolated market history
@@ -81,7 +81,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           set -eu
-          trap 'rm -f out/borrow.local out/float.local' EXIT
+          trap 'rm -f out/borrow.local out/float.local out/short.local' EXIT
           if [[ ! -s out/borrow.local ]]; then exit 0; fi
           git fetch --depth=1 origin refs/heads/radar-v3-monitor-state
           node v3/market80.cjs notify
