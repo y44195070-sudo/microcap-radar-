@@ -57,7 +57,8 @@ jobs:
             curl --retry 2 -fsSL 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf' -o weights/model.gguf
           fi
           echo "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597  weights/model.gguf" | sha256sum -c
-          curl --retry 2 -fsSL https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13895 -o release.json
+          GH_TOKEN="${{ github.token }}" gh api repos/ggml-org/llama.cpp/releases/tags/b13895 -o release.json
+          jq -r ".assets[].name" release.json | grep ubuntu | head -20
           asset=$(jq -ce '[.assets[]|select(.name|test("ubuntu(-24.04)?-x64\\.tar\\.gz$"))][0] | select(.digest!=null)' release.json)
           curl --retry 2 -fsSL "$(jq -r .browser_download_url <<<"$asset")" -o bin.tar.gz
           echo "$(jq -r '.digest|split(":")[1]' <<<"$asset")  bin.tar.gz" | sha256sum -c
