@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: '67a20cb4504faf42629f1b28b69ab0b6ad695648'
+          ref: '33778d8f65b9072a8c73b983e025aac1402d3c15'
           path: engine
           sparse-checkout: |
             radar-telegram
@@ -53,6 +53,8 @@ jobs:
           sparse-checkout: |
             news.json
             headlines106.json
+            conditions115.enc
+            conditions115.json
           sparse-checkout-cone-mode: false
       - name: Open independent news state
         working-directory: data
@@ -68,8 +70,12 @@ jobs:
       - name: Read encrypted alert snapshot if available
         run: |
           cp universe/v3/monitor.tsv engine/v3/monitor.tsv || echo '::warning::Roster unavailable'
-          if timeout 15 git -C data fetch --depth=1 origin refs/heads/radar-market-78; then
+          if timeout 15 git -C data fetch --depth=6 origin refs/heads/radar-market-78; then
             git -C data show FETCH_HEAD:alerts80.enc > alerts80.enc || rm -f alerts80.enc
+            previous=$(git -C data log -n 2 --format=%H FETCH_HEAD -- alerts80.enc | sed -n '2p')
+            if test -n "$previous"; then
+              git -C data show "$previous:alerts80.enc" > previous115.enc || rm -f previous115.enc
+            fi
           fi
       - name: Check press feeds and deliver new matches
         working-directory: data
