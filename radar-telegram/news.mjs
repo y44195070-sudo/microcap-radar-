@@ -441,7 +441,7 @@ export function lines109(x,db,now,record){
  const rows=[...latest.values()].sort((a,b)=>b.level-a.level||b.date.localeCompare(a.date))
  if(!rows.length)return ['희석 미확인 · 발표 전 30일 공시에서 판단 근거 부족']
  const top=rows[0]
- record?.(top.level)
+ record?.(top.level,top)
  return [['','🔎 희석 확인 필요','🟠 희석 주의','🔴 희석 위험 높음'][top.level]+' · 발표 전 30일 공시 기준',
  ...rows.map(r=>r.date+' '+r.key+' · '+r.why),'실제 추가 발행 여부는 별도 확인',top.url]
 }
@@ -457,6 +457,24 @@ export function message(x,db,now=Math.floor(Date.now()/1000),flow=[]){
  if(body.length<=4000)return body
  return body.slice(0,3800).replace(/[\uD800-\uDBFF]$/,'')+'\n… 긴 알림 일부 생략'
 }
+export function freeze115(book,items,db,now){
+ const rows=book.rows.filter(r=>r.ts>=now-90*86400)
+ for(const x of items){
+  if(x.tag!=='호재 후보'||x.symbols.length!==1||x.prior?.label==='반복 보도 가능성'||!['계약·수주','FDA 승인','임상 결과'].includes(x.topic)||!Number.isSafeInteger(x.ts)||x.ts>now||x.ts<now-90*86400)continue
+  const symbol=x.symbols[0]
+  if(rows.some(r=>r.url===x.url&&r.ts===x.ts&&r.symbol===symbol))continue
+  const r={ts:x.ts,url:x.url,symbol,captured:now,...book.read(x)}
+  const id=db?.ids.get(symbol)
+  if(id&&(!r.cik||r.cik===id)&&db.checked<=now){
+   const before=(db.index.get(id)||[]).filter(f=>f.time<x.ts)
+   lines109(x,{...db,index:new Map([[id,before]])},now,(level,t)=>{
+    r.risk={level,key:t.key,why:t.why,url:t.url,date:t.date}
+   })
+  }
+  rows.push(r)
+ }
+ return rows
+}
 async function main(){
  const ua=process.env.SEC_USER_AGENT
  delete process.env.SEC_USER_AGENT
@@ -466,13 +484,17 @@ async function main(){
  let archive=existsSync(historyFile)?JSON.parse(readFileSync(historyFile,'utf8')):[]
  const state=existsSync(file)?JSON.parse(execFileSync('python3',[dir+'news.py','recheck',file],{env:{PATH:process.env.PATH},maxBuffer:4000000})): {start:Math.floor(Date.now()/1000),sources:{},rows:[]}
  const git=(...args)=>execFileSync('git',args,{stdio:'pipe'})
+ let ledger,dirty=false
+ const privateFile='conditions115.enc',siteFile='conditions115.json'
  function save(){
   writeFileSync(file,JSON.stringify(state)+'\n')
   writeFileSync(historyFile,JSON.stringify(archive)+'\n')
-  git('add','--',file,historyFile)
-  if(!git('diff','--cached','--name-only','--',file,historyFile).length)return
-  git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','News checkpoint [skip ci]','--',file,historyFile)
+  const extra=dirty?[privateFile,siteFile]:[]
+  git('add','--',file,historyFile,...extra)
+  if(!git('diff','--cached','--name-only','--',file,historyFile,...extra).length)return
+  git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','News checkpoint [skip ci]','--',file,historyFile,...extra)
   git('push','origin','HEAD:refs/heads/radar-news-102')
+  dirty=false
  }
  let id
  try{id=unlock(token,JSON.parse(readFileSync('../paired/monitor/telegram.json')).box)}catch{}
@@ -487,6 +509,11 @@ async function main(){
   format=mod.flow111
   console.log('NEWS111 private snapshot connected')
  }catch{console.log('::warning::Private market snapshot unavailable')}
+ if(id&&db)try{
+  const mod=(await import('../v3/market80.cjs')).default
+  if(existsSync(siteFile)&&!existsSync(privateFile))throw Error()
+  ledger=mod.ledger115(token,id,JSON.parse(readFileSync('../paired/monitor/feed.json')),['../alerts80.enc','../previous115.enc'],existsSync(privateFile)?readFileSync(privateFile,'utf8'):null)
+ }catch{console.log('::warning::Historical conditions unavailable')}
  const start=Date.now()
  let success=false,deliveryFailed=false
  for(let i=0;i<5;i++){
@@ -506,9 +533,20 @@ async function main(){
   archive=compare106(state.rows,archive,now)
   state.comparison106={count:archive.length,oldest:archive.at(-1)?.ts}
   await enrich105(state.rows,db,now,ua)
+  if(ledger)try{
+   const next=freeze115(ledger,state.rows,db,now)
+   if(!existsSync(privateFile)||JSON.stringify(next)!==JSON.stringify(ledger.rows)){
+    const packet=ledger.pack(next)
+    writeFileSync(privateFile,packet.state)
+    writeFileSync(siteFile,JSON.stringify(packet.site))
+    dirty=true
+    ledger.rows=next
+   }
+   if(i===0||dirty)console.log('NEWS115 saved cases',next.length)
+  }catch{console.log('::warning::Could not record historical conditions')}
   console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
   success ||= feeds.some(x=>x.count)
-  if(changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
+  if(dirty||changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
   if(!id||deliveryFailed)continue
   let market
   try{market=snapshot?.(Date.now())}catch{console.log('::warning::Market comparison unavailable')}
