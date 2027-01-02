@@ -1,0 +1,83 @@
+name: Radar Korean release notes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/brief119.yml','radar-telegram/brief119.py']
+  workflow_run:
+    workflows: ["Radar direct news"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: release-notes-119
+  cancel-in-progress: false
+jobs:
+  read:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: radar-telegram
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: feed
+          ref: radar-news-102
+          sparse-checkout: news.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check for unprocessed releases
+        id: pending
+        run: |
+          mkdir notes && cd notes
+          git init -b radar-briefs-119
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code origin refs/heads/radar-briefs-119; then
+            git fetch --depth 1 origin refs/heads/radar-briefs-119
+            git checkout --detach FETCH_HEAD
+          else
+            test "$?" = 2
+          fi
+          echo "run=$(python3 ../radar-telegram/brief119.py --check)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.pending.outputs.run == 'yes'
+        with:
+          path: weights
+          key: qwen3-4b-2507-q4-3605803b
+      - name: Read and verify releases locally
+        if: steps.pending.outputs.run == 'yes'
+        run: |
+          set -euo pipefail
+          mkdir -p weights bin119
+          if ! test -s weights/model.gguf; then
+            curl --retry 2 -fsSL 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf' -o weights/model.gguf
+          fi
+          echo "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597  weights/model.gguf" | sha256sum -c
+          curl --retry 2 -fsSL https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13895 -o release.json
+          asset=$(jq -ce '[.assets[]|select(.name|test("ubuntu(-24.04)?-x64\\.tar\\.gz$"))][0] | select(.digest!=null)' release.json)
+          curl --retry 2 -fsSL "$(jq -r .browser_download_url <<<"$asset")" -o bin.tar.gz
+          echo "$(jq -r '.digest|split(":")[1]' <<<"$asset")  bin.tar.gz" | sha256sum -c
+          tar xzf bin.tar.gz -C bin119
+          server=$(find bin119 -name llama-server -type f | head -1)
+          LD_LIBRARY_PATH="$(dirname "$server")" "$server" -m weights/model.gguf -c 8192 -np 1 --alias local --host 127.0.0.1 --port 8189 > "$RUNNER_TEMP/model.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..60}; do curl -fs http://127.0.0.1:8189/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8189/health
+          cd notes
+          python3 ../radar-telegram/brief119.py
+      - name: Publish only verified notes and retry status
+        if: steps.pending.outputs.run == 'yes'
+        working-directory: notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add briefs.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Refresh Korean release notes'
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/radar-briefs-119
+          fi
