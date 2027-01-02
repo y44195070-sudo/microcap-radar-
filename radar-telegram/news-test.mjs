@@ -222,3 +222,13 @@ assert.match(message(high112,test104(atm109),stamp+60),/호재 강도 강함 · 
 assert.match(message(high112,null,stamp),/호재 강도 강함 · 희석 미확인/)
 assert.match(message({...high112,prior:{label:'반복 보도 가능성',ts:stamp-60}},null,stamp),/호재 강도 판단 보류/)
 assert.doesNotMatch(message({...high112,tag:'악재 후보'},null,stamp),/호재 강도/)
+import {freeze115} from './news.mjs'
+const book115={rows:[],read:()=>({float:12345})}
+const x115={...high112,ts:stamp+2}
+book115.rows=freeze115(book115,[x115,x115],test104(atm109),stamp+60)
+assert.equal(book115.rows.length,1)
+assert.equal(book115.rows[0].risk.level,2)
+book115.read=()=>{throw Error('immutable')}
+assert.deepEqual(freeze115(book115,[x115],null,stamp+70),book115.rows)
+assert.equal(freeze115(book115,[],null,stamp+91*86400).length,0)
+assert.equal(freeze115({read:()=>({}),rows:[]},[{...x115,ts:stamp-1}],test104(atm109),stamp+60)[0].risk,undefined)
