@@ -514,7 +514,29 @@ async function main(){
   if(existsSync(siteFile)&&!existsSync(privateFile))throw Error()
   ledger=mod.ledger115(token,id,JSON.parse(readFileSync('../paired/monitor/feed.json')),['../alerts80.enc','../previous115.enc'],existsSync(privateFile)?readFileSync(privateFile,'utf8'):null)
  }catch{console.log('::warning::Historical conditions unavailable')}
+ function update115(items,now,first){
+  if(ledger)try{
+   const next=freeze115(ledger,items,db,now)
+   if(!existsSync(privateFile)||JSON.stringify(next)!==JSON.stringify(ledger.rows)){
+    const packet=ledger.pack(next)
+    writeFileSync(privateFile,packet.state)
+    writeFileSync(siteFile,JSON.stringify(packet.site))
+    dirty=true
+    ledger.rows=next
+   }
+   if(first||dirty)console.log('NEWS115 saved cases',next.length)
+  }catch{console.log('::warning::Could not record historical conditions')}
+ }
  const start=Date.now()
+ if(!active(start)&&existsSync(file)){
+  update115(JSON.parse(readFileSync(file,'utf8')).rows,Math.floor(start/1000),true)
+  if(dirty){
+   git('add','--',privateFile,siteFile)
+   git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Historical conditions checkpoint [skip ci]','--',privateFile,siteFile)
+   git('push','origin','HEAD:refs/heads/radar-news-102')
+  }
+ }
+
  let success=false,deliveryFailed=false
  for(let i=0;i<5;i++){
   await sleep(Math.max(0,start+i*60000-Date.now()))
@@ -533,17 +555,7 @@ async function main(){
   archive=compare106(state.rows,archive,now)
   state.comparison106={count:archive.length,oldest:archive.at(-1)?.ts}
   await enrich105(state.rows,db,now,ua)
-  if(ledger)try{
-   const next=freeze115(ledger,state.rows,db,now)
-   if(!existsSync(privateFile)||JSON.stringify(next)!==JSON.stringify(ledger.rows)){
-    const packet=ledger.pack(next)
-    writeFileSync(privateFile,packet.state)
-    writeFileSync(siteFile,JSON.stringify(packet.site))
-    dirty=true
-    ledger.rows=next
-   }
-   if(i===0||dirty)console.log('NEWS115 saved cases',next.length)
-  }catch{console.log('::warning::Could not record historical conditions')}
+  update115(state.rows,now,i===0)
   console.log('NEWS102',feeds.map(x=>[x.name,x.count,x.rows.length,x.error||x.format]))
   success ||= feeds.some(x=>x.count)
   if(dirty||changed||i===0||i===4||previous!==state.rows.map(x=>x.key).join())save()
