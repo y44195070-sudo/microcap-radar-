@@ -17,6 +17,15 @@ function save(name,date,rows){
  fs.writeFileSync('out/'+name+'.local',data,{mode:0o600})
  console.log(name,rows.length,date)
 }
+function box115(obj){
+ const data=Buffer.from(JSON.stringify(obj))
+ const key=crypto.randomBytes(32),iv=crypto.randomBytes(12)
+ const cipher=crypto.createCipheriv('aes-256-gcm',key,iv)
+ const body=Buffer.concat([cipher.update(data),cipher.final(),cipher.getAuthTag()])
+ const wrapped=crypto.publicEncrypt({key:Buffer.from(pub,'base64'),format:'der',type:'spki',oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key)
+ return [wrapped,iv,body].map(b=>b.toString('base64'))
+
+}
 async function request(url,headers={}){
  const r=await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(35000)})
  if(!r.ok)throw Error('status '+r.status)
@@ -385,5 +394,39 @@ function rows78(data,roster,splits,now,grade){
  return screen111(rows78({borrow,short,float},roster,splits,ms,()=>null),borrow?.date)
  }
 }
-module.exports={deliver,seal,openBox,active,snapshot111,flow111}
+function capture115(x,samples,feed){
+ const ms=x.ts*1000,symbol=x.symbols[0],id=symbolMap.get(symbol)
+ if(!id)return {}
+ const et=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'medium'}).format(ms)
+ const data={}
+ for(const name of ['float','short','borrow']){
+  const src=samples.map(s=>s[name]).filter(s=>s&&Date.parse(s.checked)<ms&&
+   (name!=='borrow'||s.date<et)).sort((a,b)=>Date.parse(b.checked)-Date.parse(a.checked))[0]
+  if(src)data[name]=src
+ }
+ const splits=splitMap({rows:Object.fromEntries(Object.entries(feed.rows).filter(([,r])=>+r.cik===id&&Date.parse(r.updated)<ms))})
+ const r=rows78(data,{[id]:[symbol]},splits,ms,()=>null)[0]
+ if(!r)return {}
+ const out={cik:id}
+ if(r.float&&r.fd<=et.slice(0,10)&&!r.issues.some(v=>/유통량 갱신|병합/.test(v))){
+  out.float=r.float;out.fd=r.fd;out.fc=data.float.checked
+  if(Number.isFinite(r.si)&&r.sd<=et.slice(0,10)&&!r.issues.some(v=>/공매도/.test(v))){
+   out.si=r.si;out.sd=r.sd;out.sc=data.short.checked
+  }
+ }
+ if(Number.isFinite(r.fee)&&!r.issues.some(v=>/대차/.test(v))){
+  out.fee=r.fee;out.bd=data.borrow.date;out.bc=data.borrow.checked
+ }
+ return out
+}
+function ledger115(token,id,feed,files,old){
+ const key=createHash('sha256').update('radar-news-v115\0'+token+'\0'+id).digest()
+ const marketKey=createHash('sha256').update('radar-borrow-v80\0'+token+'\0'+id).digest()
+ const samples=[]
+ for(const path of files)try{samples.push(openBox(marketKey,fs.readFileSync(path,'utf8')))}catch{}
+ const rows=old?openBox(key,old):[]
+ if(!Array.isArray(rows))throw Error('history schema')
+ return {rows,read:x=>capture115(x,samples,feed),pack:list=>({state:seal(key,list),site:box115({version:1,rows:list})})}
+}
+module.exports={ledger115,capture115,deliver,seal,openBox,active,snapshot111,flow111}
 if(require.main===module)(process.argv[2]==='notify'?notify():run()).catch(()=>{console.error('market task failed');process.exitCode=1})
